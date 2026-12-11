@@ -19272,7 +19272,7 @@ function textOf(doc3, from2, to) {
   );
 }
 function openRewrite() {
-  editor && import("./chunks/byok-NI47E3U5.js").then(openRewriteWithKey, () => toast(STALE));
+  editor && import("./chunks/byok-CBRDON5V.js").then(openRewriteWithKey, () => toast(STALE));
 }
 var STALE = "\u0627\u06CC\u0646 \u0628\u062E\u0634 \u0628\u0627\u0632 \u0646\u0634\u062F\u061B \u0634\u0627\u06CC\u062F \xAB\u0633\u0631\u0648\xBB \u0628\u0647\u200C\u0631\u0648\u0632 \u0634\u062F\u0647 \u06CC\u0627 \u0627\u06CC\u0646\u062A\u0631\u0646\u062A \u0642\u0637\u0639 \u0627\u0633\u062A. \u0635\u0641\u062D\u0647 \u0631\u0627 \u062F\u0648\u0628\u0627\u0631\u0647 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F.";
 function openRewriteWithKey(byok) {
@@ -19707,7 +19707,7 @@ async function openSettings(section) {
   {
     let byok;
     try {
-      byok = await import("./chunks/byok-NI47E3U5.js");
+      byok = await import("./chunks/byok-CBRDON5V.js");
     } catch {
       toast(STALE);
       return;

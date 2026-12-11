@@ -19059,7 +19059,7 @@ async function run(settings, request, signal) {
     throw new Error(errorMessage(error, current.provider));
   }
 }
-var SHARED_URL = "", SHARED_OFF = "sarv.sharedAi.off", SHARED_SEEN = "sarv.sharedAi.seen";
+var SHARED_URL = "https://sarv-shared-ai.timeis.workers.dev", SHARED_OFF = "sarv.sharedAi.off", SHARED_SEEN = "sarv.sharedAi.seen";
 function sharedChosen() {
   return !!SHARED_URL && store("local")?.getItem(SHARED_OFF) !== "1";
 }
