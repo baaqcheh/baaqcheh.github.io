@@ -5,7 +5,7 @@ import {
   setUiLanguage,
   t,
   toast
-} from "./chunks/chunk-ZDQBIRIG.js";
+} from "./chunks/chunk-ENA2AF36.js";
 import "./chunks/chunk-5J3HIRIZ.js";
 
 // node_modules/@tiptap/core/dist/rolldown-runtime-D7D4PA-g.js
@@ -24,51 +24,51 @@ function OrderedMap(content) {
 }
 OrderedMap.prototype = {
   constructor: OrderedMap,
-  find: function(key) {
+  find: function(key3) {
     for (var i = 0; i < this.content.length; i += 2)
-      if (this.content[i] === key) return i;
+      if (this.content[i] === key3) return i;
     return -1;
   },
   // :: (string) → ?any
   // Retrieve the value stored under `key`, or return undefined when
   // no such key exists.
-  get: function(key) {
-    var found2 = this.find(key);
+  get: function(key3) {
+    var found2 = this.find(key3);
     return found2 == -1 ? void 0 : this.content[found2 + 1];
   },
   // :: (string, any, ?string) → OrderedMap
   // Create a new map by replacing the value of `key` with a new
   // value, or adding a binding to the end of the map. If `newKey` is
   // given, the key of the binding will be replaced with that key.
-  update: function(key, value, newKey) {
-    var self = newKey && newKey != key ? this.remove(newKey) : this, found2 = self.find(key), content = self.content.slice();
-    return found2 == -1 ? content.push(newKey || key, value) : (content[found2 + 1] = value, newKey && (content[found2] = newKey)), new OrderedMap(content);
+  update: function(key3, value, newKey) {
+    var self = newKey && newKey != key3 ? this.remove(newKey) : this, found2 = self.find(key3), content = self.content.slice();
+    return found2 == -1 ? content.push(newKey || key3, value) : (content[found2 + 1] = value, newKey && (content[found2] = newKey)), new OrderedMap(content);
   },
   // :: (string) → OrderedMap
   // Return a map with the given key removed, if it existed.
-  remove: function(key) {
-    var found2 = this.find(key);
+  remove: function(key3) {
+    var found2 = this.find(key3);
     if (found2 == -1) return this;
     var content = this.content.slice();
     return content.splice(found2, 2), new OrderedMap(content);
   },
   // :: (string, any) → OrderedMap
   // Add a new key to the start of the map.
-  addToStart: function(key, value) {
-    return new OrderedMap([key, value].concat(this.remove(key).content));
+  addToStart: function(key3, value) {
+    return new OrderedMap([key3, value].concat(this.remove(key3).content));
   },
   // :: (string, any) → OrderedMap
   // Add a new key to the end of the map.
-  addToEnd: function(key, value) {
-    var content = this.remove(key).content.slice();
-    return content.push(key, value), new OrderedMap(content);
+  addToEnd: function(key3, value) {
+    var content = this.remove(key3).content.slice();
+    return content.push(key3, value), new OrderedMap(content);
   },
   // :: (string, string, any) → OrderedMap
   // Add a key after the given key. If `place` is not found, the new
   // key is added to the end.
-  addBefore: function(place, key, value) {
-    var without = this.remove(key), content = without.content.slice(), found2 = without.find(place);
-    return content.splice(found2 == -1 ? content.length : found2, 0, key, value), new OrderedMap(content);
+  addBefore: function(place, key3, value) {
+    var without = this.remove(key3), content = without.content.slice(), found2 = without.find(place);
+    return content.splice(found2 == -1 ? content.length : found2, 0, key3, value), new OrderedMap(content);
   },
   // :: ((key: string, value: any))
   // Call the given function for each key/value pair in the map, in
@@ -103,8 +103,8 @@ OrderedMap.prototype = {
   // Turn ordered map into a plain object.
   toObject: function() {
     var result = {};
-    return this.forEach(function(key, value) {
-      result[key] = value;
+    return this.forEach(function(key3, value) {
+      result[key3] = value;
     }), result;
   },
   // :: number
@@ -4936,14 +4936,14 @@ var UPDATED_SEL = 1, UPDATED_MARKS = 2, UPDATED_SCROLL = 4, Transaction = class 
   Store a metadata property in this transaction, keyed either by
   name or by plugin.
   */
-  setMeta(key, value) {
-    return this.meta[typeof key == "string" ? key : key.key] = value, this;
+  setMeta(key3, value) {
+    return this.meta[typeof key3 == "string" ? key3 : key3.key] = value, this;
   }
   /**
   Retrieve a metadata property for a given name or plugin.
   */
-  getMeta(key) {
-    return this.meta[typeof key == "string" ? key : key.key];
+  getMeta(key3) {
+    return this.meta[typeof key3 == "string" ? key3 : key3.key];
   }
   /**
   Returns true if this transaction doesn't contain any metadata,
@@ -5608,8 +5608,8 @@ var backspace = chainCommands(deleteSelection, joinBackward, selectNodeBackward)
   "Ctrl-a": selectTextblockStart,
   "Ctrl-e": selectTextblockEnd
 };
-for (let key in pcBaseKeymap)
-  macBaseKeymap[key] = pcBaseKeymap[key];
+for (let key3 in pcBaseKeymap)
+  macBaseKeymap[key3] = pcBaseKeymap[key3];
 var mac = typeof navigator < "u" ? /Mac|iP(hone|[oa]d)/.test(navigator.platform) : typeof os < "u" && os.platform ? os.platform() == "darwin" : !1;
 
 // node_modules/prosemirror-schema-list/dist/index.js
@@ -5806,9 +5806,9 @@ function selectionCollapsed(domSel) {
 function writeSelection(sel, range) {
   sel.collapse(range.anchorNode, range.anchorOffset), (range.focusNode != range.anchorNode || range.focusOffset != range.anchorOffset) && sel.extend(range.focusNode, range.focusOffset);
 }
-function keyEvent(keyCode, key) {
+function keyEvent(keyCode, key3) {
   let event = document.createEvent("Event");
-  return event.initEvent("keydown", !0, !0), event.keyCode = keyCode, event.key = event.code = key, event;
+  return event.initEvent("keydown", !0, !0), event.keyCode = keyCode, event.key = event.code = key3, event;
 }
 function deepActiveElement(doc3) {
   let elt = doc3.activeElement;
@@ -10414,7 +10414,7 @@ function isRegExp(value) {
 }
 function objectIncludes(object1, object2, options = { strict: !0 }) {
   let keys2 = Object.keys(object2);
-  return keys2.length ? keys2.every((key) => options.strict ? object2[key] === object1[key] : isRegExp(object2[key]) ? object2[key].test(object1[key]) : object2[key] === object1[key]) : !0;
+  return keys2.length ? keys2.every((key3) => options.strict ? object2[key3] === object1[key3] : isRegExp(object2[key3]) ? object2[key3].test(object1[key3]) : object2[key3] === object1[key3]) : !0;
 }
 function findMarkInSet(marks, type, attributes = {}) {
   return marks.find((item) => item.type === type && objectIncludes(Object.fromEntries(Object.keys(attributes).map((k) => [k, item.attrs[k]])), attributes));
@@ -10669,7 +10669,7 @@ var insertDefaultBlock = (options = {}) => ({ tr: tr2, dispatch, editor: editor2
   typeof pos == "number" ? $pos = tr2.doc.resolve(pos) : pos ? $pos = pos : $pos = tr2.selection.$from;
   let defaultType = defaultBlockAt2($pos.parent.contentMatchAt($pos.index()));
   if (!defaultType) return !1;
-  let validAttrKeys = Object.keys(defaultType.spec.attrs || {}), filteredAttrs = attrs ? Object.fromEntries(Object.entries(attrs).filter(([key]) => validAttrKeys.includes(key))) : {}, node;
+  let validAttrKeys = Object.keys(defaultType.spec.attrs || {}), filteredAttrs = attrs ? Object.fromEntries(Object.entries(attrs).filter(([key3]) => validAttrKeys.includes(key3))) : {}, node;
   if (content) {
     let parsed = createNodeFromContent(content, editor2.schema);
     node = defaultType.createAndFill(filteredAttrs, parsed);
@@ -10713,13 +10713,13 @@ function normalizeKeyName2(name) {
   return alt && (result = `Alt-${result}`), ctrl && (result = `Ctrl-${result}`), meta && (result = `Meta-${result}`), shift2 && (result = `Shift-${result}`), result;
 }
 var keyboardShortcut = (name) => ({ editor: editor2, view, tr: tr2, dispatch }) => {
-  let keys2 = normalizeKeyName2(name).split(/-(?!$)/), key = keys2.find((item) => ![
+  let keys2 = normalizeKeyName2(name).split(/-(?!$)/), key3 = keys2.find((item) => ![
     "Alt",
     "Ctrl",
     "Meta",
     "Shift"
   ].includes(item)), event = new KeyboardEvent("keydown", {
-    key: key === "Space" ? " " : key,
+    key: key3 === "Space" ? " " : key3,
     altKey: keys2.includes("Alt"),
     ctrlKey: keys2.includes("Ctrl"),
     metaKey: keys2.includes("Meta"),
@@ -10923,7 +10923,7 @@ function structuralFields(spec, fields, path) {
 }
 function mergeType(name, local, external, fields) {
   return {
-    ...Object.fromEntries(Object.entries(local).filter(([key]) => key !== "attrs" && !Object.hasOwn(fields, key))),
+    ...Object.fromEntries(Object.entries(local).filter(([key3]) => key3 !== "attrs" && !Object.hasOwn(fields, key3))),
     ...structuralFields(external, fields, name),
     attrs: external.attrs
   };
@@ -11061,9 +11061,9 @@ function parseStyleEntries(styles) {
 function mergeAttributes(...objects) {
   return objects.filter((item) => !!item).reduce((items, item) => {
     let mergedAttributes = { ...items };
-    return Object.entries(item).forEach(([key, value]) => {
-      if (key === "__proto__") {
-        Object.defineProperty(mergedAttributes, key, {
+    return Object.entries(item).forEach(([key3, value]) => {
+      if (key3 === "__proto__") {
+        Object.defineProperty(mergedAttributes, key3, {
           configurable: !0,
           enumerable: !0,
           value,
@@ -11071,17 +11071,17 @@ function mergeAttributes(...objects) {
         });
         return;
       }
-      if (!mergedAttributes[key]) {
-        mergedAttributes[key] = value;
+      if (!mergedAttributes[key3]) {
+        mergedAttributes[key3] = value;
         return;
       }
-      if (key === "class") {
-        let valueClasses = value ? String(value).split(" ") : [], existingClasses = mergedAttributes[key] ? mergedAttributes[key].split(" ") : [], insertClasses = valueClasses.filter((valueClass) => !existingClasses.includes(valueClass));
-        mergedAttributes[key] = [...existingClasses, ...insertClasses].join(" ");
-      } else if (key === "style") {
-        let styleMap = new Map([...parseStyleEntries(mergedAttributes[key]), ...parseStyleEntries(value)]);
-        mergedAttributes[key] = Array.from(styleMap.entries()).map(([property, val]) => `${property}: ${val}`).join("; ");
-      } else mergedAttributes[key] = value;
+      if (key3 === "class") {
+        let valueClasses = value ? String(value).split(" ") : [], existingClasses = mergedAttributes[key3] ? mergedAttributes[key3].split(" ") : [], insertClasses = valueClasses.filter((valueClass) => !existingClasses.includes(valueClass));
+        mergedAttributes[key3] = [...existingClasses, ...insertClasses].join(" ");
+      } else if (key3 === "style") {
+        let styleMap = new Map([...parseStyleEntries(mergedAttributes[key3]), ...parseStyleEntries(value)]);
+        mergedAttributes[key3] = Array.from(styleMap.entries()).map(([property, val]) => `${property}: ${val}`).join("; ");
+      } else mergedAttributes[key3] = value;
     }), mergedAttributes;
   }, {});
 }
@@ -11112,7 +11112,7 @@ function injectExtensionAttributesToParseRule(parseRule, extensionAttributes) {
   };
 }
 function cleanUpSchemaItem(data) {
-  return Object.fromEntries(Object.entries(data).filter(([key, value]) => key === "attrs" && isEmptyObject(value) ? !1 : value != null));
+  return Object.fromEntries(Object.entries(data).filter(([key3, value]) => key3 === "attrs" && isEmptyObject(value) ? !1 : value != null));
 }
 function buildAttributeSpec(extensionAttribute) {
   var _extensionAttribute$a, _extensionAttribute$a2;
@@ -11253,8 +11253,8 @@ function getAttributes(state, typeOrName) {
 function removeDuplicates(array, by = JSON.stringify) {
   let seen = {};
   return array.filter((item) => {
-    let key = by(item);
-    return Object.prototype.hasOwnProperty.call(seen, key) ? !1 : seen[key] = !0;
+    let key3 = by(item);
+    return Object.prototype.hasOwnProperty.call(seen, key3) ? !1 : seen[key3] = !0;
   });
 }
 function simplifyChangedRanges(changes) {
@@ -11504,7 +11504,7 @@ var setMark = (typeOrName, attributes = {}) => ({ tr: tr2, state, dispatch }) =>
       });
     });
   return canSetMark(state, tr2, type);
-}, setMeta = (key, value) => ({ tr: tr2 }) => (tr2.setMeta(key, value), !0), setNode = (typeOrName, attributes = {}) => ({ state, dispatch, chain }) => {
+}, setMeta = (key3, value) => ({ tr: tr2 }) => (tr2.setMeta(key3, value), !0), setNode = (typeOrName, attributes = {}) => ({ state, dispatch, chain }) => {
   let type = getNodeType(typeOrName, state.schema), attributesToCopy;
   return state.selection.$anchor.sameParent(state.selection.$head) && (attributesToCopy = state.selection.$anchor.parent.attrs), type.isTextblock ? chain().command(({ commands }) => setBlockType2(type, {
     ...attributesToCopy,
@@ -11981,24 +11981,24 @@ function filterOutOfRangeDecorations({ decorations, from: from2, to, docSize, ex
 }
 function widgetKeyOf(decoration) {
   var _decoration$spec;
-  let key = (_decoration$spec = decoration.spec) === null || _decoration$spec === void 0 ? void 0 : _decoration$spec.key;
-  return typeof key == "string" ? key : void 0;
+  let key3 = (_decoration$spec = decoration.spec) === null || _decoration$spec === void 0 ? void 0 : _decoration$spec.key;
+  return typeof key3 == "string" ? key3 : void 0;
 }
 function findDuplicateWidgetKeys(decorationSet) {
   let extensionsByKey = /* @__PURE__ */ new Map(), counts = /* @__PURE__ */ new Map();
   for (let decoration of decorationSet.find()) {
     var _extensionName, _extensionsByKey$get, _counts$get;
-    let key = widgetKeyOf(decoration);
-    if (!key) continue;
-    let extension = (_extensionName = decoration.spec.extensionName) !== null && _extensionName !== void 0 ? _extensionName : "unknown", extensions = (_extensionsByKey$get = extensionsByKey.get(key)) !== null && _extensionsByKey$get !== void 0 ? _extensionsByKey$get : /* @__PURE__ */ new Set();
-    extensions.add(extension), extensionsByKey.set(key, extensions), counts.set(key, ((_counts$get = counts.get(key)) !== null && _counts$get !== void 0 ? _counts$get : 0) + 1);
+    let key3 = widgetKeyOf(decoration);
+    if (!key3) continue;
+    let extension = (_extensionName = decoration.spec.extensionName) !== null && _extensionName !== void 0 ? _extensionName : "unknown", extensions = (_extensionsByKey$get = extensionsByKey.get(key3)) !== null && _extensionsByKey$get !== void 0 ? _extensionsByKey$get : /* @__PURE__ */ new Set();
+    extensions.add(extension), extensionsByKey.set(key3, extensions), counts.set(key3, ((_counts$get = counts.get(key3)) !== null && _counts$get !== void 0 ? _counts$get : 0) + 1);
   }
-  return Array.from(extensionsByKey, ([key, extensions]) => ({
-    key,
+  return Array.from(extensionsByKey, ([key3, extensions]) => ({
+    key: key3,
     extensions
-  })).filter(({ key }) => {
+  })).filter(({ key: key3 }) => {
     var _counts$get2;
-    return ((_counts$get2 = counts.get(key)) !== null && _counts$get2 !== void 0 ? _counts$get2 : 0) > 1;
+    return ((_counts$get2 = counts.get(key3)) !== null && _counts$get2 !== void 0 ? _counts$get2 : 0) > 1;
   });
 }
 function isAttrStep(step) {
@@ -12052,8 +12052,8 @@ function getRebuildRanges(tr2, doc3) {
 }
 function mapDecorationSet(set, mapping, doc3, widgetKeys) {
   return set.map(mapping, doc3, { onRemove: (removedSpec) => {
-    let key = removedSpec?.key;
-    typeof key == "string" && widgetKeys.delete(key);
+    let key3 = removedSpec?.key;
+    typeof key3 == "string" && widgetKeys.delete(key3);
   } });
 }
 function mapDecorations(name, previous, tr2) {
@@ -12070,7 +12070,7 @@ function mergeDecorationSets(doc3, decorationSetsByExtension) {
 }
 function unionWidgetKeys(widgetKeysByExtension) {
   let merged = /* @__PURE__ */ new Set();
-  for (let keys2 of Object.values(widgetKeysByExtension)) for (let key of keys2) merged.add(key);
+  for (let keys2 of Object.values(widgetKeysByExtension)) for (let key3 of keys2) merged.add(key3);
   return merged;
 }
 function validateDecorationSpec(name, spec) {
@@ -12238,8 +12238,8 @@ var DecorationManager = class {
         docSize
       }));
       for (let decoration of stale) {
-        let key = widgetKeyOf(decoration);
-        key && widgetKeys.delete(key);
+        let key3 = widgetKeyOf(decoration);
+        key3 && widgetKeys.delete(key3);
       }
       set = set.remove(stale);
       let { decorations: pmDecorations, widgetKeys: addedKeys } = decorationsToPMDecorations(filterOutOfRangeDecorations({
@@ -12257,7 +12257,7 @@ var DecorationManager = class {
         warnedExtensions: this.warnedOutOfRangeExtensions
       }), name);
       set = set.add(newState.doc, pmDecorations);
-      for (let key of addedKeys) widgetKeys.add(key);
+      for (let key3 of addedKeys) widgetKeys.add(key3);
     }
     return {
       set,
@@ -12300,11 +12300,11 @@ var DecorationManager = class {
       this.warnedWidgetKeys.clear();
       return;
     }
-    let duplicateKeys = findDuplicateWidgetKeys(state.mergedDecorationSet), nextWarningKeys = new Set(duplicateKeys.map(({ key }) => key));
-    for (let { key, extensions } of duplicateKeys) {
-      if (this.warnedWidgetKeys.has(key)) continue;
+    let duplicateKeys = findDuplicateWidgetKeys(state.mergedDecorationSet), nextWarningKeys = new Set(duplicateKeys.map(({ key: key3 }) => key3));
+    for (let { key: key3, extensions } of duplicateKeys) {
+      if (this.warnedWidgetKeys.has(key3)) continue;
       let names = Array.from(extensions).map((name) => `"${name}"`).join(", ");
-      console.warn(`[tiptap warn]: Duplicate widget decoration key "${key}" in extension${extensions.size === 1 ? "" : "s"} ${names}. Widget decoration keys must be globally unique, otherwise ProseMirror misplaces the widget DOM. Use a stable, unique key (e.g. \`comment-\${id}\`).`);
+      console.warn(`[tiptap warn]: Duplicate widget decoration key "${key3}" in extension${extensions.size === 1 ? "" : "s"} ${names}. Widget decoration keys must be globally unique, otherwise ProseMirror misplaces the widget DOM. Use a stable, unique key (e.g. \`comment-\${id}\`).`);
     }
     this.warnedWidgetKeys = nextWarningKeys;
   }
@@ -12468,8 +12468,8 @@ ${indentedChild}`;
 }
 function mergeDeep(target, source) {
   let output = { ...target };
-  return isPlainObject(target) && isPlainObject(source) && Object.keys(source).forEach((key) => {
-    isPlainObject(source[key]) && isPlainObject(target[key]) ? output[key] = mergeDeep(target[key], source[key]) : output[key] = source[key];
+  return isPlainObject(target) && isPlainObject(source) && Object.keys(source).forEach((key3) => {
+    isPlainObject(source[key3]) && isPlainObject(target[key3]) ? output[key3] = mergeDeep(target[key3], source[key3]) : output[key3] = source[key3];
   }), output;
 }
 function updateMarkViewAttributes(checkMark, editor2, attrs = {}) {
@@ -13506,8 +13506,8 @@ var NodePos = class NodePos2 {
         if (Object.keys(attributes).length > 0) {
           let nodeAttributes = currentNode.node.attrs, attrKeys = Object.keys(attributes);
           for (let index = 0; index < attrKeys.length; index += 1) {
-            let key = attrKeys[index];
-            if (nodeAttributes[key] !== attributes[key]) break;
+            let key3 = attrKeys[index];
+            if (nodeAttributes[key3] !== attributes[key3]) break;
           }
         } else node = currentNode;
       currentNode = currentNode.parent;
@@ -13522,7 +13522,7 @@ var NodePos = class NodePos2 {
     if (!this.children || this.children.length === 0) return nodes;
     let attrKeys = Object.keys(attributes);
     return this.children.forEach((childPos) => {
-      firstItemOnly && nodes.length > 0 || (childPos.node.type.name === selector && attrKeys.every((key) => attributes[key] === childPos.node.attrs[key]) && nodes.push(childPos), !(firstItemOnly && nodes.length > 0) && (nodes = nodes.concat(childPos.querySelectorAll(selector, attributes, firstItemOnly))));
+      firstItemOnly && nodes.length > 0 || (childPos.node.type.name === selector && attrKeys.every((key3) => attributes[key3] === childPos.node.attrs[key3]) && nodes.push(childPos), !(firstItemOnly && nodes.length > 0) && (nodes = nodes.concat(childPos.querySelectorAll(selector, attributes, firstItemOnly))));
     }), nodes;
   }
   setAttribute(attributes) {
@@ -13754,11 +13754,11 @@ img.ProseMirror-separator {
       dragging: null,
       editable: !0,
       isDestroyed: !1
-    }, { get: (obj, key) => {
-      if (this.editorView) return this.editorView[key];
-      if (key === "state") return this.editorState;
-      if (key in obj) return Reflect.get(obj, key);
-      throw new Error(`[tiptap error]: The editor view is not available. Cannot access view['${key}']. The editor may not be mounted yet.`);
+    }, { get: (obj, key3) => {
+      if (this.editorView) return this.editorView[key3];
+      if (key3 === "state") return this.editorState;
+      if (key3 in obj) return Reflect.get(obj, key3);
+      throw new Error(`[tiptap error]: The editor view is not available. Cannot access view['${key3}']. The editor may not be mounted yet.`);
     } });
   }
   /**
@@ -15224,9 +15224,9 @@ Options.prototype = {
    * @param {MultiToken} [token] The token from linkify.tokenize
    * @returns {Opts[K] | any}
    */
-  get(key, operator, token) {
-    let isCallable = operator != null, option = this.o[key];
-    return option && (typeof option == "object" ? (option = token.t in option ? option[token.t] : defaults[key], typeof option == "function" && isCallable && (option = option(operator, token))) : typeof option == "function" && isCallable && (option = option(operator, token.t, token)), option);
+  get(key3, operator, token) {
+    let isCallable = operator != null, option = this.o[key3];
+    return option && (typeof option == "object" ? (option = token.t in option ? option[token.t] : defaults[key3], typeof option == "function" && isCallable && (option = option(operator, token))) : typeof option == "function" && isCallable && (option = option(operator, token.t, token)), option);
   },
   /**
    * @template {keyof Opts} L
@@ -15235,8 +15235,8 @@ Options.prototype = {
    * @param {MultiToken} [token]
    * @returns {Opts[L] | any}
    */
-  getObj(key, operator, token) {
-    let obj = this.o[key];
+  getObj(key3, operator, token) {
+    let obj = this.o[key3];
     return typeof obj == "function" && operator != null && (obj = obj(operator, token.t, token)), obj;
   },
   /**
@@ -16833,10 +16833,10 @@ var OrderedList = Node2.create({
             checked
           }), !0;
         }).run(), !editor2.isEditable && this.options.onReadOnlyChecked && (this.options.onReadOnlyChecked(node, checked) || (checkbox.checked = !checkbox.checked));
-      }), Object.entries(this.options.HTMLAttributes).forEach(([key, value]) => {
-        listItem.setAttribute(key, value);
-      }), listItem.dataset.checked = node.attrs.checked, checkbox.checked = node.attrs.checked, checkboxWrapper.append(checkbox, checkboxStyler), listItem.append(checkboxWrapper, content), Object.entries(HTMLAttributes).forEach(([key, value]) => {
-        listItem.setAttribute(key, value);
+      }), Object.entries(this.options.HTMLAttributes).forEach(([key3, value]) => {
+        listItem.setAttribute(key3, value);
+      }), listItem.dataset.checked = node.attrs.checked, checkbox.checked = node.attrs.checked, checkboxWrapper.append(checkbox, checkboxStyler), listItem.append(checkboxWrapper, content), Object.entries(HTMLAttributes).forEach(([key3, value]) => {
+        listItem.setAttribute(key3, value);
       });
       let prevRenderedAttributeKeys = new Set(Object.keys(HTMLAttributes));
       return {
@@ -16846,10 +16846,10 @@ var OrderedList = Node2.create({
           if (updatedNode.type !== this.type) return !1;
           listItem.dataset.checked = updatedNode.attrs.checked, checkbox.checked = updatedNode.attrs.checked, updateA11Y(updatedNode);
           let extensionAttributes = editor2.extensionManager.attributes, newHTMLAttributes = getRenderedAttributes(updatedNode, extensionAttributes), newKeys = new Set(Object.keys(newHTMLAttributes)), staticAttrs = this.options.HTMLAttributes;
-          return prevRenderedAttributeKeys.forEach((key) => {
-            newKeys.has(key) || (key in staticAttrs ? listItem.setAttribute(key, staticAttrs[key]) : listItem.removeAttribute(key));
-          }), Object.entries(newHTMLAttributes).forEach(([key, value]) => {
-            value == null ? key in staticAttrs ? listItem.setAttribute(key, staticAttrs[key]) : listItem.removeAttribute(key) : listItem.setAttribute(key, value);
+          return prevRenderedAttributeKeys.forEach((key3) => {
+            newKeys.has(key3) || (key3 in staticAttrs ? listItem.setAttribute(key3, staticAttrs[key3]) : listItem.removeAttribute(key3));
+          }), Object.entries(newHTMLAttributes).forEach(([key3, value]) => {
+            value == null ? key3 in staticAttrs ? listItem.setAttribute(key3, staticAttrs[key3]) : listItem.removeAttribute(key3) : listItem.setAttribute(key3, value);
           }), prevRenderedAttributeKeys = newKeys, !0;
         }
       };
@@ -18150,8 +18150,8 @@ function locate(doc3, issues, mapping, current) {
     if (!range) continue;
     let from2 = mapping.map(range.from, 1), to = mapping.map(range.to, -1);
     if (to <= from2 || current.textBetween(from2, to) !== issue.original) continue;
-    let key = `${issue.ruleId}:${from2}:${to}`;
-    seen.has(key) || (seen.add(key), located.push({ ...issue, key, from: from2, to }));
+    let key3 = `${issue.ruleId}:${from2}:${to}`;
+    seen.has(key3) || (seen.add(key3), located.push({ ...issue, key: key3, from: from2, to }));
   }
   return located.sort((a, b) => a.from - b.from);
 }
@@ -18590,11 +18590,11 @@ function fileName(title, extension) {
 }
 
 // app/src/dictation.ts
-var MAX_SECONDS = 120, worker2, nextId2 = 0, pending2 = /* @__PURE__ */ new Map(), onProgress, mirror = () => "";
+var MAX_SECONDS = 120, worker2, nextId2 = 0, pending2 = /* @__PURE__ */ new Map(), onProgress, partials = /* @__PURE__ */ new Map(), nextStream = 0, mirror = () => "";
 var workerModel = "";
 function failAll(error) {
   for (let settle of pending2.values()) settle({ ok: !1, error });
-  pending2.clear();
+  pending2.clear(), partials.clear();
 }
 async function getWorker2() {
   let model = mirror();
@@ -18607,17 +18607,19 @@ async function getWorker2() {
   };
   return worker2.onerror = fail, worker2.onmessageerror = fail, worker2.onmessage = ({ data }) => {
     if (data.type === "progress") return onProgress?.(data.loaded, data.total);
+    if (data.type === "partial") return partials.get(data.stream)?.(data);
     pending2.get(data.id)?.(data), pending2.delete(data.id);
   }, worker2;
 }
-async function ask(message, transfer = []) {
+async function ask(message, transfer = [], timeout) {
   let target = await getWorker2();
   return new Promise((resolve, reject) => {
-    let id = ++nextId2;
-    pending2.set(
-      id,
-      (data) => data.ok ? resolve(data) : reject(new Error(data.error))
-    ), target.postMessage({ id, ...message }, transfer);
+    let id = ++nextId2, timer = timeout === void 0 ? void 0 : setTimeout(() => {
+      pending2.delete(id), reject(new Error("timeout"));
+    }, timeout);
+    pending2.set(id, (data) => {
+      clearTimeout(timer), data.ok ? resolve(data) : reject(new Error(data.error));
+    }), target.postMessage({ id, ...message }, transfer);
   });
 }
 var speech = {
@@ -18628,9 +18630,37 @@ var speech = {
   remove: () => ask({ type: "delete" }),
   transcribe: (audio, englishInLatin = !1) => ask({ type: "transcribe", audio, englishInLatin }, [
     audio.buffer
-  ])
+  ]),
+  /** Transcribes while the person speaks: `push` each piece of audio as it
+   * is recorded; `partial` hears the text so far about once a second. */
+  async live(englishInLatin, partial) {
+    let stream = ++nextStream, target = await getWorker2();
+    partials.set(stream, partial), await ask({ type: "stream-start", stream, englishInLatin }, [], 3e3).catch(
+      (error) => {
+        throw partials.delete(stream), error;
+      }
+    );
+    let open = !0;
+    return {
+      push(audio) {
+        open && worker2 === target && target.postMessage({ type: "stream-audio", stream, audio });
+      },
+      async stop() {
+        open = !1;
+        try {
+          let { text } = await ask({ type: "stream-stop", stream });
+          return text;
+        } finally {
+          partials.delete(stream);
+        }
+      },
+      cancel() {
+        open = !1, partials.delete(stream), worker2 === target && target.postMessage({ type: "stream-cancel", stream });
+      }
+    };
+  }
 };
-async function record(level, capped) {
+async function record(level, capped, audio) {
   let stream = await navigator.mediaDevices.getUserMedia({
     audio: { channelCount: 1, echoCancellation: !0, noiseSuppression: !0 }
   }), context, source, processor;
@@ -18649,22 +18679,105 @@ async function record(level, capped) {
   };
   return processor.onaudioprocess = (event) => {
     if (finished2) return;
-    let input = event.inputBuffer.getChannelData(0);
-    chunks.push(new Float32Array(input)), length += input.length;
+    let input = event.inputBuffer.getChannelData(0), piece = new Float32Array(input);
+    chunks.push(piece), length += input.length, audio?.(piece);
     let peak = 0;
     for (let sample of input) peak = Math.max(peak, Math.abs(sample));
     level(Math.min(1, peak * 2.5)), length >= MAX_SECONDS * 16e3 && (release(), capped());
   }, source.connect(processor), processor.connect(context.destination), {
     async stop() {
       release();
-      let audio = new Float32Array(length), at = 0;
+      let audio2 = new Float32Array(length), at = 0;
       for (let chunk of chunks)
-        audio.set(chunk, at), at += chunk.length;
-      return audio;
+        audio2.set(chunk, at), at += chunk.length;
+      return audio2;
     },
     cancel: release
   };
 }
+
+// app/src/dictation-draft.ts
+var key = new PluginKey("sarvDictationDraft");
+function render2({ stable, text }, spaced) {
+  let box = document.createElement("span");
+  box.className = "dictation-draft", box.setAttribute("aria-hidden", "true");
+  let settled = stable && text.startsWith(stable) ? stable : "", changing = document.createElement("span");
+  return changing.className = "changing", changing.textContent = text.slice(settled.length), box.append(`${spaced ? " " : ""}${settled}`, changing), box;
+}
+function dictationDraft(editor2, at) {
+  let made = !1, plugin = new Plugin({
+    key,
+    state: {
+      init: () => made ? null : (made = !0, { pos: at, stable: "", text: "" }),
+      apply(tr2, draft) {
+        if (!draft) return null;
+        let next = tr2.getMeta(key);
+        return { ...draft, ...next, pos: tr2.mapping.map(draft.pos, -1) };
+      }
+    },
+    props: {
+      // While words are shown, the empty editor's placeholder is not.
+      attributes: (state) => key.getState(state)?.text ? { class: "dictating" } : {},
+      decorations(state) {
+        let draft = key.getState(state);
+        if (!draft?.text) return null;
+        let pos = Math.min(draft.pos, state.doc.content.size), before = state.doc.textBetween(Math.max(0, pos - 1), pos), spaced = !!before && !/\s/.test(before);
+        return DecorationSet.create(state.doc, [
+          Decoration.widget(pos, () => render2(draft, spaced), {
+            side: -1,
+            key: `${spaced}|${draft.stable}|${draft.text}`,
+            ignoreSelection: !0
+          })
+        ]);
+      }
+    }
+  });
+  return editor2.registerPlugin(plugin), {
+    update(stable, text) {
+      editor2.isDestroyed || editor2.view.dispatch(
+        editor2.state.tr.setMeta(key, { stable, text }).setMeta("addToHistory", !1)
+      );
+    },
+    remove() {
+      editor2.isDestroyed || editor2.unregisterPlugin(key);
+    }
+  };
+}
+
+// app/src/direction.ts
+var LETTER2 = new RegExp("\\p{L}", "u"), RIGHT_TO_LEFT = /[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}\p{Script=Adlam}]/u;
+function textDirection(text, fallback) {
+  let letter = LETTER2.exec(text)?.[0];
+  return letter ? RIGHT_TO_LEFT.test(letter) ? "rtl" : "ltr" : fallback;
+}
+function interfaceDirection() {
+  return document.documentElement.dir === "ltr" ? "ltr" : "rtl";
+}
+function decorate2(doc3) {
+  let previous = interfaceDirection(), found2 = [];
+  return doc3.descendants((node, pos) => {
+    if (!node.isBlock) return !1;
+    let dir = textDirection(node.textContent, previous);
+    return node.isTextblock && (previous = dir), found2.push(Decoration.node(pos, pos + node.nodeSize, { dir })), !node.isTextblock;
+  }), DecorationSet.create(doc3, found2);
+}
+var key2 = new PluginKey("sarvDirection"), BlockDirection = Extension.create({
+  name: "blockDirection",
+  addProseMirrorPlugins() {
+    return [
+      new Plugin({
+        key: key2,
+        state: {
+          init: (_, state) => decorate2(state.doc),
+          apply: (tr2, set) => tr2.docChanged ? decorate2(tr2.doc) : set
+        },
+        props: {
+          decorations: (state) => key2.getState(state)
+        }
+      })
+    ];
+  }
+});
 
 // app/src/main.ts
 setUiLanguage("fa");
@@ -18853,6 +18966,7 @@ function mountEditor(surface) {
       src_default.configure({ link: { openOnClick: !1 } }),
       Placeholder.configure({ placeholder: "\u0628\u0646\u0648\u06CC\u0633\u06CC\u062F \u06CC\u0627 \u0628\u0686\u0633\u0628\u0627\u0646\u06CC\u062F\u2026" }),
       CharacterCount,
+      BlockDirection,
       Issues,
       FixAsTyped
     ],
@@ -18972,8 +19086,8 @@ async function runCheck() {
   }
 }
 var ignoreKey = (issue) => `${issue.ruleId}|${issue.original}`, filter = "all";
-function setActive(key, reveal = !1) {
-  editor && (editor.view.dispatch(editor.state.tr.setMeta(issuesKey, { active: key })), key && reveal && (root.classList.add("show-panel"), panel.querySelector(`[data-key="${CSS.escape(key)}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" })));
+function setActive(key3, reveal = !1) {
+  editor && (editor.view.dispatch(editor.state.tr.setMeta(issuesKey, { active: key3 })), key3 && reveal && (root.classList.add("show-panel"), panel.querySelector(`[data-key="${CSS.escape(key3)}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" })));
 }
 function apply2(issue, replacement) {
   if (!editor) return;
@@ -19158,7 +19272,7 @@ function textOf(doc3, from2, to) {
   );
 }
 function openRewrite() {
-  editor && import("./chunks/byok-WUFLUT6F.js").then(openRewriteWithKey, () => toast(STALE));
+  editor && import("./chunks/byok-NI47E3U5.js").then(openRewriteWithKey, () => toast(STALE));
 }
 var STALE = "\u0627\u06CC\u0646 \u0628\u062E\u0634 \u0628\u0627\u0632 \u0646\u0634\u062F\u061B \u0634\u0627\u06CC\u062F \xAB\u0633\u0631\u0648\xBB \u0628\u0647\u200C\u0631\u0648\u0632 \u0634\u062F\u0647 \u06CC\u0627 \u0627\u06CC\u0646\u062A\u0631\u0646\u062A \u0642\u0637\u0639 \u0627\u0633\u062A. \u0635\u0641\u062D\u0647 \u0631\u0627 \u062F\u0648\u0628\u0627\u0631\u0647 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F.";
 function openRewriteWithKey(byok) {
@@ -19173,10 +19287,14 @@ function openRewriteWithKey(byok) {
       el(
         "p",
         { className: "note" },
-        byok.hasKey(settings) ? `\u0628\u0631\u0627\u06CC ${byok.providerLabel(settings)} \u06CC\u06A9 \u0645\u062F\u0644 \u0647\u0645 \u0644\u0627\u0632\u0645 \u0627\u0633\u062A: \u062F\u0631 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A \xAB\u0641\u0647\u0631\u0633\u062A \u0645\u062F\u0644\u200C\u0647\u0627\xBB \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F \u0648 \u06CC\u06A9\u06CC \u0631\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F.` : "\u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC \u0648 \u062A\u0631\u062C\u0645\u0647 \u0628\u0627 \u06A9\u0644\u06CC\u062F API \u062E\u0648\u062F\u062A\u0627\u0646 \u06A9\u0627\u0631 \u0645\u06CC\u200C\u06A9\u0646\u062F: \u0645\u062A\u0646 \u0627\u0632 \u0645\u0631\u0648\u0631\u06AF\u0631 \u0634\u0645\u0627 \u0645\u0633\u062A\u0642\u06CC\u0645 \u0628\u0647 \u0633\u0631\u0648\u06CC\u0633 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC\u200C\u0627\u06CC \u0645\u06CC\u200C\u0631\u0648\u062F \u06A9\u0647 \u0627\u0646\u062A\u062E\u0627\u0628 \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F \u0648 \xAB\u0633\u0631\u0648\xBB \u0622\u0646 \u0631\u0627 \u0646\u0645\u06CC\u200C\u0628\u06CC\u0646\u062F. \u06CC\u06A9 \u0633\u0631\u0648\u06CC\u0633 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F \u0648 \u06A9\u0644\u06CC\u062F\u0634 \u0631\u0627 \u0628\u06AF\u0630\u0627\u0631\u06CC\u062F."
+        byok.hasKey(settings) ? `\u0628\u0631\u0627\u06CC ${byok.providerLabel(settings)} \u06CC\u06A9 \u0645\u062F\u0644 \u0647\u0645 \u0644\u0627\u0632\u0645 \u0627\u0633\u062A: \u062F\u0631 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A \xAB\u0641\u0647\u0631\u0633\u062A \u0645\u062F\u0644\u200C\u0647\u0627\xBB \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F \u0648 \u06CC\u06A9\u06CC \u0631\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F.` : "\u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC \u0648 \u062A\u0631\u062C\u0645\u0647 \u0628\u0627 \u06A9\u0644\u06CC\u062F API \u062E\u0648\u062F\u062A\u0627\u0646 \u06A9\u0627\u0631 \u0645\u06CC\u200C\u06A9\u0646\u062F: \u0645\u062A\u0646 \u0627\u0632 \u0645\u0631\u0648\u0631\u06AF\u0631 \u0634\u0645\u0627 \u0645\u0633\u062A\u0642\u06CC\u0645 \u0628\u0647 \u0633\u0631\u0648\u06CC\u0633 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC\u200C\u0627\u06CC \u0645\u06CC\u200C\u0631\u0648\u062F \u06A9\u0647 \u0627\u0646\u062A\u062E\u0627\u0628 \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F \u0648 \xAB\u0633\u0631\u0648\xBB \u0622\u0646 \u0631\u0627 \u0646\u0645\u06CC\u200C\u0628\u06CC\u0646\u062F. \u06CC\u06A9 \u0633\u0631\u0648\u06CC\u0633 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F \u0648 \u06A9\u0644\u06CC\u062F\u0634 \u0631\u0627 \u0628\u06AF\u0630\u0627\u0631\u06CC\u062F." + (byok.SHARED_URL ? ` ${t("sharedAi.orTurnOn")}` : "")
       ),
       el("div", { className: "row" }, open)
     );
+    return;
+  }
+  if (byok.usesShared(settings)) {
+    openRewriteShared(byok);
     return;
   }
   let label = byok.providerLabel(settings);
@@ -19188,6 +19306,40 @@ function openRewriteWithKey(byok) {
     );
     return text === null ? null : { text, note: `\u0628\u0627 ${label}\u060C \u0628\u0627 \u06A9\u0644\u06CC\u062F \u062E\u0648\u062F\u062A\u0627\u0646` };
   });
+}
+function openRewriteShared(byok) {
+  let ownKey = el("button", { type: "button" }, t("sharedAi.useOwnKey"));
+  if (ownKey.onclick = () => void openSettings("ai-settings"), !byok.sharedIntroSeen()) {
+    let go = el(
+      "button",
+      { type: "button", className: "primary" },
+      t("sharedAi.continue")
+    );
+    go.onclick = () => {
+      byok.markSharedIntroSeen(), closeSheet(), openRewriteShared(byok);
+    }, openSheet(
+      t("sharedAi.introTitle"),
+      el("p", { className: "note" }, t("sharedAi.optionHelp")),
+      el("div", { className: "row" }, go, ownKey)
+    );
+    return;
+  }
+  let usedUp = byok.sharedUsedUp();
+  if (usedUp) {
+    openSheet(
+      "\u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC \u0648 \u062A\u0631\u062C\u0645\u0647",
+      el("p", { className: "note" }, usedUp),
+      el("div", { className: "row" }, ownKey)
+    );
+    return;
+  }
+  rewriteSheet(
+    (request, signal) => byok.runShared(
+      settings,
+      request,
+      signal
+    )
+  );
 }
 function rewriteSheet(send) {
   let range = selectedRange();
@@ -19205,7 +19357,7 @@ function rewriteSheet(send) {
       result.className = "result", result.textContent = reply.text, actions.hidden = !1, left.textContent = reply.note;
     } catch (error) {
       if (current !== controller) return;
-      result.className = "result error", result.textContent = error.message;
+      result.className = "result error", result.textContent = error.message, left.textContent = "";
     }
   }, tones = el(
     "div",
@@ -19316,7 +19468,11 @@ async function startDictation(target) {
     clock,
     stop,
     cancel
-  ), tick, active;
+  ), tick, showDraft, live = await speech.live(
+    settings.englishInLatin,
+    ({ stable, text }) => showDraft?.(stable, text)
+  ).catch(() => {
+  }), active;
   try {
     active = await record(
       (level) => {
@@ -19326,17 +19482,20 @@ async function startDictation(target) {
       },
       () => {
         toast("\u062F\u0648 \u062F\u0642\u06CC\u0642\u0647 \u0634\u062F\u061B \u0636\u0628\u0637 \u062A\u0645\u0627\u0645 \u0634\u062F."), stopDictation();
-      }
+      },
+      (piece) => live?.push(piece)
     );
   } catch {
-    toast(
+    live?.cancel(), toast(
       "\xAB\u0633\u0631\u0648\xBB \u0628\u0647 \u0645\u06CC\u06A9\u0631\u0648\u0641\u0648\u0646 \u062F\u0633\u062A\u0631\u0633\u06CC \u0646\u062F\u0627\u0631\u062F. \u062F\u0633\u062A\u0631\u0633\u06CC \u0631\u0627 \u062F\u0631 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A \u062F\u0633\u062A\u06AF\u0627\u0647 \u06CC\u0627 \u0645\u0631\u0648\u0631\u06AF\u0631 \u0628\u062F\u0647\u06CC\u062F."
     );
     return;
   }
   recording = active, target.on("transaction", follow);
+  let draft = dictationDraft(target, from2);
+  showDraft = draft.update;
   let finish = () => {
-    clearInterval(tick), target.off("transaction", follow), pill.remove(), recording === active && (recording = null), document.querySelector(".mic")?.classList.remove("on"), stopDictation = async () => {
+    clearInterval(tick), target.off("transaction", follow), showDraft = void 0, live?.cancel(), draft.remove(), pill.remove(), recording === active && (recording = null), document.querySelector(".mic")?.classList.remove("on"), stopDictation = async () => {
     }, cancelDictation = () => {
     };
   };
@@ -19355,7 +19514,13 @@ async function startDictation(target) {
     let audio = await active.stop();
     try {
       if (audio.length < 16e3 / 2) throw new Error("short");
-      let { text } = await speech.transcribe(audio, settings.englishInLatin);
+      let text;
+      try {
+        if (!live) throw new Error("not live");
+        text = await live.stop();
+      } catch {
+        ({ text } = await speech.transcribe(audio, settings.englishInLatin));
+      }
       if (!text) toast("\u0686\u06CC\u0632\u06CC \u0634\u0646\u06CC\u062F\u0647 \u0646\u0634\u062F.");
       else if (editor !== target || loadedId !== docId)
         await navigator.clipboard?.writeText(text).catch(() => {
@@ -19469,7 +19634,7 @@ function select(label, value, options, change) {
     "select",
     {},
     ...options.map(
-      ([key, text]) => el("option", { value: key, selected: key === value }, text)
+      ([key3, text]) => el("option", { value: key3, selected: key3 === value }, text)
     )
   );
   return node.onchange = () => change(node.value), el("label", { className: "field" }, el("span", {}, label), node);
@@ -19542,7 +19707,7 @@ async function openSettings(section) {
   {
     let byok;
     try {
-      byok = await import("./chunks/byok-WUFLUT6F.js");
+      byok = await import("./chunks/byok-NI47E3U5.js");
     } catch {
       toast(STALE);
       return;

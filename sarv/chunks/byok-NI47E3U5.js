@@ -1,7 +1,7 @@
 import {
   el,
   t
-} from "./chunk-ZDQBIRIG.js";
+} from "./chunk-ENA2AF36.js";
 import {
   checkMemorySyncInterval
 } from "./chunk-LJH2CGCT.js";
@@ -19037,6 +19037,7 @@ function errorMessage(error, provider) {
   return error instanceof ProviderError && error.code === "UNREACHABLE" ? `\u0627\u0631\u062A\u0628\u0627\u0637 \u0628\u0627 ${PROVIDERS[provider].label} \u0628\u0631\u0642\u0631\u0627\u0631 \u0646\u0634\u062F. \u0627\u062A\u0635\u0627\u0644 \u0627\u06CC\u0646\u062A\u0631\u0646\u062A \u0631\u0627 \u0628\u0631\u0631\u0633\u06CC \u06A9\u0646\u06CC\u062F \u0648 \u062F\u0648\u0628\u0627\u0631\u0647 \u0627\u0645\u062A\u062D\u0627\u0646 \u06A9\u0646\u06CC\u062F.` : providerErrorMessage(error, provider);
 }
 function ready(settings) {
+  if (usesShared(settings)) return !0;
   let current = config(settings);
   return !!current.apiKey && !!current.model;
 }
@@ -19057,6 +19058,145 @@ async function run(settings, request, signal) {
       return null;
     throw new Error(errorMessage(error, current.provider));
   }
+}
+var SHARED_URL = "", SHARED_OFF = "sarv.sharedAi.off", SHARED_SEEN = "sarv.sharedAi.seen";
+function sharedChosen() {
+  return !!SHARED_URL && store("local")?.getItem(SHARED_OFF) !== "1";
+}
+function setSharedChosen(on) {
+  on ? store("local")?.removeItem(SHARED_OFF) : store("local")?.setItem(SHARED_OFF, "1");
+}
+function usesShared(settings) {
+  return !hasKey(settings) && sharedChosen();
+}
+function sharedIntroSeen() {
+  return store("local")?.getItem(SHARED_SEEN) === "1";
+}
+function markSharedIntroSeen() {
+  store("local")?.setItem(SHARED_SEEN, "1");
+}
+var lastQuota;
+function readQuota(data) {
+  return typeof data?.remaining == "number" && typeof data?.limit == "number" && typeof data?.resetAt == "string" ? {
+    remaining: data.remaining,
+    limit: data.limit,
+    resetAt: data.resetAt,
+    ...typeof data.clientRemaining == "number" && typeof data.clientLimit == "number" ? { clientRemaining: data.clientRemaining, clientLimit: data.clientLimit } : {}
+  } : void 0;
+}
+function sharedUsedUp() {
+  return !lastQuota || Date.parse(lastQuota.resetAt) <= Date.now() ? "" : lastQuota.remaining === 0 ? t("sharedAi.limitReached") : lastQuota.clientRemaining === 0 ? t("sharedAi.clientLimit", { limit: lastQuota.clientLimit ?? 0 }) : "";
+}
+async function sharedQuota() {
+  if (!SHARED_URL) return null;
+  try {
+    let response = await fetch(`${SHARED_URL}/v1/quota`, {
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      signal: AbortSignal.timeout(8e3)
+    }), quota = readQuota(await response.json());
+    return !response.ok || !quota ? null : (lastQuota = quota, quota);
+  } catch {
+    return null;
+  }
+}
+function sharedError(status, data) {
+  switch (data?.error) {
+    case "daily_limit":
+      return t("sharedAi.limitReached");
+    case "client_limit":
+      return t("sharedAi.clientLimit", {
+        limit: typeof data.clientLimit == "number" ? data.clientLimit : 0
+      });
+    case "region":
+      return t("sharedAi.region");
+    case "too_long":
+      return t("sharedAi.tooLong", {
+        max: typeof data.maxChars == "number" ? data.maxChars : 6e3
+      });
+    case "body_too_large":
+      return t("sharedAi.tooLong", { max: 6e3 });
+    case "refused":
+      return t("sharedAi.refused");
+    case "busy":
+    case "timeout":
+      return t("sharedAi.busy");
+    case "unavailable":
+    case "not_configured":
+      return t("sharedAi.unavailable");
+  }
+  return status === 429 ? t("sharedAi.busy") : t("sharedAi.failed");
+}
+async function runShared(settings, request, signal) {
+  let verses;
+  if (request.style === "poetic" && settings.ganjoor) {
+    try {
+      verses = (await findVerses(request.text, signal)).filter((verse) => verse.text.length <= 300 && verse.poet.length <= 60).slice(0, 5).map(({ text, poet }) => ({ text, poet }));
+    } catch {
+    }
+    if (signal.aborted) return null;
+  }
+  let body = {
+    operation: request.operation,
+    text: request.text,
+    ...request.operation === "translate" ? { targetLanguage: request.targetLanguage } : { style: request.style },
+    ...request.register ? { register: request.register } : {},
+    ...request.englishInLatin ? { englishInLatin: !0 } : {},
+    ...verses?.length ? { verses } : {}
+  }, response;
+  try {
+    response = await fetch(`${SHARED_URL}/v1/write`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      // The worker gives Anthropic 120 seconds; wait a little longer.
+      signal: AbortSignal.any([signal, AbortSignal.timeout(135e3)])
+    });
+  } catch (error) {
+    if (signal.aborted) return null;
+    throw new Error(
+      error.name === "TimeoutError" ? t("sharedAi.busy") : t("sharedAi.offline")
+    );
+  }
+  let data = await response.json().catch(() => ({}));
+  if (signal.aborted) return null;
+  if (lastQuota = readQuota(data) ?? lastQuota, !response.ok || typeof data?.text != "string" || !data.text)
+    throw new Error(sharedError(response.status, data));
+  return {
+    text: data.text,
+    note: lastQuota?.clientRemaining !== void 0 ? t("sharedAi.noteYours", { remaining: lastQuota.clientRemaining }) : t("sharedAi.note", { remaining: lastQuota?.remaining ?? 0 })
+  };
+}
+function sharedSettings(settings) {
+  let toggle = el("input", { type: "checkbox", checked: sharedChosen() }), state = el("p", { className: "muted small", "aria-live": "polite" }), update = async () => {
+    if (hasKey(settings)) {
+      state.textContent = t("sharedAi.ownKeyWins");
+      return;
+    }
+    if (!sharedChosen()) {
+      state.textContent = "";
+      return;
+    }
+    let quota = await sharedQuota();
+    state.textContent = quota ? quota.clientRemaining !== void 0 ? t("sharedAi.remainingYours", {
+      clientRemaining: quota.clientRemaining,
+      clientLimit: quota.clientLimit ?? 0,
+      remaining: quota.remaining,
+      limit: quota.limit
+    }) : t("sharedAi.remaining", {
+      remaining: quota.remaining,
+      limit: quota.limit
+    }) : t("sharedAi.quotaUnknown");
+  };
+  return toggle.onchange = () => {
+    setSharedChosen(toggle.checked), toggle.checked && markSharedIntroSeen(), update();
+  }, update(), [
+    el("label", { className: "checks" }, toggle, t("sharedAi.option")),
+    el("p", { className: "muted small note" }, t("sharedAi.optionHelp")),
+    state
+  ];
 }
 function aiSettings(settings, save, reopen) {
   let provider = webProvider(settings), preset = PROVIDERS[provider], providerSelect = el(
@@ -19124,10 +19264,11 @@ function aiSettings(settings, save, reopen) {
   let ganjoor = el("input", { type: "checkbox", checked: settings.ganjoor });
   return ganjoor.onchange = () => void save({ ganjoor: ganjoor.checked }), [
     el("h3", { id: "ai-settings" }, "\u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC"),
+    ...SHARED_URL ? sharedSettings(settings) : [],
     el(
       "p",
       { className: "muted small note" },
-      "\u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC \u0648 \u062A\u0631\u062C\u0645\u0647 \u0628\u0627 \u06A9\u0644\u06CC\u062F API \u062E\u0648\u062F\u062A\u0627\u0646 \u0627\u0646\u062C\u0627\u0645 \u0645\u06CC\u200C\u0634\u0648\u062F. \u0645\u062A\u0646\u06CC \u06A9\u0647 \u0645\u06CC\u200C\u0641\u0631\u0633\u062A\u06CC\u062F \u0627\u0632 \u0645\u0631\u0648\u0631\u06AF\u0631 \u0634\u0645\u0627 \u0645\u0633\u062A\u0642\u06CC\u0645 \u0628\u0647 \u0633\u0631\u0648\u06CC\u0633\u06CC \u0645\u06CC\u200C\u0631\u0648\u062F \u06A9\u0647 \u0627\u06CC\u0646\u200C\u062C\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F \u0648 \u062A\u0627\u0628\u0639 \u0634\u0631\u0627\u06CC\u0637 \u0647\u0645\u0627\u0646 \u0633\u0631\u0648\u06CC\u0633 \u0627\u0633\u062A\u061B \xAB\u0633\u0631\u0648\xBB \u0633\u0631\u0648\u0631\u06CC \u0646\u062F\u0627\u0631\u062F \u0648 \u0622\u0646 \u0631\u0627 \u0646\u0645\u06CC\u200C\u0628\u06CC\u0646\u062F."
+      SHARED_URL ? t("sharedAi.ownKeyNote") : "\u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC \u0648 \u062A\u0631\u062C\u0645\u0647 \u0628\u0627 \u06A9\u0644\u06CC\u062F API \u062E\u0648\u062F\u062A\u0627\u0646 \u0627\u0646\u062C\u0627\u0645 \u0645\u06CC\u200C\u0634\u0648\u062F. \u0645\u062A\u0646\u06CC \u06A9\u0647 \u0645\u06CC\u200C\u0641\u0631\u0633\u062A\u06CC\u062F \u0627\u0632 \u0645\u0631\u0648\u0631\u06AF\u0631 \u0634\u0645\u0627 \u0645\u0633\u062A\u0642\u06CC\u0645 \u0628\u0647 \u0633\u0631\u0648\u06CC\u0633\u06CC \u0645\u06CC\u200C\u0631\u0648\u062F \u06A9\u0647 \u0627\u06CC\u0646\u200C\u062C\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F \u0648 \u062A\u0627\u0628\u0639 \u0634\u0631\u0627\u06CC\u0637 \u0647\u0645\u0627\u0646 \u0633\u0631\u0648\u06CC\u0633 \u0627\u0633\u062A\u061B \xAB\u0633\u0631\u0648\xBB \u0633\u0631\u0648\u0631\u06CC \u0646\u062F\u0627\u0631\u062F \u0648 \u0622\u0646 \u0631\u0627 \u0646\u0645\u06CC\u200C\u0628\u06CC\u0646\u062F."
     ),
     el(
       "label",
@@ -19172,17 +19313,25 @@ function aiSettings(settings, save, reopen) {
   ].filter((node) => node !== null);
 }
 export {
+  SHARED_URL,
   WEB_PROVIDERS,
   aiSettings,
   clearKey,
   defaultModel,
   getKey,
   hasKey,
+  markSharedIntroSeen,
   providerLabel,
   ready,
   remembers,
   run,
+  runShared,
   setKey,
   setRemember,
+  sharedChosen,
+  sharedIntroSeen,
+  sharedQuota,
+  sharedUsedUp,
+  usesShared,
   webProvider
 };

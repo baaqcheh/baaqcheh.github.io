@@ -9240,6 +9240,118 @@ ${u}`, c = n.createShaderModule({ code: d, label: t.name });
     return text.replace(/(^|[\s«])(ن?می) (?=[\u0600-\u06FF])/g, "$1$2‌").replace(/\s+([.،؛:!؟?])/g, "$1").trim();
   }
 
+  // src/speech-stream.ts
+  var MIN_PIECE = 16e3 / 5;
+  function windowCut(audio, start) {
+    let cut = start + WINDOW_SAMPLES, step = 16e3 / 10, quietest = 1 / 0;
+    for (let at = start + WINDOW_SAMPLES - 3 * 16e3; at + step <= start + WINDOW_SAMPLES; at += step / 2) {
+      let energy = 0;
+      for (let i = at; i < at + step; i++) energy += audio[i] * audio[i];
+      energy < quietest && ([quietest, cut] = [energy, at + step / 2]);
+    }
+    return cut;
+  }
+  function windows(audio) {
+    let out = [], start = 0;
+    for (; audio.length - start > WINDOW_SAMPLES; ) {
+      let cut = windowCut(audio, start);
+      out.push(audio.subarray(start, cut)), start = cut;
+    }
+    return audio.length - start > MIN_PIECE && out.push(audio.subarray(start)), out;
+  }
+  var SpeechStream = class {
+    constructor(options) {
+      this.options = options;
+      this.interval = options.interval ?? 1200, this.minNew = options.minNew ?? 16e3 * 0.3;
+    }
+    audio = new Float32Array(16e3 * 10);
+    length = 0;
+    /** Samples already in finished windows. */
+    committed = 0;
+    parts = [];
+    /** Audio length at the last update. */
+    heard = 0;
+    lastStart = -1 / 0;
+    busy = !1;
+    closed = !1;
+    timer;
+    chain = Promise.resolve();
+    interval;
+    minNew;
+    /** Recorded samples so far. */
+    get samples() {
+      return this.length;
+    }
+    push(chunk) {
+      if (!(this.closed || !chunk.length)) {
+        if (this.length + chunk.length > this.audio.length) {
+          let grown = new Float32Array(
+            Math.max(this.audio.length * 2, this.length + chunk.length)
+          );
+          grown.set(this.audio.subarray(0, this.length)), this.audio = grown;
+        }
+        this.audio.set(chunk, this.length), this.length += chunk.length, this.kick();
+      }
+    }
+    /** Ends the stream and returns the text of every piece, in order (as the
+     * one-shot transcription would), after any update under way. */
+    finish() {
+      return this.stopTimer(), this.closed = !0, this.serial(async () => (await this.commit(!0), this.length - this.committed > MIN_PIECE && this.parts.push(
+        await this.options.run(
+          this.audio.subarray(this.committed, this.length)
+        )
+      ), this.committed = this.length, [...this.parts]));
+    }
+    /** Ends the stream without finishing it. */
+    cancel() {
+      this.stopTimer(), this.closed = !0;
+    }
+    stopTimer() {
+      clearTimeout(this.timer), this.timer = void 0;
+    }
+    serial(work) {
+      let result = this.chain.then(work);
+      return this.chain = result.catch(() => {
+      }), result;
+    }
+    kick() {
+      this.busy || this.closed || this.timer || this.length - this.heard < this.minNew || (this.timer = setTimeout(
+        () => {
+          this.timer = void 0, this.start();
+        },
+        Math.max(0, this.lastStart + this.interval - Date.now())
+      ));
+    }
+    start() {
+      this.busy || this.closed || (this.busy = !0, this.lastStart = Date.now(), this.serial(() => this.update()).catch(() => {
+      }).finally(() => {
+        this.busy = !1, this.kick();
+      }));
+    }
+    /** Transcribes every window that is now final. An update stops when the
+     * stream is closed (cancelled, or finishing, which commits the rest
+     * itself), so a cancelled stream does not hold up the model. */
+    async commit(finishing = !1) {
+      for (; this.length - this.committed > WINDOW_SAMPLES; ) {
+        if (this.closed && !finishing) return;
+        let cut = windowCut(this.audio, this.committed), text = await this.options.run(
+          this.audio.subarray(this.committed, cut)
+        );
+        this.parts.push(text), this.committed = cut;
+      }
+    }
+    async update() {
+      if (await this.commit(), this.closed) return;
+      let end = this.length;
+      this.heard = end;
+      let tail = end - this.committed > MIN_PIECE ? await this.options.run(this.audio.subarray(this.committed, end)) : "";
+      this.closed || this.options.partial({
+        committed: this.parts.filter(Boolean).join(" "),
+        tail
+      });
+    }
+  };
+
   // src/wrong-word.ts
   var NUMBER_TOKEN = "<num>";
   var PERSIAN_LETTERS = "ءآأؤإئابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهیة", DIACRITICS = /[ؐ-ًؚ-ٰٟۖ-ۭ]/gu, LOOKALIKES = {
@@ -9438,19 +9550,6 @@ ${u}`, c = n.createShaderModule({ code: d, label: t.name });
         }
     throw new Error("runtime");
   }
-  function windows(audio) {
-    let out = [], start = 0;
-    for (; audio.length - start > WINDOW_SAMPLES; ) {
-      let cut = start + WINDOW_SAMPLES, step = 16e3 / 10, quietest = 1 / 0;
-      for (let at = start + WINDOW_SAMPLES - 3 * 16e3; at + step <= start + WINDOW_SAMPLES; at += step / 2) {
-        let energy = 0;
-        for (let i = at; i < at + step; i++) energy += audio[i] * audio[i];
-        energy < quietest && ([quietest, cut] = [energy, at + step / 2]);
-      }
-      out.push(audio.subarray(start, cut)), start = cut;
-    }
-    return audio.length - start > 16e3 / 5 && out.push(audio.subarray(start)), out;
-  }
   var english;
   function loadEnglish() {
     return english ??= fetch(`${base}tinyfix/english.tsv`).then((response) => {
@@ -9460,33 +9559,67 @@ ${u}`, c = n.createShaderModule({ code: d, label: t.name });
       throw english = void 0, error;
     });
   }
-  async function transcribe(audio, englishInLatin = !1) {
-    let model = await getSession(), { filters, tokens, blank } = await loadSidecars(), parts = [];
-    for (let piece of windows(audio)) {
-      let { features, frames } = logMel(piece, filters), result = await model.run({
-        processed_signal: new He("float16", toHalf(features), [
-          1,
-          80,
-          2005
-        ]),
-        processed_signal_length: new He(
-          "int64",
-          BigInt64Array.from([BigInt(frames)]),
-          [1]
-        )
-      }), logits = result.logits, [, steps, vocab] = logits.dims, usable = Math.min(
-        Number(result.encoded_lengths.data[0]),
-        steps
-      ), data = await logits.getData();
-      parts.push(ctcDecode(data, usable, vocab, tokens, blank));
-    }
+  async function hear(piece) {
+    let model = await getSession(), { filters, tokens, blank } = await loadSidecars(), { features, frames } = logMel(piece, filters), result = await model.run({
+      processed_signal: new He("float16", toHalf(features), [
+        1,
+        80,
+        2005
+      ]),
+      processed_signal_length: new He(
+        "int64",
+        BigInt64Array.from([BigInt(frames)]),
+        [1]
+      )
+    }), logits = result.logits, [, steps, vocab] = logits.dims, usable = Math.min(
+      Number(result.encoded_lengths.data[0]),
+      steps
+    ), data = await logits.getData();
+    return ctcDecode(data, usable, vocab, tokens, blank);
+  }
+  async function joined(parts, englishInLatin) {
     let text = tidyTranscript(parts.filter(Boolean).join(" "));
-    if (!englishInLatin) return text;
+    if (!englishInLatin || !text) return text;
     let table = await loadEnglish().catch(() => {
     });
     return table ? latinTranscript(text, table) : text;
   }
+  var running = Promise.resolve();
+  function hearInTurn(piece) {
+    let result = running.then(() => hear(piece));
+    return running = result.catch(() => {
+    }), result;
+  }
+  async function transcribe(audio, englishInLatin = !1) {
+    let parts = [];
+    for (let piece of windows(audio)) parts.push(await hearInTurn(piece));
+    return joined(parts, englishInLatin);
+  }
+  var live;
+  function startStream(id2, englishInLatin) {
+    live?.stream.cancel();
+    let stream = new SpeechStream({
+      run: hearInTurn,
+      partial: async ({ committed, tail }) => {
+        let [stable, all] = await Promise.all([
+          joined([committed], englishInLatin),
+          joined([committed, tail], englishInLatin)
+        ]);
+        live?.stream === stream && self.postMessage({ type: "partial", stream: id2, stable, text: all });
+      }
+    });
+    live = { id: id2, stream, englishInLatin }, running = running.then(() => getSession()).catch(() => {
+    });
+  }
   self.onmessage = async ({ data }) => {
+    if (data.type === "stream-audio") {
+      live && live.id === data.stream && live.stream.push(data.audio);
+      return;
+    }
+    if (data.type === "stream-cancel") {
+      live && live.id === data.stream && (live.stream.cancel(), live = void 0);
+      return;
+    }
     let reply = (message) => self.postMessage({ id: data.id, ...message });
     try {
       if (data.type === "status") {
@@ -9509,7 +9642,28 @@ ${u}`, c = n.createShaderModule({ code: d, label: t.name });
           backend,
           seconds: (performance.now() - started) / 1e3
         });
-      }
+      } else if (data.type === "stream-start")
+        startStream(data.stream, data.englishInLatin === !0), reply({ ok: !0 });
+      else if (data.type === "stream-stop") {
+        let current = live?.id === data.stream ? live : void 0;
+        if (!current) throw new Error("no stream");
+        let started = performance.now();
+        try {
+          let text = await joined(
+            await current.stream.finish(),
+            current.englishInLatin
+          );
+          reply({
+            ok: !0,
+            text,
+            backend,
+            seconds: (performance.now() - started) / 1e3
+          });
+        } finally {
+          live === current && (live = void 0);
+        }
+      } else
+        throw new Error(`unknown message: ${String(data.type)}`);
     } catch (error) {
       reply({ ok: !1, error: String(error?.message ?? error) });
     }
