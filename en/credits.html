@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f7efdc" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="How baaqcheh is made: the people, fonts, engines, models and data that baaqcheh and Sarv grow from." />
+    <title>How it’s made · Baaqcheh</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="fa" href="../credits.html" />
+    <link rel="preload" href="../assets/fonts/Parastoo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/Parastoo-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/home.css" />
+  </head>
+  <body>
+    <a class="skip" href="#made">Skip to content</a>
+    <header class="nav">
+      <a class="mark" href="./" aria-label="Baaqcheh, home" lang="fa">باغچه</a>
+      <nav aria-label="Links">
+        <a href="./#garden">The trees</a>
+        <a href="./#ways">How we grow</a>
+        <a class="wide" href="credits.html" aria-current="page">How it’s made</a>
+        <a class="wide" href="https://github.com/baaqcheh">GitHub</a>
+      </nav>
+      <a class="lang" href="../credits.html" hreflang="fa" lang="fa">فارسی</a>
+    </header>
+
+    <main>
+      <header class="page-head">
+        <div class="wrap">
+          <h1>How it’s made</h1>
+          <p class="lede">Baaqcheh grows on other people’s free work. This page says how baaqcheh and Sarv were made, and whose work they build on.</p>
+        </div>
+      </header>
+
+      <section class="credits" id="made" aria-labelledby="made-title">
+        <div class="wrap">
+          <h2 id="made-title">How it was made</h2>
+          <p>
+            Baaqcheh and its first tree, Sarv, were designed and built by the baaqcheh maintainers, with
+            Claude, Anthropic’s AI model, as a collaborator on code, copy and design through Claude Code.
+          </p>
+          <p>
+            The garden drawings are drawn as code: every cypress, willow, pomegranate and flower is an SVG
+            picture, given its crayon texture by noise filters.
+          </p>
+          <p>
+            On the home page, a small WebGL program paints that drawing live: the willow’s strands and the
+            grass sway in a wind that drifts across the garden, and a paint filter turns the scene into brush
+            strokes. Without WebGL the still drawing is shown instead; with reduced motion turned on, the
+            garden is painted once and stays still.
+          </p>
+          <p>
+            This website is made with HTML and CSS and hosted on GitHub Pages. The source of baaqcheh’s
+            tools is open on GitHub: <a href="https://github.com/baaqcheh">github.com/baaqcheh</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="credits" aria-labelledby="fonts-title">
+        <div class="wrap">
+          <h2 id="fonts-title">Fonts on this website</h2>
+          <ul class="credit-list">
+            <li>
+              <h3>Dastkhat <span lang="fa">دستخط</span></h3>
+              <p>For the name and the Persian headings. By the Dastkhat Project Authors, based on Vazirmatn by the Vazirmatn Project Authors.</p>
+              <a class="lic" href="../licenses/dastkhat-OFL-1.1.txt">SIL Open Font License 1.1</a>
+            </li>
+            <li>
+              <h3>Parastoo <span lang="fa">پرستو</span></h3>
+              <p>For the reading text, and the Latin type on these English pages. By Saber Rastikerdar.</p>
+              <a class="lic" href="../licenses/parastoo-OFL-1.1.txt">SIL Open Font License 1.1</a>
+            </li>
+          </ul>
+          <p class="note">To keep the pages light, each font is cut down to its Persian, Arabic and Latin letters.</p>
+        </div>
+      </section>
+
+      <section class="credits" aria-labelledby="sarv-title">
+        <div class="wrap">
+          <h2 id="sarv-title">What Sarv is made of</h2>
+          <p>
+            Sarv is a fork of <a href="https://github.com/zilvestro/grammai">grammai</a> by zilvestro. Both the
+            original grammai code and Sarv’s changes are licensed under
+            <a href="../sarv/licenses/sarv-GPL-3.0.txt">GPL-3.0-only</a>. The engines, data and libraries Sarv
+            ships keep their own licences. Sarv’s source:
+            <a href="https://github.com/baaqcheh/sarv">github.com/baaqcheh/sarv</a>
+          </p>
+          <ul class="credit-list">
+            <li>
+              <h3>Spelling</h3>
+              <p>nspell, a Hunspell-compatible spelling engine by Titus Wormer, with the Lilak Persian spelling dictionary (dictionary-fa 2.0.0).</p>
+              <a class="lic" href="../sarv/licenses/nspell.txt">MIT</a>
+              <a class="lic" href="../sarv/licenses/dictionary-fa.txt">Apache-2.0</a>
+            </li>
+            <li>
+              <h3>Grammar</h3>
+              <p>LingoTweaker 0.2.8, an independent Rust/WebAssembly port using LanguageTool-derived rules and data. The Persian rules are the work of LanguageTool’s contributors.</p>
+              <a class="lic" href="../sarv/licenses/sarv-grammar.txt">LGPL-2.1-or-later</a>
+              <a class="lic" href="../sarv/licenses/lingotweaker-THIRD_PARTY_NOTICES.md">Full attributions</a>
+            </li>
+            <li>
+              <h3>The tinyfix-fa context model</h3>
+              <p>
+                Sarv’s own model for real words in the wrong place. Its code adapts
+                <a href="https://github.com/y0u-0/tinyfix-ar">tinyfix-ar</a> (MIT), and it was trained on Persian
+                web text from HPLT 2.0 (CC0 1.0). The model files are non-commercial; the code that trains and
+                runs it is GPL-3.0-only.
+              </p>
+              <a class="lic" href="../sarv/licenses/tinyfix-fa-model-CC-BY-NC-4.0.txt">CC BY-NC 4.0</a>
+              <a class="lic" href="../sarv/licenses/tinyfix-ar-MIT.txt">tinyfix-ar · MIT</a>
+            </li>
+            <li>
+              <h3>CMUdict</h3>
+              <p>Carnegie Mellon University’s English pronouncing dictionary, which Sarv uses to spell English words in Persian letters.</p>
+              <a class="lic" href="../sarv/licenses/cmudict-BSD-2-Clause.txt">BSD 2-Clause</a>
+            </li>
+            <li>
+              <h3>Speech to text</h3>
+              <p>
+                Shenava Koochik v1.0 by Reza2kn, fine-tuned from NVIDIA’s Persian FastConformer Hybrid Large
+                (CC BY 4.0). It is downloaded only when you ask, and runs with Microsoft’s ONNX Runtime Web (MIT).
+              </p>
+              <a class="lic" href="../sarv/licenses/shenava-koochik-APACHE-2.0.txt">Apache-2.0</a>
+              <a class="lic" href="../sarv/licenses/onnxruntime-web-MIT.txt">ONNX Runtime Web · MIT</a>
+            </li>
+            <li>
+              <h3>Editor and libraries</h3>
+              <p>
+                Tiptap 3 and ProseMirror for the editor, docx for Word export, and Anthropic’s TypeScript SDK
+                (Apache-2.0) for the AI features. They run either with your own key or, where the Sarv website offers
+                it, with “Sarv’s shared Claude”: a service with a daily cap that sends requests to Anthropic with
+                baaqcheh’s key through a Cloudflare Worker. <a href="../sarv/privacy.html">Sarv’s privacy policy</a> has the details.
+              </p>
+              <a class="lic" href="../sarv/licenses/anthropic-sdk-APACHE-2.0.txt">Anthropic SDK · Apache-2.0</a>
+              <a class="lic" href="../sarv/licenses/app-libraries.txt">Every library and its licence</a>
+            </li>
+            <li>
+              <h3>Sarv’s fonts</h3>
+              <p>
+                <a href="../sarv/licenses/dastkhat-OFL-1.1.txt">Dastkhat</a>,
+                <a href="../sarv/licenses/vazirmatn-OFL-1.1.txt">Vazirmatn</a>,
+                <a href="../sarv/licenses/estedad-OFL-1.1.txt">Estedad</a>,
+                <a href="../sarv/licenses/parastoo-OFL-1.1.txt">Parastoo</a>,
+                <a href="../sarv/licenses/shabnam-OFL-1.1.txt">Shabnam</a>,
+                <a href="../sarv/licenses/ibmplexsansarabic-OFL-1.1.txt">IBM Plex Sans Arabic</a> and
+                <a href="../sarv/licenses/notonaskharabic-OFL-1.1.txt">Noto Naskh Arabic</a>.
+              </p>
+              <span class="lic">SIL Open Font License 1.1</span>
+            </li>
+          </ul>
+          <p class="note">
+            Project names on this page only identify their projects. Sarv is independent and is not
+            affiliated with grammai, Grammarly, LanguageTool, Anthropic or OpenAI.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <a class="mark small" href="./" lang="fa">باغچه</a>
+        <nav aria-label="Footer links">
+          <a href="credits.html" aria-current="page">How baaqcheh is made</a>
+          <a href="../sarv/privacy.html">Sarv’s privacy</a>
+          <a href="https://github.com/baaqcheh">GitHub</a>
+          <a href="../credits.html" hreflang="fa" lang="fa">فارسی</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

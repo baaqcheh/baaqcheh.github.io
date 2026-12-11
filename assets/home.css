@@ -1,3 +1,8 @@
+/* Type: two families, two jobs.
+   Dastkhat (a heavy, rounded cousin of Vazirmatn) is the voice: the name,
+   headings and the small UI labels. Parastoo, a calm book face with a Naskh
+   accent, carries the reading text, and its Latin serif is the companion
+   for the English pages. Both are subset to Persian, Arabic and Latin-1. */
 @font-face {
   font-family: "Baaqcheh Dastkhat";
   src: url("fonts/Dastkhat-Variable.woff2") format("woff2");
@@ -5,27 +10,58 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Baaqcheh Vazirmatn";
-  src: url("fonts/Vazirmatn.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Baaqcheh Parastoo";
+  src: url("fonts/Parastoo.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Baaqcheh Parastoo";
+  src: url("fonts/Parastoo-Bold.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 
 :root {
   --paper: #f7efdc;
-  --paper-deep: #efe3c6;
   --ink: #1f3527;
-  --ink-soft: #4b5f4f;
+  --ink-soft: #485b4b;
   --leaf: #1d6a3d;
   --leaf-deep: #18452f;
   --cream: #f7efdc;
-  --cream-soft: #d9e3c8;
+  --cream-soft: #dfe7cf;
   --sun: #f3a42c;
-  --pom: #c8432c;
-  --hand: "Baaqcheh Dastkhat", "Baaqcheh Vazirmatn", serif;
-  --text: "Baaqcheh Vazirmatn", system-ui, sans-serif;
-  --wrap: 68rem;
+  --sun-soft: #f7b84f;
+  --rule: rgb(31 53 39 / 0.14);
+
+  --display: "Baaqcheh Dastkhat", "Baaqcheh Parastoo", sans-serif;
+  --ui: "Baaqcheh Dastkhat", system-ui, sans-serif;
+  --text: "Baaqcheh Parastoo", "Baaqcheh Dastkhat", serif;
+
+  /* One container for every band: nav, hero, sections, footer. */
+  --wrap: 74rem;
+  --gutter: clamp(1.25rem, 4.5vw, 3rem);
+  --edge: max(var(--gutter), (100% - var(--wrap)) / 2);
+  --measure: 38rem;
+
+  --step-body: 1.125rem;
+  --step-lede: clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem);
+  --step-h1: clamp(5.25rem, 3rem + 9vw, 10.5rem);
+  --step-h2: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --step-h3: clamp(2.75rem, 1.9rem + 3.4vw, 4.25rem);
+  --step-dt: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem);
+  --space-section: clamp(4.5rem, 3rem + 6vw, 8rem);
+
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+/* English pages: Latin in Parastoo throughout; Persian words keep Dastkhat. */
+:root:lang(en) {
+  --display: "Baaqcheh Parastoo", Georgia, serif;
+  --ui: "Baaqcheh Parastoo", Georgia, serif;
+}
+:lang(en) [lang="fa"] {
+  --display: "Baaqcheh Dastkhat", sans-serif;
+  --ui: "Baaqcheh Dastkhat", sans-serif;
 }
 
 *,
@@ -35,7 +71,8 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 5rem;
+  scrollbar-color: rgb(31 53 39 / 0.35) var(--paper);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -46,12 +83,12 @@ body {
   margin: 0;
   background: var(--paper) var(--grain);
   color: var(--ink);
-  font: 400 1.0625rem/1.9 var(--text);
+  font: 400 var(--step-body) / 2 var(--text);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-:lang(en) body,
 body:lang(en) {
-  line-height: 1.65;
+  line-height: 1.6;
 }
 ::selection {
   background: var(--sun);
@@ -59,8 +96,11 @@ body:lang(en) {
 }
 a {
   color: inherit;
-  text-underline-offset: 0.3em;
   text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.32em;
+}
+a:hover {
+  text-decoration-thickness: 2.5px;
 }
 :focus-visible {
   outline: 3px solid var(--sun);
@@ -68,12 +108,23 @@ a {
   border-radius: 6px;
 }
 img,
-svg {
+svg,
+canvas {
   display: block;
 }
+p,
+dd,
+li {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+dt {
+  text-wrap: balance;
+}
 .wrap {
-  width: min(100% - 3rem, var(--wrap));
-  margin-inline: auto;
+  margin-inline: var(--edge);
 }
 .skip {
   position: absolute;
@@ -81,6 +132,7 @@ svg {
   top: -4rem;
   background: var(--ink);
   color: var(--cream);
+  font-family: var(--ui);
   padding: 0.5rem 1rem;
   border-radius: 8px;
   z-index: 20;
@@ -89,115 +141,86 @@ svg {
   top: 1rem;
 }
 
-/* Nav: one slim strip of paper that stays at the top. */
+/* Nav: one slim strip of paper, on the same edges as everything below. */
 .nav {
   position: sticky;
   top: 0;
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 2rem;
-  padding: 0.55rem clamp(1rem, 4vw, 2.5rem);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  min-height: 3.75rem;
+  padding-inline: var(--edge);
   background: var(--paper) var(--grain);
-  border-bottom: 1.5px solid rgb(31 53 39 / 0.12);
+  border-bottom: 1.5px solid var(--rule);
+  font-family: var(--ui);
 }
 .mark {
-  font: 800 1.9rem/1 var(--hand);
+  font: 850 1.75rem/1 var(--display);
   color: var(--leaf);
   text-decoration: none;
-  padding-block: 0.15rem 0.35rem;
-}
-.mark.small {
-  font-size: 1.6rem;
-  color: var(--cream);
+  /* Dastkhat's tall ascent sits the word high; nudge it onto the nav's centre. */
+  padding-block: 0.1rem 0.3rem;
 }
 .nav nav {
   display: flex;
-  gap: 1.5rem;
+  gap: clamp(1rem, 2.2vw, 1.75rem);
   margin-inline-end: auto;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 .nav nav a,
 .lang {
-  text-decoration: none;
+  white-space: nowrap;
   color: var(--ink-soft);
-  padding-block: 0.3rem;
+  text-decoration: none;
+  padding-block: 0.4rem;
+  transition: color 0.2s;
 }
 .nav nav a:hover,
-.lang:hover {
+.nav nav a[aria-current="page"] {
   color: var(--ink);
   text-decoration: underline;
+  text-decoration-thickness: 1.5px;
 }
 .lang {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
   border: 1.5px solid rgb(31 53 39 / 0.25);
   border-radius: 999px;
-  padding: 0.2rem 0.85rem;
+  padding: 0.5rem 0.95rem 0.55rem;
+}
+.lang:hover {
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
-/* Hero: the whole first view is the garden, the name written over the sky. */
-.hero {
-  position: relative;
-  min-height: min(100svh - 3.2rem, 62rem);
-  min-height: clamp(36rem, calc(100svh - 3.2rem), 62rem);
-  overflow: hidden;
-  isolation: isolate;
-}
-.scene,
-.scene img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.scene {
-  z-index: -1;
-}
-.hero-copy {
-  position: relative;
-  width: min(100% - 3rem, 84rem);
-  margin-inline: auto;
-  padding-top: clamp(2.5rem, 8vh, 6rem);
-  max-width: 84rem;
-}
-.hero-copy > * {
-  max-width: 32rem;
-}
-h1 {
-  margin: 0;
-  font: 850 clamp(5.5rem, 13vw, 11rem) / 1 var(--hand);
-  font-variation-settings: "wght" 850;
-  color: var(--leaf);
-  letter-spacing: 0;
-}
-.lede {
-  margin: 0.6rem 0 1.8rem;
-  font-size: clamp(1.2rem, 2vw, 1.5rem);
-  line-height: 1.7;
-  font-weight: 500;
-  color: var(--ink);
-}
+/* Buttons and links. The button's corners are uneven on purpose: cut paper. */
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.8rem 1.6rem;
+  gap: 0.9rem 1.75rem;
+  font-family: var(--ui);
 }
 .btn {
   display: inline-block;
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
   text-decoration: none;
   color: var(--cream);
   background: var(--leaf);
-  padding: 0.7rem 1.6rem 0.8rem;
+  padding: 0.7rem 1.65rem 0.75rem;
   border-radius: 14px 18px 12px 20px;
-  box-shadow: 0 2px 0 rgb(24 69 47 / 0.35), 0 8px 18px -8px rgb(24 69 47 / 0.55);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s;
+  box-shadow: 0 2px 0 rgb(24 69 47 / 0.3), 0 10px 20px -10px rgb(24 69 47 / 0.6);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s, box-shadow 0.3s;
 }
 .btn:hover {
   background: var(--leaf-deep);
   transform: translateY(-2px) rotate(-0.6deg);
+  box-shadow: 0 3px 0 rgb(24 69 47 / 0.3), 0 14px 24px -10px rgb(24 69 47 / 0.6);
 }
 .btn:active {
   transform: translateY(0);
@@ -208,17 +231,334 @@ h1 {
   box-shadow: 0 2px 0 rgb(0 0 0 / 0.2), 0 10px 20px -10px rgb(0 0 0 / 0.5);
 }
 .btn.on-dark:hover {
-  background: #f7b84f;
+  background: var(--sun-soft);
 }
 .link {
   font-weight: 600;
+  font-size: 1.0625rem;
   color: var(--ink);
 }
 .link.on-dark {
   color: var(--cream);
 }
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:hover {
+    transition: background-color 0.2s;
+    transform: none;
+  }
+}
 
-/* The willow is the one thing that moves: a slow breeze. */
+/* Hero: the whole first view is the garden, the name written over the sky. */
+.hero {
+  position: relative;
+  min-height: clamp(38rem, calc(100svh - 3.75rem), 62rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+.scene,
+.scene img,
+.scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene {
+  z-index: -1;
+}
+/* The canvas waits, invisible, until the garden script marks the hero ready;
+   then it fades in over the drawn poster, which fades away beneath it. */
+.scene canvas {
+  opacity: 0;
+}
+.scene img {
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero[data-garden="ready"] .scene canvas {
+  opacity: 1;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero[data-garden="ready"] .scene img {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene img,
+  .hero[data-garden="ready"] .scene canvas {
+    transition: none;
+  }
+}
+.hero-copy {
+  position: relative;
+  margin-inline: var(--edge);
+  padding-top: clamp(2.5rem, 7vh, 5.5rem);
+}
+h1 {
+  margin: 0;
+  font: 850 var(--step-h1) / 1.05 var(--display);
+  color: var(--leaf);
+  letter-spacing: 0;
+}
+.lede {
+  max-width: 34rem;
+  text-wrap: balance;
+  margin: 0.75rem 0 2rem;
+  font-size: var(--step-lede);
+  line-height: 1.75;
+  color: var(--ink);
+}
+:lang(en) .lede {
+  line-height: 1.45;
+}
+/* Keep the hero lede clear of the tall cypress at mid widths (768 on /en/). */
+@media (min-width: 761px) {
+  .hero .lede {
+    max-width: min(34rem, 55vw);
+  }
+}
+
+/* The garden section: a deep green sheet torn along its top edge. */
+.garden {
+  position: relative;
+  background: var(--leaf-deep) var(--grain);
+  color: var(--cream);
+  padding: var(--space-section) 0 clamp(3.5rem, 2.5rem + 4vw, 6rem);
+}
+.tear {
+  position: absolute;
+  top: -1.8rem;
+  left: 0;
+  width: 100%;
+  height: 2rem;
+  fill: var(--leaf-deep);
+}
+h2 {
+  font: 850 var(--step-h2) / 1.25 var(--display);
+  margin: 0 0 clamp(2rem, 1.5rem + 2vw, 3.25rem);
+}
+.tree {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) minmax(11rem, 17rem);
+  justify-content: space-between;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+.tree-art {
+  width: 100%;
+  height: auto;
+  margin-top: -5rem;
+}
+h3 {
+  font: 850 var(--step-h3) / 1.1 var(--display);
+  margin: 0;
+  color: var(--cream);
+}
+.tree-what {
+  margin: 0.35rem 0 1.25rem;
+  font: 700 1.25rem/1.5 var(--ui);
+  color: var(--sun);
+}
+.tree-body > p:not(.tree-what) {
+  margin: 0 0 2rem;
+  color: var(--cream-soft);
+  /* Light text on dark: a touch more air between lines. */
+  line-height: 2.05;
+}
+:lang(en) .tree-body > p:not(.tree-what) {
+  line-height: 1.7;
+}
+.seeds {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
+  padding-top: 2rem;
+  border-top: 1.5px dashed rgb(247 239 220 / 0.25);
+  color: var(--cream-soft);
+}
+.seeds p {
+  margin: 0;
+  max-width: var(--measure);
+}
+.seeds strong {
+  font-family: var(--ui);
+  font-weight: 700;
+  color: var(--cream);
+}
+.sprout {
+  width: 4rem;
+  height: 4rem;
+  flex: none;
+}
+
+/* Ways: three short rules, written on paper. */
+.ways {
+  padding: var(--space-section) 0;
+}
+.ways h2 {
+  color: var(--leaf);
+}
+.ways dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.75rem clamp(2rem, 4vw, 3.5rem);
+  margin: 0;
+}
+@media (min-width: 56rem) {
+  .ways dl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.ways dt {
+  display: inline;
+  font: 850 var(--step-dt) / 1.4 var(--display);
+  color: var(--ink);
+  background: linear-gradient(transparent 60%, rgb(243 164 44 / 0.45) 60%, rgb(243 164 44 / 0.45) 90%, transparent 90%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ways dd {
+  margin: 0.75rem 0 0;
+  color: var(--ink-soft);
+  max-width: 24rem;
+}
+
+/* Footer */
+.foot {
+  background: var(--ink);
+  color: var(--cream-soft);
+  padding: 2.25rem 0 2.5rem;
+  font: 500 0.9375rem/1.6 var(--ui);
+}
+.foot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.mark.small {
+  font-size: 1.5rem;
+  color: var(--cream);
+}
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+.foot a {
+  color: var(--cream-soft);
+}
+.foot a:hover {
+  color: var(--cream);
+}
+
+/* English home: the Persian name stays the mark, with a Latin line under it. */
+/* The «چ» dots hang low, so the Persian line gets its own taller box. */
+h1 [lang="fa"] {
+  display: block;
+  line-height: 1.3;
+}
+h1 .latin {
+  display: block;
+  margin-top: 0;
+  font: 700 var(--step-lede) / 1.3 var(--text);
+  color: var(--ink-soft);
+}
+h3 [lang="fa"] {
+  font-family: "Baaqcheh Dastkhat", sans-serif;
+  font-weight: 850;
+  font-size: 0.8em;
+  color: var(--sun);
+  margin-inline-start: 0.3em;
+}
+:lang(en) h2,
+:lang(en) h3,
+:lang(en) .ways dt {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+:lang(en) h2 {
+  line-height: 1.15;
+}
+
+/* Left-to-right pages mirror the garden, so the sky sits behind the words.
+   (The mirror applies to the canvas too.) */
+[dir="ltr"] .scene {
+  transform: scaleX(-1);
+}
+
+/* Credits page ("how baaqcheh is made"). Short Latin names and licence
+   ids never break across lines inside Persian text. */
+.credits bdi {
+  white-space: nowrap;
+}
+.page-head {
+  padding: clamp(3rem, 2rem + 5vw, 6rem) 0 clamp(2.5rem, 2rem + 2vw, 4rem);
+  border-bottom: 1.5px solid var(--rule);
+}
+.page-head h1 {
+  font-size: clamp(3.25rem, 2rem + 5vw, 6rem);
+  line-height: 1.15;
+}
+.page-head .lede {
+  max-width: var(--measure);
+  margin-bottom: 0;
+}
+.credits {
+  padding: clamp(3rem, 2rem + 4vw, 5.5rem) 0;
+}
+.credits + .credits {
+  padding-top: 0;
+}
+.credits h2 {
+  color: var(--leaf);
+  margin-bottom: 1.5rem;
+}
+.credits .wrap > p {
+  max-width: var(--measure);
+  margin: 0 0 1.25rem;
+}
+.credit-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: 2rem clamp(2rem, 4vw, 3.5rem);
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.credit-list li {
+  padding-top: 1.1rem;
+  border-top: 1.5px solid var(--rule);
+}
+.credit-list h3 {
+  font: 700 1.25rem/1.5 var(--ui);
+  color: var(--ink);
+  margin: 0 0 0.3rem;
+}
+.credit-list h3 [lang="fa"] {
+  font-size: 0.9em;
+  color: var(--leaf);
+}
+.credit-list p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.credit-list .lic {
+  display: inline-block;
+  margin-top: 0.5rem;
+  margin-inline-end: 1.1rem;
+  font: 500 0.875rem/1.6 var(--ui);
+  color: var(--leaf);
+}
+.credits .wrap > .note {
+  max-width: var(--measure);
+  margin: 2.75rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* Narrow screens: the garden goes under the words instead of behind them. */
 @media (max-width: 760px) {
   .hero {
     min-height: 0;
@@ -232,135 +572,11 @@ h1 {
     margin-top: -2rem;
   }
   .hero-copy {
-    padding-top: 2.2rem;
+    padding-top: 2.25rem;
   }
-  .nav {
-    gap: 1rem;
-  }
-  .nav nav {
-    gap: 1rem;
-    font-size: 0.9rem;
-  }
-  .nav nav a:last-child {
+  .nav .wide {
     display: none;
   }
-}
-
-/* The garden section: a deep green sheet torn along its top edge. */
-.garden {
-  position: relative;
-  background: var(--leaf-deep) var(--grain);
-  color: var(--cream);
-  padding: clamp(4rem, 9vw, 7rem) 0 clamp(4rem, 8vw, 6rem);
-}
-.tear {
-  position: absolute;
-  top: -1.8rem;
-  left: 0;
-  width: 100%;
-  height: 2rem;
-  fill: var(--leaf-deep);
-}
-h2 {
-  font: 800 clamp(2.4rem, 5vw, 3.6rem) / 1.2 var(--hand);
-  margin: 0 0 2.5rem;
-}
-.tree {
-  display: grid;
-  grid-template-columns: 1fr minmax(12rem, 19rem);
-  gap: clamp(1.5rem, 5vw, 5rem);
-  align-items: end;
-}
-.tree-art {
-  width: 100%;
-  height: auto;
-  margin-top: -6rem;
-}
-h3 {
-  font: 800 clamp(2.8rem, 6vw, 4.2rem) / 1 var(--hand);
-  margin: 0;
-  color: var(--cream);
-}
-.tree-what {
-  margin: 0.4rem 0 1rem;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--sun);
-}
-.tree-body > p:not(.tree-what) {
-  max-width: 38em;
-  margin: 0 0 1.8rem;
-  color: var(--cream-soft);
-}
-.seeds {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  margin-top: clamp(3.5rem, 7vw, 5rem);
-  padding-top: 2rem;
-  border-top: 1.5px dashed rgb(247 239 220 / 0.25);
-  color: var(--cream-soft);
-}
-.seeds p {
-  margin: 0;
-}
-.seeds strong {
-  color: var(--cream);
-}
-.sprout {
-  width: 4.5rem;
-  height: 4.5rem;
-  flex: none;
-}
-
-/* Ways: three short rules, written on paper. */
-.ways {
-  padding: clamp(4rem, 9vw, 7rem) 0;
-}
-.ways h2 {
-  color: var(--leaf);
-}
-.ways dl {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 2.5rem 3rem;
-  margin: 0;
-}
-.ways dt {
-  font: 800 1.9rem/1.3 var(--hand);
-  color: var(--ink);
-  background: linear-gradient(transparent 62%, rgb(243 164 44 / 0.45) 62%, rgb(243 164 44 / 0.45) 88%, transparent 88%);
-  display: inline;
-}
-.ways dd {
-  margin: 0.8rem 0 0;
-  color: var(--ink-soft);
-  max-width: 30em;
-}
-
-.foot {
-  background: var(--ink);
-  color: var(--cream-soft);
-  padding: 2rem 0 2.4rem;
-  font-size: 0.95rem;
-}
-.foot .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-}
-.foot nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.6rem;
-}
-.foot a {
-  color: var(--cream-soft);
-}
-.foot a:hover {
-  color: var(--cream);
 }
 @media (max-width: 680px) {
   .tree {
@@ -368,47 +584,7 @@ h3 {
   }
   .tree-art {
     order: -1;
-    width: 9rem;
-    margin: 0 0 1rem;
+    width: 8.5rem;
+    margin: 0 0 1.25rem;
   }
-}
-
-/* English page: the Persian name stays the mark, with a Latin line under it. */
-h1 .latin {
-  display: block;
-  margin-top: 0.4rem;
-  font: 700 clamp(1.1rem, 2vw, 1.4rem) / 1.3 var(--text);
-  color: var(--ink-soft);
-}
-:lang(en) .ways dt {
-  font-family: var(--text);
-  font-weight: 800;
-  font-size: 1.45rem;
-}
-:lang(en) h2,
-:lang(en) h3 {
-  font-family: var(--text);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-h3 [lang="fa"] {
-  font-family: var(--hand);
-  color: var(--sun);
-  margin-inline-start: 0.3em;
-}
-
-/* Left-to-right pages mirror the garden, so the sky sits behind the words. */
-[dir="ltr"] .scene {
-  transform: scaleX(-1);
-}
-
-p,
-dd {
-  text-wrap: pretty;
-}
-h1,
-h2,
-h3,
-dt {
-  text-wrap: balance;
 }
