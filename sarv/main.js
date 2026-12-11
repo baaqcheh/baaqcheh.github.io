@@ -1,10 +1,11 @@
 import {
+  ICONS,
   el,
   iconButton,
   setUiLanguage,
   t,
   toast
-} from "./chunks/chunk-PWZZ6KMN.js";
+} from "./chunks/chunk-ZDQBIRIG.js";
 import "./chunks/chunk-5J3HIRIZ.js";
 
 // node_modules/@tiptap/core/dist/rolldown-runtime-D7D4PA-g.js
@@ -18713,8 +18714,7 @@ function showEditor() {
     "header",
     { className: "topbar" },
     menu,
-    docTitle,
-    status,
+    el("div", { className: "title-group" }, docTitle, status),
     el(
       "div",
       { className: "actions" },
@@ -18768,25 +18768,81 @@ function renderDocList() {
     })
   );
 }
+var formatButtons = [];
 function formatBar() {
-  let button = (label, title, run3) => {
+  let button = (content, title, run3, active, className = "") => {
     let node = el(
       "button",
-      { type: "button", title, "aria-label": title },
-      label
+      {
+        type: "button",
+        title,
+        "aria-label": title,
+        "aria-pressed": "false",
+        className
+      },
+      content
     );
-    return node.onmousedown = (event) => event.preventDefault(), node.onclick = run3, node;
-  }, chain = () => editor.chain().focus();
+    return node.onmousedown = (event) => event.preventDefault(), node.onclick = run3, formatButtons.push({ node, active }), node;
+  }, drawn = (icon) => {
+    let span = el("span", { className: "drawn" });
+    return span.innerHTML = ICONS[icon], span;
+  }, chain = () => editor.chain().focus(), is = (name, attrs) => () => editor?.isActive(name, attrs) ?? !1, gap = () => el("span", { className: "gap", "aria-hidden": "true" });
   return el(
     "div",
     { className: "format-bar", role: "toolbar", "aria-label": "\u0642\u0627\u0644\u0628\u200C\u0628\u0646\u062F\u06CC" },
-    button("\u0628", "\u067E\u0631\u0631\u0646\u06AF", () => chain().toggleBold().run()),
-    button("\u062E", "\u06A9\u062C", () => chain().toggleItalic().run()),
-    button("\u0639\u06F1", "\u0639\u0646\u0648\u0627\u0646", () => chain().toggleHeading({ level: 2 }).run()),
-    button("\u2022", "\u0641\u0647\u0631\u0633\u062A", () => chain().toggleBulletList().run()),
-    button("\u06F1.", "\u0641\u0647\u0631\u0633\u062A \u0634\u0645\u0627\u0631\u0647\u200C\u062F\u0627\u0631", () => chain().toggleOrderedList().run()),
-    button("\xAB\xBB", "\u0646\u0642\u0644\u200C\u0642\u0648\u0644", () => chain().toggleBlockquote().run())
+    el(
+      "div",
+      { className: "format-row" },
+      button(
+        "\u0628",
+        "\u067E\u0631\u0631\u0646\u06AF",
+        () => chain().toggleBold().run(),
+        is("bold"),
+        "glyph bold"
+      ),
+      button(
+        "\u062E",
+        "\u06A9\u062C",
+        () => chain().toggleItalic().run(),
+        is("italic"),
+        "glyph italic"
+      ),
+      gap(),
+      button(
+        "\u0639\u0646\u0648\u0627\u0646",
+        "\u0639\u0646\u0648\u0627\u0646",
+        () => chain().toggleHeading({ level: 2 }).run(),
+        is("heading", { level: 2 }),
+        "word"
+      ),
+      gap(),
+      button(
+        drawn("list"),
+        "\u0641\u0647\u0631\u0633\u062A",
+        () => chain().toggleBulletList().run(),
+        is("bulletList"),
+        "flip"
+      ),
+      button(
+        drawn("numbered"),
+        "\u0641\u0647\u0631\u0633\u062A \u0634\u0645\u0627\u0631\u0647\u200C\u062F\u0627\u0631",
+        () => chain().toggleOrderedList().run(),
+        is("orderedList"),
+        "flip"
+      ),
+      button(
+        drawn("quote"),
+        "\u0646\u0642\u0644\u200C\u0642\u0648\u0644",
+        () => chain().toggleBlockquote().run(),
+        is("blockquote"),
+        "flip"
+      )
+    )
   );
+}
+function updateFormatButtons() {
+  for (let { node, active } of formatButtons)
+    node.setAttribute("aria-pressed", String(active()));
 }
 var checkTimer, saveTimer, pendingMapping = null, checkRun = 0;
 function mountEditor(surface) {
@@ -18821,7 +18877,7 @@ function mountEditor(surface) {
     onTransaction: ({ transaction }) => {
       pendingMapping && transaction.docChanged && pendingMapping.appendMapping(transaction.mapping);
       let { issues, active } = issueState(editor.state);
-      issues !== shownIssues ? renderPanel() : active !== shownActive && markActive(active);
+      issues !== shownIssues ? renderPanel() : active !== shownActive && markActive(active), updateFormatButtons();
     }
   });
 }
@@ -18957,7 +19013,7 @@ function renderPanel() {
             "aria-selected": String(category === filter)
           },
           t(`category.${category}`),
-          el("b", {}, (counts[category] ?? 0).toLocaleString("fa-IR"))
+          counts[category] ? el("b", {}, counts[category].toLocaleString("fa-IR")) : ""
         );
         return tab.onclick = () => {
           filter = category, renderPanel();
@@ -19032,9 +19088,18 @@ function renderPanel() {
     el("div", { className: "panel-head" }, el("h2", {}, "\u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u0647\u0627"), close2),
     tabs,
     cards.length ? el("div", { className: "cards" }, ...cards) : el(
-      "p",
+      "div",
       { className: "empty" },
-      issues.length ? "\u062F\u0631 \u0627\u06CC\u0646 \u062F\u0633\u062A\u0647 \u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u06CC \u0646\u06CC\u0633\u062A." : "\u0645\u062A\u0646 \u0634\u0645\u0627 \u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u06CC \u0646\u062F\u0627\u0631\u062F."
+      el("img", {
+        src: "brand/logo.svg",
+        alt: "",
+        className: "empty-mark"
+      }),
+      el(
+        "p",
+        {},
+        issues.length ? "\u062F\u0631 \u0627\u06CC\u0646 \u062F\u0633\u062A\u0647 \u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u06CC \u0646\u06CC\u0633\u062A." : "\u0645\u062A\u0646 \u0634\u0645\u0627 \u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u06CC \u0646\u062F\u0627\u0631\u062F."
+      )
     )
   );
 }
@@ -19093,7 +19158,7 @@ function textOf(doc3, from2, to) {
   );
 }
 function openRewrite() {
-  editor && import("./chunks/byok-UWZNIR5N.js").then(openRewriteWithKey, () => toast(STALE));
+  editor && import("./chunks/byok-WUFLUT6F.js").then(openRewriteWithKey, () => toast(STALE));
 }
 var STALE = "\u0627\u06CC\u0646 \u0628\u062E\u0634 \u0628\u0627\u0632 \u0646\u0634\u062F\u061B \u0634\u0627\u06CC\u062F \xAB\u0633\u0631\u0648\xBB \u0628\u0647\u200C\u0631\u0648\u0632 \u0634\u062F\u0647 \u06CC\u0627 \u0627\u06CC\u0646\u062A\u0631\u0646\u062A \u0642\u0637\u0639 \u0627\u0633\u062A. \u0635\u0641\u062D\u0647 \u0631\u0627 \u062F\u0648\u0628\u0627\u0631\u0647 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F.";
 function openRewriteWithKey(byok) {
@@ -19477,7 +19542,7 @@ async function openSettings(section) {
   {
     let byok;
     try {
-      byok = await import("./chunks/byok-UWZNIR5N.js");
+      byok = await import("./chunks/byok-WUFLUT6F.js");
     } catch {
       toast(STALE);
       return;

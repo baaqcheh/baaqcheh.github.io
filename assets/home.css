@@ -1,0 +1,414 @@
+@font-face {
+  font-family: "Baaqcheh Dastkhat";
+  src: url("fonts/Dastkhat-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Baaqcheh Vazirmatn";
+  src: url("fonts/Vazirmatn.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f7efdc;
+  --paper-deep: #efe3c6;
+  --ink: #1f3527;
+  --ink-soft: #4b5f4f;
+  --leaf: #1d6a3d;
+  --leaf-deep: #18452f;
+  --cream: #f7efdc;
+  --cream-soft: #d9e3c8;
+  --sun: #f3a42c;
+  --pom: #c8432c;
+  --hand: "Baaqcheh Dastkhat", "Baaqcheh Vazirmatn", serif;
+  --text: "Baaqcheh Vazirmatn", system-ui, sans-serif;
+  --wrap: 68rem;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  margin: 0;
+  background: var(--paper) var(--grain);
+  color: var(--ink);
+  font: 400 1.0625rem/1.9 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+:lang(en) body,
+body:lang(en) {
+  line-height: 1.65;
+}
+::selection {
+  background: var(--sun);
+  color: var(--ink);
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1.5px;
+}
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+img,
+svg {
+  display: block;
+}
+.wrap {
+  width: min(100% - 3rem, var(--wrap));
+  margin-inline: auto;
+}
+.skip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  z-index: 20;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* Nav: one slim strip of paper that stays at the top. */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.55rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--paper) var(--grain);
+  border-bottom: 1.5px solid rgb(31 53 39 / 0.12);
+}
+.mark {
+  font: 800 1.9rem/1 var(--hand);
+  color: var(--leaf);
+  text-decoration: none;
+  padding-block: 0.15rem 0.35rem;
+}
+.mark.small {
+  font-size: 1.6rem;
+  color: var(--cream);
+}
+.nav nav {
+  display: flex;
+  gap: 1.5rem;
+  margin-inline-end: auto;
+  font-size: 0.95rem;
+}
+.nav nav a,
+.lang {
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding-block: 0.3rem;
+}
+.nav nav a:hover,
+.lang:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.lang {
+  font-size: 0.9rem;
+  border: 1.5px solid rgb(31 53 39 / 0.25);
+  border-radius: 999px;
+  padding: 0.2rem 0.85rem;
+}
+
+/* Hero: the whole first view is the garden, the name written over the sky. */
+.hero {
+  position: relative;
+  min-height: min(100svh - 3.2rem, 62rem);
+  min-height: clamp(36rem, calc(100svh - 3.2rem), 62rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+.scene,
+.scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene {
+  z-index: -1;
+}
+.hero-copy {
+  position: relative;
+  width: min(100% - 3rem, 84rem);
+  margin-inline: auto;
+  padding-top: clamp(2.5rem, 8vh, 6rem);
+  max-width: 84rem;
+}
+.hero-copy > * {
+  max-width: 32rem;
+}
+h1 {
+  margin: 0;
+  font: 850 clamp(5.5rem, 13vw, 11rem) / 1 var(--hand);
+  font-variation-settings: "wght" 850;
+  color: var(--leaf);
+  letter-spacing: 0;
+}
+.lede {
+  margin: 0.6rem 0 1.8rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.7;
+  font-weight: 500;
+  color: var(--ink);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.6rem;
+}
+.btn {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  color: var(--cream);
+  background: var(--leaf);
+  padding: 0.7rem 1.6rem 0.8rem;
+  border-radius: 14px 18px 12px 20px;
+  box-shadow: 0 2px 0 rgb(24 69 47 / 0.35), 0 8px 18px -8px rgb(24 69 47 / 0.55);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s;
+}
+.btn:hover {
+  background: var(--leaf-deep);
+  transform: translateY(-2px) rotate(-0.6deg);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn.on-dark {
+  background: var(--sun);
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.2), 0 10px 20px -10px rgb(0 0 0 / 0.5);
+}
+.btn.on-dark:hover {
+  background: #f7b84f;
+}
+.link {
+  font-weight: 600;
+  color: var(--ink);
+}
+.link.on-dark {
+  color: var(--cream);
+}
+
+/* The willow is the one thing that moves: a slow breeze. */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .scene {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    margin-top: -2rem;
+  }
+  .hero-copy {
+    padding-top: 2.2rem;
+  }
+  .nav {
+    gap: 1rem;
+  }
+  .nav nav {
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+  .nav nav a:last-child {
+    display: none;
+  }
+}
+
+/* The garden section: a deep green sheet torn along its top edge. */
+.garden {
+  position: relative;
+  background: var(--leaf-deep) var(--grain);
+  color: var(--cream);
+  padding: clamp(4rem, 9vw, 7rem) 0 clamp(4rem, 8vw, 6rem);
+}
+.tear {
+  position: absolute;
+  top: -1.8rem;
+  left: 0;
+  width: 100%;
+  height: 2rem;
+  fill: var(--leaf-deep);
+}
+h2 {
+  font: 800 clamp(2.4rem, 5vw, 3.6rem) / 1.2 var(--hand);
+  margin: 0 0 2.5rem;
+}
+.tree {
+  display: grid;
+  grid-template-columns: 1fr minmax(12rem, 19rem);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: end;
+}
+.tree-art {
+  width: 100%;
+  height: auto;
+  margin-top: -6rem;
+}
+h3 {
+  font: 800 clamp(2.8rem, 6vw, 4.2rem) / 1 var(--hand);
+  margin: 0;
+  color: var(--cream);
+}
+.tree-what {
+  margin: 0.4rem 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--sun);
+}
+.tree-body > p:not(.tree-what) {
+  max-width: 38em;
+  margin: 0 0 1.8rem;
+  color: var(--cream-soft);
+}
+.seeds {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+  padding-top: 2rem;
+  border-top: 1.5px dashed rgb(247 239 220 / 0.25);
+  color: var(--cream-soft);
+}
+.seeds p {
+  margin: 0;
+}
+.seeds strong {
+  color: var(--cream);
+}
+.sprout {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex: none;
+}
+
+/* Ways: three short rules, written on paper. */
+.ways {
+  padding: clamp(4rem, 9vw, 7rem) 0;
+}
+.ways h2 {
+  color: var(--leaf);
+}
+.ways dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 2.5rem 3rem;
+  margin: 0;
+}
+.ways dt {
+  font: 800 1.9rem/1.3 var(--hand);
+  color: var(--ink);
+  background: linear-gradient(transparent 62%, rgb(243 164 44 / 0.45) 62%, rgb(243 164 44 / 0.45) 88%, transparent 88%);
+  display: inline;
+}
+.ways dd {
+  margin: 0.8rem 0 0;
+  color: var(--ink-soft);
+  max-width: 30em;
+}
+
+.foot {
+  background: var(--ink);
+  color: var(--cream-soft);
+  padding: 2rem 0 2.4rem;
+  font-size: 0.95rem;
+}
+.foot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+}
+.foot a {
+  color: var(--cream-soft);
+}
+.foot a:hover {
+  color: var(--cream);
+}
+@media (max-width: 680px) {
+  .tree {
+    grid-template-columns: 1fr;
+  }
+  .tree-art {
+    order: -1;
+    width: 9rem;
+    margin: 0 0 1rem;
+  }
+}
+
+/* English page: the Persian name stays the mark, with a Latin line under it. */
+h1 .latin {
+  display: block;
+  margin-top: 0.4rem;
+  font: 700 clamp(1.1rem, 2vw, 1.4rem) / 1.3 var(--text);
+  color: var(--ink-soft);
+}
+:lang(en) .ways dt {
+  font-family: var(--text);
+  font-weight: 800;
+  font-size: 1.45rem;
+}
+:lang(en) h2,
+:lang(en) h3 {
+  font-family: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+h3 [lang="fa"] {
+  font-family: var(--hand);
+  color: var(--sun);
+  margin-inline-start: 0.3em;
+}
+
+/* Left-to-right pages mirror the garden, so the sky sits behind the words. */
+[dir="ltr"] .scene {
+  transform: scaleX(-1);
+}
+
+p,
+dd {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+dt {
+  text-wrap: balance;
+}

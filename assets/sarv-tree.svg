@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 880"><defs><filter id="c" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="9" xChannelSelector="R" yChannelSelector="G" result="d0"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="5" result="n"/>
+<feDisplacementMap in="d0" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.55 0.07" numOctaves="3" seed="11" result="g"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 0.98 0 0 0 0 0.95 0 0 0 0 0.86 0 0 0 -4.2 1.85" result="sp"/>
+<feComposite in="sp" in2="d" operator="in" result="s"/>
+<feMerge><feMergeNode in="d"/><feMergeNode in="s"/></feMerge></filter></defs><g filter="url(#c)">
+<circle cx="440" cy="250" r="108" fill="#f3a42c"/>
+<path d="M20 880 C 120 812 220 800 300 800 C 390 800 490 812 590 880Z" fill="#4f8a4a"/>
+<path d="M300 60 C 276 150 250 260 230 370 C 210 480 196 580 204 670 C 210 735 244 780 288 792 L288 820 L314 820 L314 792 C 364 780 392 735 398 670 C 405 580 388 480 370 370 C 352 260 326 150 300 60Z" fill="#2f8a4c"/>
+<path d="M300 130 C 292 230 280 320 270 420" stroke="#6cbf6a" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M326 270 C 338 370 346 480 348 580" stroke="#6cbf6a" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M266 480 C 254 570 250 660 264 750" stroke="#6cbf6a" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M334 620 C 344 680 346 730 334 770" stroke="#6cbf6a" stroke-width="9" stroke-linecap="round" fill="none"/>
+</g></svg>
