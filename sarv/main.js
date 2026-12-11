@@ -5,7 +5,7 @@ import {
   setUiLanguage,
   t,
   toast
-} from "./chunks/chunk-ENA2AF36.js";
+} from "./chunks/chunk-LYJ336EY.js";
 import "./chunks/chunk-5J3HIRIZ.js";
 
 // node_modules/@tiptap/core/dist/rolldown-runtime-D7D4PA-g.js
@@ -24,51 +24,51 @@ function OrderedMap(content) {
 }
 OrderedMap.prototype = {
   constructor: OrderedMap,
-  find: function(key3) {
+  find: function(key4) {
     for (var i = 0; i < this.content.length; i += 2)
-      if (this.content[i] === key3) return i;
+      if (this.content[i] === key4) return i;
     return -1;
   },
   // :: (string) → ?any
   // Retrieve the value stored under `key`, or return undefined when
   // no such key exists.
-  get: function(key3) {
-    var found2 = this.find(key3);
+  get: function(key4) {
+    var found2 = this.find(key4);
     return found2 == -1 ? void 0 : this.content[found2 + 1];
   },
   // :: (string, any, ?string) → OrderedMap
   // Create a new map by replacing the value of `key` with a new
   // value, or adding a binding to the end of the map. If `newKey` is
   // given, the key of the binding will be replaced with that key.
-  update: function(key3, value, newKey) {
-    var self = newKey && newKey != key3 ? this.remove(newKey) : this, found2 = self.find(key3), content = self.content.slice();
-    return found2 == -1 ? content.push(newKey || key3, value) : (content[found2 + 1] = value, newKey && (content[found2] = newKey)), new OrderedMap(content);
+  update: function(key4, value, newKey) {
+    var self = newKey && newKey != key4 ? this.remove(newKey) : this, found2 = self.find(key4), content = self.content.slice();
+    return found2 == -1 ? content.push(newKey || key4, value) : (content[found2 + 1] = value, newKey && (content[found2] = newKey)), new OrderedMap(content);
   },
   // :: (string) → OrderedMap
   // Return a map with the given key removed, if it existed.
-  remove: function(key3) {
-    var found2 = this.find(key3);
+  remove: function(key4) {
+    var found2 = this.find(key4);
     if (found2 == -1) return this;
     var content = this.content.slice();
     return content.splice(found2, 2), new OrderedMap(content);
   },
   // :: (string, any) → OrderedMap
   // Add a new key to the start of the map.
-  addToStart: function(key3, value) {
-    return new OrderedMap([key3, value].concat(this.remove(key3).content));
+  addToStart: function(key4, value) {
+    return new OrderedMap([key4, value].concat(this.remove(key4).content));
   },
   // :: (string, any) → OrderedMap
   // Add a new key to the end of the map.
-  addToEnd: function(key3, value) {
-    var content = this.remove(key3).content.slice();
-    return content.push(key3, value), new OrderedMap(content);
+  addToEnd: function(key4, value) {
+    var content = this.remove(key4).content.slice();
+    return content.push(key4, value), new OrderedMap(content);
   },
   // :: (string, string, any) → OrderedMap
   // Add a key after the given key. If `place` is not found, the new
   // key is added to the end.
-  addBefore: function(place, key3, value) {
-    var without = this.remove(key3), content = without.content.slice(), found2 = without.find(place);
-    return content.splice(found2 == -1 ? content.length : found2, 0, key3, value), new OrderedMap(content);
+  addBefore: function(place, key4, value) {
+    var without = this.remove(key4), content = without.content.slice(), found2 = without.find(place);
+    return content.splice(found2 == -1 ? content.length : found2, 0, key4, value), new OrderedMap(content);
   },
   // :: ((key: string, value: any))
   // Call the given function for each key/value pair in the map, in
@@ -103,8 +103,8 @@ OrderedMap.prototype = {
   // Turn ordered map into a plain object.
   toObject: function() {
     var result = {};
-    return this.forEach(function(key3, value) {
-      result[key3] = value;
+    return this.forEach(function(key4, value) {
+      result[key4] = value;
     }), result;
   },
   // :: number
@@ -134,10 +134,10 @@ function findDiffStart(a, b, pos) {
     if (!childA.sameMarkup(childB))
       return pos;
     if (childA.isText && childA.text != childB.text) {
-      let tA = childA.text, tB = childB.text, j = 0;
-      for (; tA[j] == tB[j]; j++)
+      let tA = childA.text, tB = childB.text, j2 = 0;
+      for (; tA[j2] == tB[j2]; j2++)
         pos++;
-      return j && j < tA.length && j < tB.length && surrogateHigh(tA.charCodeAt(j - 1)) && surrogateLow(tA.charCodeAt(j)) && pos--, pos;
+      return j2 && j2 < tA.length && j2 < tB.length && surrogateHigh(tA.charCodeAt(j2 - 1)) && surrogateLow(tA.charCodeAt(j2)) && pos--, pos;
     }
     if (childA.content.size || childB.content.size) {
       let inner = findDiffStart(childA.content, childB.content, pos + 1);
@@ -215,11 +215,11 @@ var Fragment = class _Fragment {
   [`Node`](https://prosemirror.net/docs/ref/#model.Node.textBetween).
   */
   textBetween(from2, to, blockSeparator, leafText) {
-    let text = "", first2 = !0;
+    let text2 = "", first2 = !0;
     return this.nodesBetween(from2, to, (node, pos) => {
       let nodeText = node.isText ? node.text.slice(Math.max(from2, pos) - pos, to - pos) : node.isLeaf ? leafText ? typeof leafText == "function" ? leafText(node) : leafText : node.type.spec.leafText ? node.type.spec.leafText(node) : "" : "";
-      node.isBlock && (node.isLeaf && nodeText || node.isTextblock) && blockSeparator && (first2 ? first2 = !1 : text += blockSeparator), text += nodeText;
-    }, 0), text;
+      node.isBlock && (node.isLeaf && nodeText || node.isTextblock) && blockSeparator && (first2 ? first2 = !1 : text2 += blockSeparator), text2 += nodeText;
+    }, 0), text2;
   }
   /**
   Create a new fragment containing the combined content of this
@@ -1421,8 +1421,8 @@ var v8InternHack = (() => {
   mark(marks) {
     return marks == this.marks ? this : new _TextNode(this.type, this.attrs, this.text, marks);
   }
-  withText(text) {
-    return text == this.text ? this : new _TextNode(this.type, this.attrs, text, this.marks);
+  withText(text2) {
+    return text2 == this.text ? this : new _TextNode(this.type, this.attrs, text2, this.marks);
   }
   cut(from2 = 0, to = this.text.length) {
     return from2 == 0 && to == this.text.length ? this : this.withText(v8InternHack(this.text.slice(from2, to)));
@@ -1509,8 +1509,8 @@ var ContentMatch = class _ContentMatch {
   */
   compatible(other) {
     for (let i = 0; i < this.next.length; i++)
-      for (let j = 0; j < other.next.length; j++)
-        if (this.next[i].type == other.next[j].type)
+      for (let j2 = 0; j2 < other.next.length; j2++)
+        if (this.next[i].type == other.next[j2].type)
           return !0;
     return !1;
   }
@@ -1783,8 +1783,8 @@ function dfa(nfa2) {
 function checkForDeadEnds(match, stream) {
   for (let i = 0, work = [match]; i < work.length; i++) {
     let state = work[i], dead = !state.validEnd, nodes = [];
-    for (let j = 0; j < state.next.length; j++) {
-      let { type, next } = state.next[j];
+    for (let j2 = 0; j2 < state.next.length; j2++) {
+      let { type, next } = state.next[j2];
       nodes.push(type.name), dead && !(type.isText || type.hasRequiredAttrs()) && (dead = !1), work.indexOf(next) == -1 && work.push(next);
     }
     dead && stream.err("Only non-generatable nodes (" + nodes.join(", ") + ") in a required position (see https://prosemirror.net/docs/guide/#generatable)");
@@ -2111,9 +2111,9 @@ var Attribute = class {
   Create a text node in the schema. Empty text nodes are not
   allowed.
   */
-  text(text, marks) {
+  text(text2, marks) {
     let type = this.nodes.text;
-    return new TextNode(type, type.defaultAttrs, text, Mark.setFrom(marks));
+    return new TextNode(type, type.defaultAttrs, text2, Mark.setFrom(marks));
   }
   /**
   Create a mark with the given type and attributes.
@@ -2334,8 +2334,8 @@ var NodeContext = class {
     if (!(this.options & OPT_PRESERVE_WS)) {
       let last = this.content[this.content.length - 1], m;
       if (last && last.isText && (m = /[ \t\r\n\u000c]+$/.exec(last.text))) {
-        let text = last;
-        last.text.length == m[0].length ? this.content.pop() : this.content[this.content.length - 1] = text.withText(text.text.slice(0, text.text.length - m[0].length));
+        let text2 = last;
+        last.text.length == m[0].length ? this.content.pop() : this.content[this.content.length - 1] = text2.withText(text2.text.slice(0, text2.text.length - m[0].length));
       }
     }
     let content = Fragment.from(this.content);
@@ -2560,8 +2560,8 @@ var NodeContext = class {
     let pos = 0;
     for (let i = this.open; i >= 0; i--) {
       let content = this.nodes[i].content;
-      for (let j = content.length - 1; j >= 0; j--)
-        pos += content[j].nodeSize;
+      for (let j2 = content.length - 1; j2 >= 0; j2--)
+        pos += content[j2].nodeSize;
       i && pos++;
     }
     return pos;
@@ -2736,9 +2736,9 @@ var DOMSerializer = class _DOMSerializer {
   /**
   @internal
   */
-  serializeMark(mark, inline, options = {}) {
+  serializeMark(mark, inline2, options = {}) {
     let toDOM = this.marks[mark.type.name];
-    return toDOM && renderSpec(doc(options), toDOM(mark, inline), null, mark.attrs);
+    return toDOM && renderSpec(doc(options), toDOM(mark, inline2), null, mark.attrs);
   }
   static renderSpec(doc3, structure, xmlNS = null, blockArraysIn) {
     return typeof structure == "string" ? { dom: doc3.createTextNode(structure) } : renderSpec(doc3, structure, xmlNS, blockArraysIn);
@@ -3531,9 +3531,9 @@ function removeMark(tr2, from2, to, mark) {
       let end = Math.min(pos + node.nodeSize, to);
       for (let i = 0; i < toRemove.length; i++) {
         let style2 = toRemove[i], found2;
-        for (let j = 0; j < matched.length; j++) {
-          let m = matched[j];
-          m.step == step - 1 && style2.eq(matched[j].style) && (found2 = m);
+        for (let j2 = 0; j2 < matched.length; j2++) {
+          let m = matched[j2];
+          m.step == step - 1 && style2.eq(matched[j2].style) && (found2 = m);
         }
         found2 ? (found2.to = end, found2.step = step) : matched.push({ style: style2, from: Math.max(pos, from2), to: end, step });
       }
@@ -3548,8 +3548,8 @@ function clearIncompatible(tr2, pos, parentType, match = parentType.contentMatch
       replSteps.push(new ReplaceStep(cur, end, Slice.empty));
     else {
       match = allowed;
-      for (let j = 0; j < child.marks.length; j++)
-        parentType.allowsMarkType(child.marks[j].type) || tr2.step(new RemoveMarkStep(cur, end, child.marks[j]));
+      for (let j2 = 0; j2 < child.marks.length; j2++)
+        parentType.allowsMarkType(child.marks[j2].type) || tr2.step(new RemoveMarkStep(cur, end, child.marks[j2]));
       if (clearNewlines && child.isText && parentType.whitespace != "pre") {
         let m, newline = /\r?\n|\r/g, slice2;
         for (; m = newline.exec(child.text); )
@@ -4028,8 +4028,8 @@ function replaceRange(tr2, from2, to, slice2) {
     else if (def || !leftNode.type.isTextblock)
       break;
   }
-  for (let j = slice2.openStart; j >= 0; j--) {
-    let openDepth = (j + preferredDepth + 1) % (slice2.openStart + 1), insert = leftNodes[openDepth];
+  for (let j2 = slice2.openStart; j2 >= 0; j2--) {
+    let openDepth = (j2 + preferredDepth + 1) % (slice2.openStart + 1), insert = leftNodes[openDepth];
     if (insert)
       for (let i = 0; i < targetDepths.length; i++) {
         let targetDepth = targetDepths[(i + preferredTargetIndex) % targetDepths.length], expand = !0;
@@ -4231,7 +4231,7 @@ var Transform = class {
     let from2 = 1e9, to = -1e9;
     for (let i = 0; i < this.mapping.maps.length; i++) {
       let map2 = this.mapping.maps[i];
-      i && (from2 = map2.map(from2, 1), to = map2.map(to, -1)), map2.forEach((_f, _t, fromB, toB) => {
+      i && (from2 = map2.map(from2, 1), to = map2.map(to, -1)), map2.forEach((_f, _t2, fromB, toB) => {
         from2 = Math.min(from2, fromB), to = Math.max(to, toB);
       });
     }
@@ -4788,16 +4788,16 @@ var AllBookmark = {
     return new AllSelection(doc3);
   }
 };
-function findSelectionIn(doc3, node, pos, index, dir, text = !1) {
+function findSelectionIn(doc3, node, pos, index, dir, text2 = !1) {
   if (node.inlineContent)
     return TextSelection.create(doc3, pos);
   for (let i = index - (dir > 0 ? 0 : 1); dir > 0 ? i < node.childCount : i >= 0; i += dir) {
     let child = node.child(i);
     if (child.isAtom) {
-      if (!text && NodeSelection.isSelectable(child))
+      if (!text2 && NodeSelection.isSelectable(child))
         return NodeSelection.create(doc3, pos - (dir < 0 ? child.nodeSize : 0));
     } else {
-      let inner = findSelectionIn(doc3, child, pos + dir, dir < 0 ? child.childCount : 0, dir, text);
+      let inner = findSelectionIn(doc3, child, pos + dir, dir < 0 ? child.childCount : 0, dir, text2);
       if (inner)
         return inner;
     }
@@ -4917,33 +4917,33 @@ var UPDATED_SEL = 1, UPDATED_MARKS = 2, UPDATED_SCROLL = 4, Transaction = class 
   Replace the given range, or the selection if no range is given,
   with a text node containing the given string.
   */
-  insertText(text, from2, to) {
+  insertText(text2, from2, to) {
     let schema = this.doc.type.schema;
     if (from2 == null)
-      return text ? this.replaceSelectionWith(schema.text(text), !0) : this.deleteSelection();
+      return text2 ? this.replaceSelectionWith(schema.text(text2), !0) : this.deleteSelection();
     {
-      if (to == null && (to = from2), !text)
+      if (to == null && (to = from2), !text2)
         return this.deleteRange(from2, to);
       let marks = this.storedMarks;
       if (!marks) {
         let $from = this.doc.resolve(from2);
         marks = to == from2 ? $from.marks() : $from.marksAcross(this.doc.resolve(to));
       }
-      return this.replaceRangeWith(from2, to, schema.text(text, marks)), !this.selection.empty && this.selection.to == from2 + text.length && this.setSelection(Selection.near(this.selection.$to)), this;
+      return this.replaceRangeWith(from2, to, schema.text(text2, marks)), !this.selection.empty && this.selection.to == from2 + text2.length && this.setSelection(Selection.near(this.selection.$to)), this;
     }
   }
   /**
   Store a metadata property in this transaction, keyed either by
   name or by plugin.
   */
-  setMeta(key3, value) {
-    return this.meta[typeof key3 == "string" ? key3 : key3.key] = value, this;
+  setMeta(key4, value) {
+    return this.meta[typeof key4 == "string" ? key4 : key4.key] = value, this;
   }
   /**
   Retrieve a metadata property for a given name or plugin.
   */
-  getMeta(key3) {
-    return this.meta[typeof key3 == "string" ? key3 : key3.key];
+  getMeta(key4) {
+    return this.meta[typeof key4 == "string" ? key4 : key4.key];
   }
   /**
   Returns true if this transaction doesn't contain any metadata,
@@ -5073,8 +5073,8 @@ var FieldDesc = class {
           if (tr2 && newState.filterTransaction(tr2, i)) {
             if (tr2.setMeta("appendedTransaction", rootTr), !seen) {
               seen = [];
-              for (let j = 0; j < this.config.plugins.length; j++)
-                seen.push(j < i ? { state: newState, n: trs.length } : { state: this, n: 0 });
+              for (let j2 = 0; j2 < this.config.plugins.length; j2++)
+                seen.push(j2 < i ? { state: newState, n: trs.length } : { state: this, n: 0 });
             }
             trs.push(tr2), newState = newState.applyInner(tr2), haveNew = !0;
           }
@@ -5514,13 +5514,13 @@ function deleteBarrier(state, $cut, dispatch, dir) {
   if (target != null && target >= $cut.depth)
     return dispatch && dispatch(state.tr.lift(range, target).scrollIntoView()), !0;
   if (canDelAfter && textblockAt(after, "start", !0) && textblockAt(before, "end")) {
-    let at = before, wrap2 = [];
-    for (; wrap2.push(at), !at.isTextblock; )
-      at = at.lastChild;
+    let at2 = before, wrap2 = [];
+    for (; wrap2.push(at2), !at2.isTextblock; )
+      at2 = at2.lastChild;
     let afterText = after, afterDepth = 1;
     for (; !afterText.isTextblock; afterText = afterText.firstChild)
       afterDepth++;
-    if (at.canReplace(at.childCount, at.childCount, afterText.content)) {
+    if (at2.canReplace(at2.childCount, at2.childCount, afterText.content)) {
       if (dispatch) {
         let end = Fragment.empty;
         for (let i = wrap2.length - 1; i >= 0; i--)
@@ -5608,8 +5608,8 @@ var backspace = chainCommands(deleteSelection, joinBackward, selectNodeBackward)
   "Ctrl-a": selectTextblockStart,
   "Ctrl-e": selectTextblockEnd
 };
-for (let key3 in pcBaseKeymap)
-  macBaseKeymap[key3] = pcBaseKeymap[key3];
+for (let key4 in pcBaseKeymap)
+  macBaseKeymap[key4] = pcBaseKeymap[key4];
 var mac = typeof navigator < "u" ? /Mac|iP(hone|[oa]d)/.test(navigator.platform) : typeof os < "u" && os.platform ? os.platform() == "darwin" : !1;
 
 // node_modules/prosemirror-schema-list/dist/index.js
@@ -5806,9 +5806,9 @@ function selectionCollapsed(domSel) {
 function writeSelection(sel, range) {
   sel.collapse(range.anchorNode, range.anchorOffset), (range.focusNode != range.anchorNode || range.focusOffset != range.anchorOffset) && sel.extend(range.focusNode, range.focusOffset);
 }
-function keyEvent(keyCode, key3) {
+function keyEvent(keyCode, key4) {
   let event = document.createEvent("Event");
-  return event.initEvent("keydown", !0, !0), event.keyCode = keyCode, event.key = event.code = key3, event;
+  return event.initEvent("keydown", !0, !0), event.keyCode = keyCode, event.key = event.code = key4, event;
 }
 function deepActiveElement(doc3) {
   let elt = doc3.activeElement;
@@ -5816,16 +5816,16 @@ function deepActiveElement(doc3) {
     elt = elt.shadowRoot.activeElement;
   return elt;
 }
-function caretFromPoint(doc3, x, y) {
+function caretFromPoint(doc3, x2, y2) {
   if (doc3.caretPositionFromPoint)
     try {
-      let pos = doc3.caretPositionFromPoint(x, y);
+      let pos = doc3.caretPositionFromPoint(x2, y2);
       if (pos)
         return { node: pos.offsetNode, offset: Math.min(nodeSize(pos.offsetNode), pos.offset) };
     } catch {
     }
   if (doc3.caretRangeFromPoint) {
-    let range = doc3.caretRangeFromPoint(x, y);
+    let range = doc3.caretRangeFromPoint(x2, y2);
     if (range)
       return { node: range.startContainer, offset: Math.min(nodeSize(range.startContainer), range.startOffset) };
   }
@@ -5901,8 +5901,8 @@ function scrollRectIntoView(view, rect, startDOM) {
 }
 function storeScrollPos(view) {
   let rect = view.dom.getBoundingClientRect(), startY = Math.max(0, rect.top), refDOM, refTop;
-  for (let x = (rect.left + rect.right) / 2, y = startY + 1; y < Math.min(innerHeight, rect.bottom); y += 5) {
-    let dom = view.root.elementFromPoint(x, y);
+  for (let x2 = (rect.left + rect.right) / 2, y2 = startY + 1; y2 < Math.min(innerHeight, rect.bottom); y2 += 5) {
+    let dom = view.root.elementFromPoint(x2, y2);
     if (!dom || dom == view.dom || !view.dom.contains(dom))
       continue;
     let localRect = dom.getBoundingClientRect();
@@ -5997,8 +5997,8 @@ function posFromElement(view, elt, coords) {
   }
   return { pos: view.docView.posFromDOM(node, offset, bias), affinity: affinityFromCoords(node, offset, coords) };
 }
-function horizDist(x, rect) {
-  return x < rect.left ? rect.left - x : x > rect.right ? x - rect.right : 0;
+function horizDist(x2, rect) {
+  return x2 < rect.left ? rect.left - x2 : x2 > rect.right ? x2 - rect.right : 0;
 }
 function affinityFromCoords(node, offset, coords) {
   let before = rectNextTo(node, offset, -1), after = rectNextTo(node, offset, 1);
@@ -6031,8 +6031,8 @@ function elementFromPoint(element, coords, box) {
       let child = element.childNodes[i];
       if (isElt(child)) {
         let rects = child.getClientRects();
-        for (let j = 0; j < rects.length; j++) {
-          let rect = rects[j];
+        for (let j2 = 0; j2 < rects.length; j2++) {
+          let rect = rects[j2];
           if (inRect(coords, rect))
             return elementFromPoint(child, coords, rect);
         }
@@ -6133,14 +6133,14 @@ function coordsAtPos(view, pos, side) {
 function flattenV(rect, left) {
   if (rect.width == 0)
     return rect;
-  let x = left ? rect.left : rect.right;
-  return { top: rect.top, bottom: rect.bottom, left: x, right: x };
+  let x2 = left ? rect.left : rect.right;
+  return { top: rect.top, bottom: rect.bottom, left: x2, right: x2 };
 }
 function flattenH(rect, top) {
   if (rect.height == 0)
     return rect;
-  let y = top ? rect.top : rect.bottom;
-  return { top: y, bottom: y, left: rect.left, right: rect.right };
+  let y2 = top ? rect.top : rect.bottom;
+  return { top: y2, bottom: y2, left: rect.left, right: rect.right };
 }
 function withFlushedState(view, state, f) {
   let viewState = view.state, active = view.root.activeElement;
@@ -6410,8 +6410,8 @@ var ViewDesc = class {
         if (from2 >= childBase && to <= end - child.border && child.node && child.contentDOM && this.contentDOM.contains(child.contentDOM))
           return child.parseRange(from2, to, childBase);
         from2 = offset;
-        for (let j = i; j > 0; j--) {
-          let prev = this.children[j - 1];
+        for (let j2 = i; j2 > 0; j2--) {
+          let prev = this.children[j2 - 1];
           if (prev.size && prev.dom.parentNode == this.contentDOM && !prev.emptyChildAt(1)) {
             fromOffset = domIndex(prev.dom) + 1;
             break;
@@ -6422,8 +6422,8 @@ var ViewDesc = class {
       }
       if (fromOffset > -1 && (end > to || i == this.children.length - 1)) {
         to = end;
-        for (let j = i + 1; j < this.children.length; j++) {
-          let next = this.children[j];
+        for (let j2 = i + 1; j2 < this.children.length; j2++) {
+          let next = this.children[j2];
           if (next.size && next.dom.parentNode == this.contentDOM && !next.emptyChildAt(-1)) {
             toOffset = domIndex(next.dom);
             break;
@@ -6475,7 +6475,7 @@ var ViewDesc = class {
   get ignoreForSelection() {
     return !1;
   }
-  isText(text) {
+  isText(text2) {
     return !1;
   }
 }, WidgetViewDesc = class extends ViewDesc {
@@ -6518,8 +6518,8 @@ var ViewDesc = class {
     return this.widget.type.side;
   }
 }, CompositionViewDesc = class extends ViewDesc {
-  constructor(parent, dom, textDOM, text) {
-    super(parent, [], dom, null), this.textDOM = textDOM, this.text = text;
+  constructor(parent, dom, textDOM, text2) {
+    super(parent, [], dom, null), this.textDOM = textDOM, this.text = text2;
   }
   get size() {
     return this.text.length;
@@ -6537,9 +6537,9 @@ var ViewDesc = class {
   constructor(parent, mark, dom, contentDOM, spec) {
     super(parent, [], dom, contentDOM), this.mark = mark, this.spec = spec;
   }
-  static create(parent, mark, inline, view) {
-    let custom = view.nodeViews[mark.type.name], spec = custom && custom(mark, view, inline);
-    return (!spec || !spec.dom) && (spec = DOMSerializer.renderSpec(document, mark.type.spec.toDOM(mark, inline), null, mark.attrs)), new _MarkViewDesc(parent, mark, spec.dom, spec.contentDOM || spec.dom, spec);
+  static create(parent, mark, inline2, view) {
+    let custom = view.nodeViews[mark.type.name], spec = custom && custom(mark, view, inline2);
+    return (!spec || !spec.dom) && (spec = DOMSerializer.renderSpec(document, mark.type.spec.toDOM(mark, inline2), null, mark.attrs)), new _MarkViewDesc(parent, mark, spec.dom, spec.contentDOM || spec.dom, spec);
   }
   parseRule() {
     return this.damage & 4 || this.mark.type.spec.reparseInView ? null : { mark: this.mark.type.name, attrs: this.mark.attrs, contentElement: this.contentDOM };
@@ -6634,14 +6634,14 @@ var ViewDesc = class {
   // separate step, syncs the DOM inside `this.contentDOM` to
   // `this.children`.
   updateChildren(view, pos) {
-    let inline = this.node.inlineContent, off = pos, composition = view.composing ? this.localCompositionInfo(view, pos) : null, localComposition = composition && composition.pos > -1 ? composition : null, compositionInChild = composition && composition.pos < 0, updater = new ViewTreeUpdater(this, localComposition && localComposition.node, view), addBuffers = this.node.inlineContent, atBufferPos = addBuffers && this.node.isBlock;
+    let inline2 = this.node.inlineContent, off = pos, composition = view.composing ? this.localCompositionInfo(view, pos) : null, localComposition = composition && composition.pos > -1 ? composition : null, compositionInChild = composition && composition.pos < 0, updater = new ViewTreeUpdater(this, localComposition && localComposition.node, view), addBuffers = this.node.inlineContent, atBufferPos = addBuffers && this.node.isBlock;
     iterDeco(this.node, this.innerDeco, (widget, i, insideNode) => {
-      widget.spec.marks ? updater.syncToMarks(widget.spec.marks, inline, view, i) : widget.type.side >= 0 && !insideNode && updater.syncToMarks(i == this.node.childCount ? Mark.none : this.node.child(i).marks, inline, view, i), updater.placeWidget(widget, view, off);
+      widget.spec.marks ? updater.syncToMarks(widget.spec.marks, inline2, view, i) : widget.type.side >= 0 && !insideNode && updater.syncToMarks(i == this.node.childCount ? Mark.none : this.node.child(i).marks, inline2, view, i), updater.placeWidget(widget, view, off);
     }, (child, outerDeco, innerDeco, i) => {
-      updater.syncToMarks(child.marks, inline, view, i), atBufferPos && child.isAtom && !child.isText && updater.addHackNode("IMG", updater.top);
+      updater.syncToMarks(child.marks, inline2, view, i), atBufferPos && child.isAtom && !child.isText && updater.addHackNode("IMG", updater.top);
       let compIndex;
       updater.findNodeMatch(child, outerDeco, innerDeco, i) || compositionInChild && view.state.selection.from > off && view.state.selection.to < off + child.nodeSize && (compIndex = updater.findIndexWithChild(composition.node)) > -1 && updater.updateNodeAt(child, outerDeco, innerDeco, compIndex, view, off) || updater.updateNextNode(child, outerDeco, innerDeco, view, i, off) || updater.addNode(child, outerDeco, innerDeco, view, off), off += child.nodeSize, addBuffers && (atBufferPos = child.isAtom && !child.isText);
-    }), updater.syncToMarks([], inline, view, 0), this.node.isTextblock && updater.addTextblockHacks(), updater.destroyRest(), (updater.changed || this.damage & 2) && (localComposition && this.protectLocalComposition(view, localComposition), renderDescs(this.contentDOM, this.children, view), ios && iosHacks(this.dom));
+    }), updater.syncToMarks([], inline2, view, 0), this.node.isTextblock && updater.addTextblockHacks(), updater.destroyRest(), (updater.changed || this.damage & 2) && (localComposition && this.protectLocalComposition(view, localComposition), renderDescs(this.contentDOM, this.children, view), ios && iosHacks(this.dom));
   }
   localCompositionInfo(view, pos) {
     let { from: from2, to } = view.state.selection;
@@ -6651,12 +6651,12 @@ var ViewDesc = class {
     if (!textNode || !this.dom.contains(textNode.parentNode))
       return null;
     if (this.node.inlineContent) {
-      let text = textNode.nodeValue, textPos = findTextInFragment(this.node.content, text, from2 - pos, to - pos);
-      return textPos < 0 ? null : { node: textNode, pos: textPos, text };
+      let text2 = textNode.nodeValue, textPos = findTextInFragment(this.node.content, text2, from2 - pos, to - pos);
+      return textPos < 0 ? null : { node: textNode, pos: textPos, text: text2 };
     } else
       return { node: textNode, pos: -1, text: "" };
   }
-  protectLocalComposition(view, { node, pos, text }) {
+  protectLocalComposition(view, { node, pos, text: text2 }) {
     if (this.getDesc(node))
       return;
     let topNode = node;
@@ -6667,8 +6667,8 @@ var ViewDesc = class {
         topNode.parentNode.removeChild(topNode.nextSibling);
       topNode.pmViewDesc && (topNode.pmViewDesc = void 0);
     }
-    let desc = new CompositionViewDesc(this, topNode, node, text);
-    view.input.compositionNodes.push(desc), this.children = replaceNodes(this.children, pos, pos + text.length, view, desc);
+    let desc = new CompositionViewDesc(this, topNode, node, text2);
+    view.input.compositionNodes.push(desc), this.children = replaceNodes(this.children, pos, pos + text2.length, view, desc);
   }
   // If this desc must be updated to match the given node decoration,
   // do so and return true. pos is the position before the node, or -1
@@ -6738,8 +6738,8 @@ var TextViewDesc = class _TextViewDesc extends NodeViewDesc {
   get domAtom() {
     return !1;
   }
-  isText(text) {
-    return this.node.text == text;
+  isText(text2) {
+    return this.node.text == text2;
   }
 }, BufferHackViewDesc = class extends ViewDesc {
   parseRule() {
@@ -6895,7 +6895,7 @@ var ViewTreeUpdater = class {
   }
   // Sync the current stack of mark descs with the given array of
   // marks, reusing existing mark descs when possible.
-  syncToMarks(marks, inline, view, parentIndex) {
+  syncToMarks(marks, inline2, view, parentIndex) {
     let keep = 0, depth = this.stack.length >> 1, maxKeep = Math.min(depth, marks.length);
     for (; keep < maxKeep && (keep == depth - 1 ? this.top : this.stack[keep + 1 << 1]).matchesMark(marks[keep]) && marks[keep].type.spec.spanning !== !1; )
       keep++;
@@ -6919,7 +6919,7 @@ var ViewTreeUpdater = class {
       if (found2 > -1)
         found2 > this.index && (this.changed = !0, this.destroyBetween(this.index, found2)), this.top = this.top.children[this.index];
       else {
-        let markDesc = MarkViewDesc.create(this.top, marks[depth], inline, view);
+        let markDesc = MarkViewDesc.create(this.top, marks[depth], inline2, view);
         this.top.children.splice(this.index, 0, markDesc), this.top = markDesc, this.changed = !0;
       }
       this.index = 0, depth++;
@@ -7115,7 +7115,7 @@ function iosHacks(dom) {
     dom.style.cssText = oldCSS + "; list-style: square !important", window.getComputedStyle(dom).listStyle, dom.style.cssText = oldCSS;
   }
 }
-function findTextInFragment(frag, text, from2, to) {
+function findTextInFragment(frag, text2, from2, to) {
   for (let i = 0, pos = 0; i < frag.childCount && pos <= to; ) {
     let child = frag.child(i++), childStart = pos;
     if (pos += child.nodeSize, !child.isText)
@@ -7128,12 +7128,12 @@ function findTextInFragment(frag, text, from2, to) {
       str += next.text;
     }
     if (pos >= from2) {
-      if (pos >= to && str.slice(to - text.length - childStart, to - childStart) == text)
-        return to - text.length;
-      let found2 = childStart < to ? str.lastIndexOf(text, to - childStart - 1) : -1;
-      if (found2 >= 0 && found2 + text.length + childStart >= from2)
+      if (pos >= to && str.slice(to - text2.length - childStart, to - childStart) == text2)
+        return to - text2.length;
+      let found2 = childStart < to ? str.lastIndexOf(text2, to - childStart - 1) : -1;
+      if (found2 >= 0 && found2 + text2.length + childStart >= from2)
         return childStart + found2;
-      if (from2 == to && str.length >= to + text.length - childStart && str.slice(to - childStart, to - childStart + text.length) == text)
+      if (from2 == to && str.length >= to + text2.length - childStart && str.slice(to - childStart, to - childStart + text2.length) == text2)
         return to;
     }
   }
@@ -7399,30 +7399,30 @@ function serializeForClipboard(view, slice2) {
     firstChild = wrap2.firstChild;
   }
   firstChild && isElt(firstChild) && firstChild.setAttribute("data-pm-slice", `${openStart} ${openEnd}${wrappers ? ` -${wrappers}` : ""} ${JSON.stringify(context)}`);
-  let text = view.someProp("clipboardTextSerializer", (f) => f(slice2, view)) || slice2.content.textBetween(0, slice2.content.size, `
+  let text2 = view.someProp("clipboardTextSerializer", (f) => f(slice2, view)) || slice2.content.textBetween(0, slice2.content.size, `
 
 `);
-  return { dom: wrap2, text, slice: slice2 };
+  return { dom: wrap2, text: text2, slice: slice2 };
 }
-function parseFromClipboard(view, text, html, plainText, $context) {
+function parseFromClipboard(view, text2, html, plainText, $context) {
   let inCode = $context.parent.type.spec.code, dom, slice2;
-  if (!html && !text)
+  if (!html && !text2)
     return null;
-  let asText = !!text && (plainText || inCode || !html);
+  let asText = !!text2 && (plainText || inCode || !html);
   if (asText) {
     if (view.someProp("transformPastedText", (f) => {
-      text = f(text, inCode || plainText, view);
+      text2 = f(text2, inCode || plainText, view);
     }), inCode)
-      return slice2 = new Slice(Fragment.from(view.state.schema.text(text.replace(/\r\n?/g, `
+      return slice2 = new Slice(Fragment.from(view.state.schema.text(text2.replace(/\r\n?/g, `
 `))), 0, 0), view.someProp("transformPasted", (f) => {
         slice2 = f(slice2, view, !0);
       }), slice2;
-    let parsed = view.someProp("clipboardTextParser", (f) => f(text, $context, plainText, view));
+    let parsed = view.someProp("clipboardTextParser", (f) => f(text2, $context, plainText, view));
     if (parsed)
       slice2 = parsed;
     else {
       let marks = $context.marks(), { schema } = view.state, serializer = DOMSerializer.fromSchema(schema);
-      dom = document.createElement("div"), text.split(/(?:\r\n?|\n)+/).forEach((block) => {
+      dom = document.createElement("div"), text2.split(/(?:\r\n?|\n)+/).forEach((block) => {
         let p = dom.appendChild(document.createElement("p"));
         block && p.appendChild(serializer.serializeNode(schema.text(block, marks)));
       });
@@ -7550,8 +7550,8 @@ function readHTML(html) {
       elt = elt.querySelector(wrap2[i]) || elt;
   for (let i = 0; i < doc3.styleSheets.length; i++) {
     let style2 = doc3.styleSheets[i];
-    for (let j = 0; j < style2.rules.length; j++) {
-      let rule = style2.rules[j];
+    for (let j2 = 0; j2 < style2.rules.length; j2++) {
+      let rule = style2.rules[j2];
       if (rule instanceof CSSStyleRule) {
         let matches2 = elt.querySelectorAll(rule.selectorText);
         for (let k = 0; k < matches2.length; k++)
@@ -7929,8 +7929,8 @@ editHandlers.keypress = (view, _event) => {
   }
   let sel = view.state.selection;
   if (!(sel instanceof TextSelection) || !sel.$from.sameParent(sel.$to)) {
-    let text = String.fromCharCode(event.charCode), deflt = () => view.state.tr.insertText(text).scrollIntoView();
-    !/[\r\n]/.test(text) && !view.someProp("handleTextInput", (f) => f(view, sel.$from.pos, sel.$to.pos, text, deflt)) && view.dispatch(deflt()), event.preventDefault();
+    let text2 = String.fromCharCode(event.charCode), deflt = () => view.state.tr.insertText(text2).scrollIntoView();
+    !/[\r\n]/.test(text2) && !view.someProp("handleTextInput", (f) => f(view, sel.$from.pos, sel.$to.pos, text2, deflt)) && view.dispatch(deflt()), event.preventDefault();
   }
 };
 function eventCoords(event) {
@@ -8284,8 +8284,8 @@ handlers.copy = editHandlers.cut = (view, _event) => {
   let event = _event, sel = view.state.selection, cut2 = event.type == "cut";
   if (sel.empty)
     return;
-  let data = brokenClipboardAPI ? null : event.clipboardData, slice2 = sel.content(), { dom, text } = serializeForClipboard(view, slice2);
-  data ? (event.preventDefault(), data.clearData(), data.setData("text/html", dom.innerHTML), data.setData("text/plain", text)) : captureCopy(view, dom), cut2 && view.dispatch(view.state.tr.deleteSelection().scrollIntoView().setMeta("uiEvent", "cut"));
+  let data = brokenClipboardAPI ? null : event.clipboardData, slice2 = sel.content(), { dom, text: text2 } = serializeForClipboard(view, slice2);
+  data ? (event.preventDefault(), data.clearData(), data.setData("text/html", dom.innerHTML), data.setData("text/plain", text2)) : captureCopy(view, dom), cut2 && view.dispatch(view.state.tr.deleteSelection().scrollIntoView().setMeta("uiEvent", "cut"));
 };
 function sliceSingleNode(slice2) {
   return slice2.openStart == 0 && slice2.openEnd == 0 && slice2.content.childCount == 1 ? slice2.content.firstChild : null;
@@ -8300,8 +8300,8 @@ function capturePaste(view, event) {
     view.focus(), target.parentNode && target.parentNode.removeChild(target), plainText ? doPaste(view, target.value, null, plain, event) : doPaste(view, target.textContent, target.innerHTML, plain, event);
   }, 50);
 }
-function doPaste(view, text, html, preferPlain, event) {
-  let slice2 = parseFromClipboard(view, text, html, preferPlain, view.state.selection.$from);
+function doPaste(view, text2, html, preferPlain, event) {
+  let slice2 = parseFromClipboard(view, text2, html, preferPlain, view.state.selection.$from);
   if (view.someProp("handlePaste", (f) => f(view, event, slice2 || Slice.empty)))
     return !0;
   if (!slice2)
@@ -8310,9 +8310,9 @@ function doPaste(view, text, html, preferPlain, event) {
   return view.dispatch(tr2.scrollIntoView().setMeta("paste", !0).setMeta("uiEvent", "paste")), !0;
 }
 function getText(clipboardData) {
-  let text = clipboardData.getData("text/plain") || clipboardData.getData("Text");
-  if (text)
-    return text;
+  let text2 = clipboardData.getData("text/plain") || clipboardData.getData("Text");
+  if (text2)
+    return text2;
   let uris = clipboardData.getData("text/uri-list");
   return uris ? uris.replace(/\r?\n/g, " ") : "";
 }
@@ -8347,8 +8347,8 @@ handlers.dragstart = (view, _event) => {
       desc && desc.node.type.spec.draggable && desc != view.docView && (node = NodeSelection.create(view.state.doc, desc.posBefore));
     }
   }
-  let draggedSlice = (node || view.state.selection).content(), { dom, text, slice: slice2 } = serializeForClipboard(view, draggedSlice);
-  (!event.dataTransfer.files.length || !chrome2 || chrome_version > 120) && event.dataTransfer.clearData(), event.dataTransfer.setData(brokenClipboardAPI ? "Text" : "text/html", dom.innerHTML), event.dataTransfer.effectAllowed = "copyMove", brokenClipboardAPI || event.dataTransfer.setData("text/plain", text), view.dragging = new Dragging(slice2, dragMoves(view, event), node);
+  let draggedSlice = (node || view.state.selection).content(), { dom, text: text2, slice: slice2 } = serializeForClipboard(view, draggedSlice);
+  (!event.dataTransfer.files.length || !chrome2 || chrome_version > 120) && event.dataTransfer.clearData(), event.dataTransfer.setData(brokenClipboardAPI ? "Text" : "text/html", dom.innerHTML), event.dataTransfer.effectAllowed = "copyMove", brokenClipboardAPI || event.dataTransfer.setData("text/plain", text2), view.dragging = new Dragging(slice2, dragMoves(view, event), node);
 };
 handlers.dragend = (view) => {
   let dragging = view.dragging;
@@ -8677,8 +8677,8 @@ var FragmentCursor = class {
     let children = this.children, local = this.local;
     for (let i = 0; i < children.length; i += 3) {
       let found2, from2 = children[i] + offset, to = children[i + 1] + offset;
-      for (let j = 0, span; j < decorations.length; j++)
-        (span = decorations[j]) && span.from > from2 && span.to < to && (decorations[j] = null, (found2 || (found2 = [])).push(span));
+      for (let j2 = 0, span; j2 < decorations.length; j2++)
+        (span = decorations[j2]) && span.from > from2 && span.to < to && (decorations[j2] = null, (found2 || (found2 = [])).push(span));
       if (!found2)
         continue;
       children == this.children && (children = this.children.slice());
@@ -8688,8 +8688,8 @@ var FragmentCursor = class {
     if (local.length) {
       for (let i = 0, span; i < decorations.length; i++)
         if (span = decorations[i])
-          for (let j = 0; j < local.length; j++)
-            local[j].eq(span, offset) && (local == this.local && (local = this.local.slice()), local.splice(j--, 1));
+          for (let j2 = 0; j2 < local.length; j2++)
+            local[j2].eq(span, offset) && (local == this.local && (local = this.local.slice()), local.splice(j2--, 1));
     }
     return children == this.children && local == this.local ? this : local.length || children.length ? new _DecorationSet(local, children) : empty;
   }
@@ -8800,8 +8800,8 @@ var empty = DecorationSet.empty, DecorationGroup = class _DecorationGroup {
           result = locals;
         else {
           sorted && (result = result.slice(), sorted = !1);
-          for (let j = 0; j < locals.length; j++)
-            result.push(locals[j]);
+          for (let j2 = 0; j2 < locals.length; j2++)
+            result.push(locals[j2]);
         }
     }
     return result ? removeOverlap(sorted ? result : result.sort(byPos)) : none;
@@ -8863,11 +8863,11 @@ function mapChildren(oldChildren, newLocal, mapping, node, offset, oldOffset, op
     newLocal = built.local;
     for (let i = 0; i < children.length; i += 3)
       children[i + 1] < 0 && (children.splice(i, 3), i -= 3);
-    for (let i = 0, j = 0; i < built.children.length; i += 3) {
+    for (let i = 0, j2 = 0; i < built.children.length; i += 3) {
       let from2 = built.children[i];
-      for (; j < children.length && children[j] < from2; )
-        j += 3;
-      children.splice(j, 0, built.children[i], built.children[i + 1], built.children[i + 2]);
+      for (; j2 < children.length && children[j2] < from2; )
+        j2 += 3;
+      children.splice(j2, 0, built.children[i], built.children[i + 1], built.children[i + 2]);
     }
   }
   return new DecorationSet(newLocal.sort(byPos), children);
@@ -8935,13 +8935,13 @@ function removeOverlap(spans) {
   for (let i = 0; i < working.length - 1; i++) {
     let span = working[i];
     if (span.from != span.to)
-      for (let j = i + 1; j < working.length; j++) {
-        let next = working[j];
+      for (let j2 = i + 1; j2 < working.length; j2++) {
+        let next = working[j2];
         if (next.from == span.from) {
-          next.to != span.to && (working == spans && (working = spans.slice()), working[j] = next.copy(next.from, span.to), insertAhead(working, j + 1, next.copy(span.to, next.to)));
+          next.to != span.to && (working == spans && (working = spans.slice()), working[j2] = next.copy(next.from, span.to), insertAhead(working, j2 + 1, next.copy(span.to, next.to)));
           continue;
         } else {
-          next.from < span.to && (working == spans && (working = spans.slice()), working[i] = span.copy(span.from, next.from), insertAhead(working, j, span.copy(next.from, span.to)));
+          next.from < span.to && (working == spans && (working = spans.slice()), working[i] = span.copy(span.from, next.from), insertAhead(working, j2, span.copy(next.from, span.to)));
           break;
         }
       }
@@ -9067,8 +9067,8 @@ function readDOMChange(view, from2, to, selChange, typeOver, addedNodes) {
       let tr2 = mkTr(view.state.tr);
       markChange.type == "add" ? tr2.addMark(chFrom, chTo, markChange.mark) : tr2.removeMark(chFrom, chTo, markChange.mark), view.dispatch(tr2);
     } else if ($from.parent.child($from.index()).isText && $from.index() == $to.index() - ($to.textOffset ? 0 : 1)) {
-      let text = $from.parent.textBetween($from.parentOffset, $to.parentOffset), deflt = () => mkTr(view.state.tr.insertText(text, chFrom, chTo));
-      view.someProp("handleTextInput", (f) => f(view, chFrom, chTo, text, deflt)) || view.dispatch(deflt());
+      let text2 = $from.parent.textBetween($from.parentOffset, $to.parentOffset), deflt = () => mkTr(view.state.tr.insertText(text2, chFrom, chTo));
+      view.someProp("handleTextInput", (f) => f(view, chFrom, chTo, text2, deflt)) || view.dispatch(deflt());
     } else
       view.dispatch(mkTr());
   else
@@ -9607,8 +9607,8 @@ var EditorView = class {
   /**
   Run the editor's paste logic with the given plain-text input.
   */
-  pasteText(text, event) {
-    return doPaste(this, text, null, !0, event || new ClipboardEvent("paste"));
+  pasteText(text2, event) {
+    return doPaste(this, text2, null, !0, event || new ClipboardEvent("paste"));
   }
   /**
   Serialize the given slice as it would be if it was copied from
@@ -10353,7 +10353,7 @@ var CommandManager = class CommandManager2 {
       }), tr2.doc.eq(docBefore)) break;
     }
   }), !0;
-}, command = (fn) => (props) => fn(props), createParagraphNear$1 = () => ({ state, dispatch }) => createParagraphNear(state, dispatch), cut = (originRange, targetPos) => ({ editor: editor2, tr: tr2 }) => {
+}, command = (fn2) => (props) => fn2(props), createParagraphNear$1 = () => ({ state, dispatch }) => createParagraphNear(state, dispatch), cut = (originRange, targetPos) => ({ editor: editor2, tr: tr2 }) => {
   let { state } = editor2, contentSlice = state.doc.slice(originRange.from, originRange.to);
   tr2.deleteRange(originRange.from, originRange.to);
   let newPos = tr2.mapping.map(targetPos);
@@ -10414,7 +10414,7 @@ function isRegExp(value) {
 }
 function objectIncludes(object1, object2, options = { strict: !0 }) {
   let keys2 = Object.keys(object2);
-  return keys2.length ? keys2.every((key3) => options.strict ? object2[key3] === object1[key3] : isRegExp(object2[key3]) ? object2[key3].test(object1[key3]) : object2[key3] === object1[key3]) : !0;
+  return keys2.length ? keys2.every((key4) => options.strict ? object2[key4] === object1[key4] : isRegExp(object2[key4]) ? object2[key4].test(object1[key4]) : object2[key4] === object1[key4]) : !0;
 }
 function findMarkInSet(marks, type, attributes = {}) {
   return marks.find((item) => item.type === type && objectIncludes(Object.fromEntries(Object.keys(attributes).map((k) => [k, item.attrs[k]])), attributes));
@@ -10512,7 +10512,7 @@ var focus = (position = null, options = {}) => ({ editor: editor2, view, tr: tr2
     return delayedFocus(), !0;
   let selection = resolveFocusPosition(tr2.doc, position) || editor2.state.selection, isSameSelection = editor2.state.selection.eq(selection);
   return dispatch && (isSameSelection || tr2.setSelection(selection), isSameSelection && tr2.storedMarks && tr2.setStoredMarks(tr2.storedMarks), delayedFocus()), !0;
-}, forEach2 = (items, fn) => (props) => items.every((item, index) => fn(item, {
+}, forEach2 = (items, fn2) => (props) => items.every((item, index) => fn2(item, {
   ...props,
   index
 })), insertContent = (value, options) => ({ tr: tr2, commands }) => commands.insertContentAt({
@@ -10669,7 +10669,7 @@ var insertDefaultBlock = (options = {}) => ({ tr: tr2, dispatch, editor: editor2
   typeof pos == "number" ? $pos = tr2.doc.resolve(pos) : pos ? $pos = pos : $pos = tr2.selection.$from;
   let defaultType = defaultBlockAt2($pos.parent.contentMatchAt($pos.index()));
   if (!defaultType) return !1;
-  let validAttrKeys = Object.keys(defaultType.spec.attrs || {}), filteredAttrs = attrs ? Object.fromEntries(Object.entries(attrs).filter(([key3]) => validAttrKeys.includes(key3))) : {}, node;
+  let validAttrKeys = Object.keys(defaultType.spec.attrs || {}), filteredAttrs = attrs ? Object.fromEntries(Object.entries(attrs).filter(([key4]) => validAttrKeys.includes(key4))) : {}, node;
   if (content) {
     let parsed = createNodeFromContent(content, editor2.schema);
     node = defaultType.createAndFill(filteredAttrs, parsed);
@@ -10713,13 +10713,13 @@ function normalizeKeyName2(name) {
   return alt && (result = `Alt-${result}`), ctrl && (result = `Ctrl-${result}`), meta && (result = `Meta-${result}`), shift2 && (result = `Shift-${result}`), result;
 }
 var keyboardShortcut = (name) => ({ editor: editor2, view, tr: tr2, dispatch }) => {
-  let keys2 = normalizeKeyName2(name).split(/-(?!$)/), key3 = keys2.find((item) => ![
+  let keys2 = normalizeKeyName2(name).split(/-(?!$)/), key4 = keys2.find((item) => ![
     "Alt",
     "Ctrl",
     "Meta",
     "Shift"
   ].includes(item)), event = new KeyboardEvent("keydown", {
-    key: key3 === "Space" ? " " : key3,
+    key: key4 === "Space" ? " " : key4,
     altKey: keys2.includes("Alt"),
     ctrlKey: keys2.includes("Ctrl"),
     metaKey: keys2.includes("Meta"),
@@ -10923,7 +10923,7 @@ function structuralFields(spec, fields, path) {
 }
 function mergeType(name, local, external, fields) {
   return {
-    ...Object.fromEntries(Object.entries(local).filter(([key3]) => key3 !== "attrs" && !Object.hasOwn(fields, key3))),
+    ...Object.fromEntries(Object.entries(local).filter(([key4]) => key4 !== "attrs" && !Object.hasOwn(fields, key4))),
     ...structuralFields(external, fields, name),
     attrs: external.attrs
   };
@@ -11061,9 +11061,9 @@ function parseStyleEntries(styles) {
 function mergeAttributes(...objects) {
   return objects.filter((item) => !!item).reduce((items, item) => {
     let mergedAttributes = { ...items };
-    return Object.entries(item).forEach(([key3, value]) => {
-      if (key3 === "__proto__") {
-        Object.defineProperty(mergedAttributes, key3, {
+    return Object.entries(item).forEach(([key4, value]) => {
+      if (key4 === "__proto__") {
+        Object.defineProperty(mergedAttributes, key4, {
           configurable: !0,
           enumerable: !0,
           value,
@@ -11071,17 +11071,17 @@ function mergeAttributes(...objects) {
         });
         return;
       }
-      if (!mergedAttributes[key3]) {
-        mergedAttributes[key3] = value;
+      if (!mergedAttributes[key4]) {
+        mergedAttributes[key4] = value;
         return;
       }
-      if (key3 === "class") {
-        let valueClasses = value ? String(value).split(" ") : [], existingClasses = mergedAttributes[key3] ? mergedAttributes[key3].split(" ") : [], insertClasses = valueClasses.filter((valueClass) => !existingClasses.includes(valueClass));
-        mergedAttributes[key3] = [...existingClasses, ...insertClasses].join(" ");
-      } else if (key3 === "style") {
-        let styleMap = new Map([...parseStyleEntries(mergedAttributes[key3]), ...parseStyleEntries(value)]);
-        mergedAttributes[key3] = Array.from(styleMap.entries()).map(([property, val]) => `${property}: ${val}`).join("; ");
-      } else mergedAttributes[key3] = value;
+      if (key4 === "class") {
+        let valueClasses = value ? String(value).split(" ") : [], existingClasses = mergedAttributes[key4] ? mergedAttributes[key4].split(" ") : [], insertClasses = valueClasses.filter((valueClass) => !existingClasses.includes(valueClass));
+        mergedAttributes[key4] = [...existingClasses, ...insertClasses].join(" ");
+      } else if (key4 === "style") {
+        let styleMap = new Map([...parseStyleEntries(mergedAttributes[key4]), ...parseStyleEntries(value)]);
+        mergedAttributes[key4] = Array.from(styleMap.entries()).map(([property, val]) => `${property}: ${val}`).join("; ");
+      } else mergedAttributes[key4] = value;
     }), mergedAttributes;
   }, {});
 }
@@ -11112,7 +11112,7 @@ function injectExtensionAttributesToParseRule(parseRule, extensionAttributes) {
   };
 }
 function cleanUpSchemaItem(data) {
-  return Object.fromEntries(Object.entries(data).filter(([key3, value]) => key3 === "attrs" && isEmptyObject(value) ? !1 : value != null));
+  return Object.fromEntries(Object.entries(data).filter(([key4, value]) => key4 === "attrs" && isEmptyObject(value) ? !1 : value != null));
 }
 function buildAttributeSpec(extensionAttribute) {
   var _extensionAttribute$a, _extensionAttribute$a2;
@@ -11211,12 +11211,12 @@ function resolveExtensions(extensions) {
 function getTextBetween(startNode, range, options) {
   let { from: from2, to } = range, { blockSeparator = `
 
-`, textSerializers = {} } = options || {}, text = "";
+`, textSerializers = {} } = options || {}, text2 = "";
   return startNode.nodesBetween(from2, to, (node, pos, parent, index) => {
-    node.isBlock && pos > from2 && (text += blockSeparator);
+    node.isBlock && pos > from2 && (text2 += blockSeparator);
     let textSerializer = textSerializers?.[node.type.name];
     if (textSerializer)
-      return parent && (text += textSerializer({
+      return parent && (text2 += textSerializer({
         node,
         pos,
         parent,
@@ -11225,9 +11225,9 @@ function getTextBetween(startNode, range, options) {
       })), !1;
     if (node.isText) {
       var _node$text;
-      text += node == null || (_node$text = node.text) === null || _node$text === void 0 ? void 0 : _node$text.slice(Math.max(from2, pos) - pos, to - pos);
+      text2 += node == null || (_node$text = node.text) === null || _node$text === void 0 ? void 0 : _node$text.slice(Math.max(from2, pos) - pos, to - pos);
     }
-  }), text;
+  }), text2;
 }
 function getText2(node, options) {
   return getTextBetween(node, {
@@ -11253,8 +11253,8 @@ function getAttributes(state, typeOrName) {
 function removeDuplicates(array, by = JSON.stringify) {
   let seen = {};
   return array.filter((item) => {
-    let key3 = by(item);
-    return Object.prototype.hasOwnProperty.call(seen, key3) ? !1 : seen[key3] = !0;
+    let key4 = by(item);
+    return Object.prototype.hasOwnProperty.call(seen, key4) ? !1 : seen[key4] = !0;
   });
 }
 function simplifyChangedRanges(changes) {
@@ -11504,7 +11504,7 @@ var setMark = (typeOrName, attributes = {}) => ({ tr: tr2, state, dispatch }) =>
       });
     });
   return canSetMark(state, tr2, type);
-}, setMeta = (key3, value) => ({ tr: tr2 }) => (tr2.setMeta(key3, value), !0), setNode = (typeOrName, attributes = {}) => ({ state, dispatch, chain }) => {
+}, setMeta = (key4, value) => ({ tr: tr2 }) => (tr2.setMeta(key4, value), !0), setNode = (typeOrName, attributes = {}) => ({ state, dispatch, chain }) => {
   let type = getNodeType(typeOrName, state.schema), attributesToCopy;
   return state.selection.$anchor.sameParent(state.selection.$head) && (attributesToCopy = state.selection.$anchor.parent.attrs), type.isTextblock ? chain().command(({ commands }) => setBlockType2(type, {
     ...attributesToCopy,
@@ -11766,7 +11766,7 @@ var toggleList = (listTypeOrName, itemTypeOrName, keepMarks, attributes = {}) =>
     if (plugin.spec.isInputRules && (undoable = plugin.getState(state))) {
       if (dispatch) {
         let tr2 = state.tr, toUndo = undoable.transform;
-        for (let j = toUndo.steps.length - 1; j >= 0; j -= 1) tr2.step(toUndo.steps[j].invert(toUndo.docs[j]));
+        for (let j2 = toUndo.steps.length - 1; j2 >= 0; j2 -= 1) tr2.step(toUndo.steps[j2].invert(toUndo.docs[j2]));
         if (undoable.text) {
           let marks = tr2.doc.resolve(undoable.from).marks();
           tr2.replaceWith(undoable.from, undoable.to, state.schema.text(undoable.text, marks));
@@ -11928,20 +11928,20 @@ var EventEmitter = class {
   constructor() {
     this.callbacks = {};
   }
-  on(event, fn) {
-    return this.callbacks[event] || (this.callbacks[event] = []), this.callbacks[event].push(fn), this;
+  on(event, fn2) {
+    return this.callbacks[event] || (this.callbacks[event] = []), this.callbacks[event].push(fn2), this;
   }
   emit(event, ...args) {
     let callbacks = this.callbacks[event];
     return callbacks && callbacks.forEach((callback) => callback.apply(this, args)), this;
   }
-  off(event, fn) {
+  off(event, fn2) {
     let callbacks = this.callbacks[event];
-    return callbacks && (fn ? this.callbacks[event] = callbacks.filter((callback) => callback !== fn) : delete this.callbacks[event]), this;
+    return callbacks && (fn2 ? this.callbacks[event] = callbacks.filter((callback) => callback !== fn2) : delete this.callbacks[event]), this;
   }
-  once(event, fn) {
+  once(event, fn2) {
     let onceFn = (...args) => {
-      this.off(event, onceFn), fn.apply(this, args);
+      this.off(event, onceFn), fn2.apply(this, args);
     };
     return this.on(event, onceFn);
   }
@@ -11981,24 +11981,24 @@ function filterOutOfRangeDecorations({ decorations, from: from2, to, docSize, ex
 }
 function widgetKeyOf(decoration) {
   var _decoration$spec;
-  let key3 = (_decoration$spec = decoration.spec) === null || _decoration$spec === void 0 ? void 0 : _decoration$spec.key;
-  return typeof key3 == "string" ? key3 : void 0;
+  let key4 = (_decoration$spec = decoration.spec) === null || _decoration$spec === void 0 ? void 0 : _decoration$spec.key;
+  return typeof key4 == "string" ? key4 : void 0;
 }
 function findDuplicateWidgetKeys(decorationSet) {
   let extensionsByKey = /* @__PURE__ */ new Map(), counts = /* @__PURE__ */ new Map();
   for (let decoration of decorationSet.find()) {
     var _extensionName, _extensionsByKey$get, _counts$get;
-    let key3 = widgetKeyOf(decoration);
-    if (!key3) continue;
-    let extension = (_extensionName = decoration.spec.extensionName) !== null && _extensionName !== void 0 ? _extensionName : "unknown", extensions = (_extensionsByKey$get = extensionsByKey.get(key3)) !== null && _extensionsByKey$get !== void 0 ? _extensionsByKey$get : /* @__PURE__ */ new Set();
-    extensions.add(extension), extensionsByKey.set(key3, extensions), counts.set(key3, ((_counts$get = counts.get(key3)) !== null && _counts$get !== void 0 ? _counts$get : 0) + 1);
+    let key4 = widgetKeyOf(decoration);
+    if (!key4) continue;
+    let extension = (_extensionName = decoration.spec.extensionName) !== null && _extensionName !== void 0 ? _extensionName : "unknown", extensions = (_extensionsByKey$get = extensionsByKey.get(key4)) !== null && _extensionsByKey$get !== void 0 ? _extensionsByKey$get : /* @__PURE__ */ new Set();
+    extensions.add(extension), extensionsByKey.set(key4, extensions), counts.set(key4, ((_counts$get = counts.get(key4)) !== null && _counts$get !== void 0 ? _counts$get : 0) + 1);
   }
-  return Array.from(extensionsByKey, ([key3, extensions]) => ({
-    key: key3,
+  return Array.from(extensionsByKey, ([key4, extensions]) => ({
+    key: key4,
     extensions
-  })).filter(({ key: key3 }) => {
+  })).filter(({ key: key4 }) => {
     var _counts$get2;
-    return ((_counts$get2 = counts.get(key3)) !== null && _counts$get2 !== void 0 ? _counts$get2 : 0) > 1;
+    return ((_counts$get2 = counts.get(key4)) !== null && _counts$get2 !== void 0 ? _counts$get2 : 0) > 1;
   });
 }
 function isAttrStep(step) {
@@ -12052,8 +12052,8 @@ function getRebuildRanges(tr2, doc3) {
 }
 function mapDecorationSet(set, mapping, doc3, widgetKeys) {
   return set.map(mapping, doc3, { onRemove: (removedSpec) => {
-    let key3 = removedSpec?.key;
-    typeof key3 == "string" && widgetKeys.delete(key3);
+    let key4 = removedSpec?.key;
+    typeof key4 == "string" && widgetKeys.delete(key4);
   } });
 }
 function mapDecorations(name, previous, tr2) {
@@ -12070,7 +12070,7 @@ function mergeDecorationSets(doc3, decorationSetsByExtension) {
 }
 function unionWidgetKeys(widgetKeysByExtension) {
   let merged = /* @__PURE__ */ new Set();
-  for (let keys2 of Object.values(widgetKeysByExtension)) for (let key3 of keys2) merged.add(key3);
+  for (let keys2 of Object.values(widgetKeysByExtension)) for (let key4 of keys2) merged.add(key4);
   return merged;
 }
 function validateDecorationSpec(name, spec) {
@@ -12238,8 +12238,8 @@ var DecorationManager = class {
         docSize
       }));
       for (let decoration of stale) {
-        let key3 = widgetKeyOf(decoration);
-        key3 && widgetKeys.delete(key3);
+        let key4 = widgetKeyOf(decoration);
+        key4 && widgetKeys.delete(key4);
       }
       set = set.remove(stale);
       let { decorations: pmDecorations, widgetKeys: addedKeys } = decorationsToPMDecorations(filterOutOfRangeDecorations({
@@ -12257,7 +12257,7 @@ var DecorationManager = class {
         warnedExtensions: this.warnedOutOfRangeExtensions
       }), name);
       set = set.add(newState.doc, pmDecorations);
-      for (let key3 of addedKeys) widgetKeys.add(key3);
+      for (let key4 of addedKeys) widgetKeys.add(key4);
     }
     return {
       set,
@@ -12300,11 +12300,11 @@ var DecorationManager = class {
       this.warnedWidgetKeys.clear();
       return;
     }
-    let duplicateKeys = findDuplicateWidgetKeys(state.mergedDecorationSet), nextWarningKeys = new Set(duplicateKeys.map(({ key: key3 }) => key3));
-    for (let { key: key3, extensions } of duplicateKeys) {
-      if (this.warnedWidgetKeys.has(key3)) continue;
+    let duplicateKeys = findDuplicateWidgetKeys(state.mergedDecorationSet), nextWarningKeys = new Set(duplicateKeys.map(({ key: key4 }) => key4));
+    for (let { key: key4, extensions } of duplicateKeys) {
+      if (this.warnedWidgetKeys.has(key4)) continue;
       let names = Array.from(extensions).map((name) => `"${name}"`).join(", ");
-      console.warn(`[tiptap warn]: Duplicate widget decoration key "${key3}" in extension${extensions.size === 1 ? "" : "s"} ${names}. Widget decoration keys must be globally unique, otherwise ProseMirror misplaces the widget DOM. Use a stable, unique key (e.g. \`comment-\${id}\`).`);
+      console.warn(`[tiptap warn]: Duplicate widget decoration key "${key4}" in extension${extensions.size === 1 ? "" : "s"} ${names}. Widget decoration keys must be globally unique, otherwise ProseMirror misplaces the widget DOM. Use a stable, unique key (e.g. \`comment-\${id}\`).`);
     }
     this.warnedWidgetKeys = nextWarningKeys;
   }
@@ -12407,7 +12407,7 @@ function parseIndentedBlocks(src, config, lexer) {
       let nextLine = lines[i];
       if (nextLine.trim() === "") {
         var _nextNonEmpty$match;
-        let nextNonEmptyIndex = lines.slice(i + 1).findIndex((l) => l.trim() !== "");
+        let nextNonEmptyIndex = lines.slice(i + 1).findIndex((l3) => l3.trim() !== "");
         if (nextNonEmptyIndex === -1) break;
         if ((((_nextNonEmpty$match = lines[i + 1 + nextNonEmptyIndex].match(/^(\s*)/)) === null || _nextNonEmpty$match === void 0 || (_nextNonEmpty$match = _nextNonEmpty$match[1]) === null || _nextNonEmpty$match === void 0 ? void 0 : _nextNonEmpty$match.length) || 0) > indentLevel) {
           itemContent.push(nextLine), totalRaw = `${totalRaw}${nextLine}
@@ -12438,23 +12438,23 @@ function parseIndentedBlocks(src, config, lexer) {
     };
 }
 var TAB_STOP = 4;
-function columnWidth(text) {
+function columnWidth(text2) {
   let width = 0;
-  for (let character of text) width = character === "	" ? width + TAB_STOP - width % TAB_STOP : width + 1;
+  for (let character of text2) width = character === "	" ? width + TAB_STOP - width % TAB_STOP : width + 1;
   return width;
 }
-function renderNestedMarkdownContent(node, h2, prefixOrGenerator, ctx, options) {
+function renderNestedMarkdownContent(node, h3, prefixOrGenerator, ctx, options) {
   if (!node || !Array.isArray(node.content)) return "";
-  let prefix2 = typeof prefixOrGenerator == "function" ? prefixOrGenerator(ctx) : prefixOrGenerator, [content, ...children] = node.content, mainContent = h2.renderChildren([content]), output = `${prefix2}${options?.indentMainContent ? mainContent.split(`
-`).map((line, index) => index === 0 ? line : h2.indent(line)).join(`
+  let prefix2 = typeof prefixOrGenerator == "function" ? prefixOrGenerator(ctx) : prefixOrGenerator, [content, ...children] = node.content, mainContent = h3.renderChildren([content]), output = `${prefix2}${options?.indentMainContent ? mainContent.split(`
+`).map((line, index) => index === 0 ? line : h3.indent(line)).join(`
 `) : mainContent}`;
   return children && children.length > 0 && children.forEach((child, index) => {
     var _h$renderChild, _h$renderChild2;
-    let childContent = (_h$renderChild = (_h$renderChild2 = h2.renderChild) === null || _h$renderChild2 === void 0 ? void 0 : _h$renderChild2.call(h2, child, index + 1)) !== null && _h$renderChild !== void 0 ? _h$renderChild : h2.renderChildren([child]);
+    let childContent = (_h$renderChild = (_h$renderChild2 = h3.renderChild) === null || _h$renderChild2 === void 0 ? void 0 : _h$renderChild2.call(h3, child, index + 1)) !== null && _h$renderChild !== void 0 ? _h$renderChild : h3.renderChildren([child]);
     if (childContent != null) {
       let indentLine = (line) => {
-        if (!options?.alignNestedToPrefix) return h2.indent(line);
-        let configured = h2.indent(""), prefixWidth = columnWidth(prefix2);
+        if (!options?.alignNestedToPrefix) return h3.indent(line);
+        let configured = h3.indent(""), prefixWidth = columnWidth(prefix2);
         return (columnWidth(configured) >= prefixWidth ? configured : " ".repeat(prefixWidth)) + line;
       }, indentedChild = childContent.split(`
 `).map((line) => indentLine(line || "")).join(`
@@ -12468,8 +12468,8 @@ ${indentedChild}`;
 }
 function mergeDeep(target, source) {
   let output = { ...target };
-  return isPlainObject(target) && isPlainObject(source) && Object.keys(source).forEach((key3) => {
-    isPlainObject(source[key3]) && isPlainObject(target[key3]) ? output[key3] = mergeDeep(target[key3], source[key3]) : output[key3] = source[key3];
+  return isPlainObject(target) && isPlainObject(source) && Object.keys(source).forEach((key4) => {
+    isPlainObject(source[key4]) && isPlainObject(target[key4]) ? output[key4] = mergeDeep(target[key4], source[key4]) : output[key4] = source[key4];
   }), output;
 }
 function updateMarkViewAttributes(checkMark, editor2, attrs = {}) {
@@ -12497,20 +12497,20 @@ var InputRule = class {
     var _config$undoable;
     this.find = config.find, this.handler = config.handler, this.undoable = (_config$undoable = config.undoable) !== null && _config$undoable !== void 0 ? _config$undoable : !0;
   }
-}, inputRuleMatcherHandler = (text, find2) => {
-  if (isRegExp(find2)) return find2.exec(text);
-  let inputRuleMatch = find2(text);
+}, inputRuleMatcherHandler = (text2, find2) => {
+  if (isRegExp(find2)) return find2.exec(text2);
+  let inputRuleMatch = find2(text2);
   if (!inputRuleMatch) return null;
   let result = [inputRuleMatch.text];
-  return result.index = inputRuleMatch.index, result.input = text, result.data = inputRuleMatch.data, inputRuleMatch.replaceWith && (inputRuleMatch.text.includes(inputRuleMatch.replaceWith) || console.warn('[tiptap warn]: "inputRuleMatch.replaceWith" must be part of "inputRuleMatch.text".'), result.push(inputRuleMatch.replaceWith)), result;
+  return result.index = inputRuleMatch.index, result.input = text2, result.data = inputRuleMatch.data, inputRuleMatch.replaceWith && (inputRuleMatch.text.includes(inputRuleMatch.replaceWith) || console.warn('[tiptap warn]: "inputRuleMatch.replaceWith" must be part of "inputRuleMatch.text".'), result.push(inputRuleMatch.replaceWith)), result;
 };
 function createRuleTransaction(config) {
-  let { editor: editor2, from: from2, to, text, insertText } = config;
+  let { editor: editor2, from: from2, to, text: text2, insertText } = config;
   if (!insertText) return {
     inputTransaction: null,
     tr: editor2.view.state.tr
   };
-  let inputTransaction = editor2.view.state.tr.insertText(text, from2, to);
+  let inputTransaction = editor2.view.state.tr.insertText(text2, from2, to);
   return {
     inputTransaction,
     tr: EditorState.create({
@@ -12521,17 +12521,17 @@ function createRuleTransaction(config) {
   };
 }
 function applyRule(config) {
-  let { editor: editor2, from: from2, to, text, rule, match, plugin, insertText } = config, { view } = editor2, { inputTransaction, tr: tr2 } = createRuleTransaction({
+  let { editor: editor2, from: from2, to, text: text2, rule, match, plugin, insertText } = config, { view } = editor2, { inputTransaction, tr: tr2 } = createRuleTransaction({
     editor: editor2,
     from: from2,
     to,
-    text,
+    text: text2,
     insertText
-  }), inputEnd = inputTransaction ? from2 + text.length : to, state = createChainableState({
+  }), inputEnd = inputTransaction ? from2 + text2.length : to, state = createChainableState({
     state: view.state,
     transaction: tr2
   }), range = {
-    from: from2 - (match[0].length - text.length),
+    from: from2 - (match[0].length - text2.length),
     to: inputEnd
   }, { commands, chain, can } = new CommandManager({
     editor: editor2,
@@ -12548,29 +12548,29 @@ function applyRule(config) {
     transform: tr2,
     from: from2,
     to: inputEnd,
-    text
+    text: text2
   }), view.dispatch(tr2)), !0);
 }
-function matchesDocument($from, match, text) {
-  let matchedDocLength = match[0].length - text.length;
+function matchesDocument($from, match, text2) {
+  let matchedDocLength = match[0].length - text2.length;
   if (matchedDocLength <= 0) return !0;
   let matchStartOffset = $from.parentOffset - matchedDocLength;
   return matchStartOffset >= 0 && $from.parent.textBetween(matchStartOffset, $from.parentOffset) === match[0].slice(0, matchedDocLength);
 }
 function run$1(config) {
   var _ref;
-  let { editor: editor2, from: from2, to, text, rules, plugin, insertText } = config, { view } = editor2;
+  let { editor: editor2, from: from2, to, text: text2, rules, plugin, insertText } = config, { view } = editor2;
   if (view.composing) return !1;
   let $from = view.state.doc.resolve(from2);
   if ($from.parent.type.spec.code || !((_ref = $from.nodeBefore || $from.nodeAfter) === null || _ref === void 0) && _ref.marks.find((mark) => mark.type.spec.code)) return !1;
-  let textBefore = getTextContentFromNodes($from) + text;
+  let textBefore = getTextContentFromNodes($from) + text2;
   for (let rule of rules) {
     let match = inputRuleMatcherHandler(textBefore, rule.find);
-    if (!(!match || !matchesDocument($from, match, text)) && applyRule({
+    if (!(!match || !matchesDocument($from, match, text2)) && applyRule({
       editor: editor2,
       from: from2,
       to,
-      text,
+      text: text2,
       rule,
       match,
       plugin,
@@ -12600,14 +12600,14 @@ function inputRulesPlugin(props) {
         }
         let simulatedInputMeta = tr2.getMeta("applyInputRules");
         return simulatedInputMeta && setTimeout(() => {
-          let { text } = simulatedInputMeta;
-          typeof text == "string" ? text = text : text = getHTMLFromFragment(Fragment.from(text), state.schema);
-          let { from: from2 } = simulatedInputMeta, to = from2 + text.length;
+          let { text: text2 } = simulatedInputMeta;
+          typeof text2 == "string" ? text2 = text2 : text2 = getHTMLFromFragment(Fragment.from(text2), state.schema);
+          let { from: from2 } = simulatedInputMeta, to = from2 + text2.length;
           run$1({
             editor: editor2,
             from: from2,
             to,
-            text,
+            text: text2,
             rules,
             plugin
           });
@@ -12615,12 +12615,12 @@ function inputRulesPlugin(props) {
       }
     },
     props: {
-      handleTextInput(view, from2, to, text) {
+      handleTextInput(view, from2, to, text2) {
         return run$1({
           editor: editor2,
           from: from2,
           to,
-          text,
+          text: text2,
           rules,
           plugin,
           insertText: !0
@@ -12718,12 +12718,12 @@ var Extendable = class {
   constructor(config) {
     this.find = config.find, this.handler = config.handler;
   }
-}, pasteRuleMatcherHandler = (text, find2, event) => {
-  if (isRegExp(find2)) return [...text.matchAll(find2)];
-  let matches2 = find2(text, event);
+}, pasteRuleMatcherHandler = (text2, find2, event) => {
+  if (isRegExp(find2)) return [...text2.matchAll(find2)];
+  let matches2 = find2(text2, event);
   return matches2 ? matches2.map((pasteRuleMatch) => {
     let result = [pasteRuleMatch.text];
-    return result.index = pasteRuleMatch.index, result.input = text, result.data = pasteRuleMatch.data, pasteRuleMatch.replaceWith && (pasteRuleMatch.text.includes(pasteRuleMatch.replaceWith) || console.warn('[tiptap warn]: "pasteRuleMatch.replaceWith" must be part of "pasteRuleMatch.text".'), result.push(pasteRuleMatch.replaceWith)), result;
+    return result.index = pasteRuleMatch.index, result.input = text2, result.data = pasteRuleMatch.data, pasteRuleMatch.replaceWith && (pasteRuleMatch.text.includes(pasteRuleMatch.replaceWith) || console.warn('[tiptap warn]: "pasteRuleMatch.replaceWith" must be part of "pasteRuleMatch.text".'), result.push(pasteRuleMatch.replaceWith)), result;
   }) : [];
 };
 function run(config) {
@@ -12756,10 +12756,10 @@ function run(config) {
     });
   }), handlers2.every((handler) => handler !== null);
 }
-var tiptapDragFromOtherEditor = null, createClipboardPasteEvent = (text) => {
+var tiptapDragFromOtherEditor = null, createClipboardPasteEvent = (text2) => {
   var _event$clipboardData;
   let event = new ClipboardEvent("paste", { clipboardData: new DataTransfer() });
-  return (_event$clipboardData = event.clipboardData) === null || _event$clipboardData === void 0 || _event$clipboardData.setData("text/html", text), event;
+  return (_event$clipboardData = event.clipboardData) === null || _event$clipboardData === void 0 || _event$clipboardData.setData("text/html", text2), event;
 };
 function pasteRulesPlugin(props) {
   let { editor: editor2, rules } = props, dragSourceElement = null, isPastedFromProseMirror = !1, isDroppedFromProseMirror = !1, pasteEvent = typeof ClipboardEvent < "u" ? new ClipboardEvent("paste") : null, dropEvent;
@@ -12826,12 +12826,12 @@ function pasteRulesPlugin(props) {
       }
     } },
     appendTransaction: (transactions, oldState, state) => {
-      let transaction = transactions[0], isPaste = transaction.getMeta("uiEvent") === "paste" && !isPastedFromProseMirror, isDrop = transaction.getMeta("uiEvent") === "drop" && !isDroppedFromProseMirror, simulatedPasteMeta = transaction.getMeta("applyPasteRules"), isSimulatedPaste = !!simulatedPasteMeta;
-      if (!isPaste && !isDrop && !isSimulatedPaste) return;
+      let transaction = transactions[0], isPaste2 = transaction.getMeta("uiEvent") === "paste" && !isPastedFromProseMirror, isDrop = transaction.getMeta("uiEvent") === "drop" && !isDroppedFromProseMirror, simulatedPasteMeta = transaction.getMeta("applyPasteRules"), isSimulatedPaste = !!simulatedPasteMeta;
+      if (!isPaste2 && !isDrop && !isSimulatedPaste) return;
       if (isSimulatedPaste) {
-        let { text } = simulatedPasteMeta;
-        typeof text == "string" ? text = text : text = getHTMLFromFragment(Fragment.from(text), state.schema);
-        let { from: from3 } = simulatedPasteMeta, to2 = from3 + text.length, pasteEvt = createClipboardPasteEvent(text);
+        let { text: text2 } = simulatedPasteMeta;
+        typeof text2 == "string" ? text2 = text2 : text2 = getHTMLFromFragment(Fragment.from(text2), state.schema);
+        let { from: from3 } = simulatedPasteMeta, to2 = from3 + text2.length, pasteEvt = createClipboardPasteEvent(text2);
         return processEvent({
           rule,
           state,
@@ -13056,12 +13056,12 @@ var ExtensionManager = class {
         type: getMarkType(extension.name, this.schema)
       });
       if (!addMarkView) return [];
-      let markView = (mark, view, inline) => {
+      let markView = (mark, view, inline2) => {
         let HTMLAttributes = getRenderedAttributes(mark, extensionAttributes);
         return addMarkView()({
           mark,
           view,
-          inline,
+          inline: inline2,
           editor: editor2,
           extension,
           HTMLAttributes,
@@ -13506,8 +13506,8 @@ var NodePos = class NodePos2 {
         if (Object.keys(attributes).length > 0) {
           let nodeAttributes = currentNode.node.attrs, attrKeys = Object.keys(attributes);
           for (let index = 0; index < attrKeys.length; index += 1) {
-            let key3 = attrKeys[index];
-            if (nodeAttributes[key3] !== attributes[key3]) break;
+            let key4 = attrKeys[index];
+            if (nodeAttributes[key4] !== attributes[key4]) break;
           }
         } else node = currentNode;
       currentNode = currentNode.parent;
@@ -13522,7 +13522,7 @@ var NodePos = class NodePos2 {
     if (!this.children || this.children.length === 0) return nodes;
     let attrKeys = Object.keys(attributes);
     return this.children.forEach((childPos) => {
-      firstItemOnly && nodes.length > 0 || (childPos.node.type.name === selector && attrKeys.every((key3) => attributes[key3] === childPos.node.attrs[key3]) && nodes.push(childPos), !(firstItemOnly && nodes.length > 0) && (nodes = nodes.concat(childPos.querySelectorAll(selector, attributes, firstItemOnly))));
+      firstItemOnly && nodes.length > 0 || (childPos.node.type.name === selector && attrKeys.every((key4) => attributes[key4] === childPos.node.attrs[key4]) && nodes.push(childPos), !(firstItemOnly && nodes.length > 0) && (nodes = nodes.concat(childPos.querySelectorAll(selector, attributes, firstItemOnly))));
     }), nodes;
   }
   setAttribute(attributes) {
@@ -13754,11 +13754,11 @@ img.ProseMirror-separator {
       dragging: null,
       editable: !0,
       isDestroyed: !1
-    }, { get: (obj, key3) => {
-      if (this.editorView) return this.editorView[key3];
-      if (key3 === "state") return this.editorState;
-      if (key3 in obj) return Reflect.get(obj, key3);
-      throw new Error(`[tiptap error]: The editor view is not available. Cannot access view['${key3}']. The editor may not be mounted yet.`);
+    }, { get: (obj, key4) => {
+      if (this.editorView) return this.editorView[key4];
+      if (key4 === "state") return this.editorState;
+      if (key4 in obj) return Reflect.get(obj, key4);
+      throw new Error(`[tiptap error]: The editor view is not available. Cannot access view['${key4}']. The editor may not be mounted yet.`);
     } });
   }
   /**
@@ -13903,8 +13903,8 @@ img.ProseMirror-separator {
   prependClass() {
     this.view.dom.className = `${this.className} ${this.view.dom.className}`;
   }
-  captureTransaction(fn) {
-    this.isCapturingTransaction = !0, fn(), this.isCapturingTransaction = !1;
+  captureTransaction(fn2) {
+    this.isCapturingTransaction = !0, fn2(), this.isCapturingTransaction = !1;
     let tr2 = this.capturedTransaction;
     return this.capturedTransaction = null, tr2;
   }
@@ -14220,12 +14220,12 @@ var handleBackspace = (editor2, type) => {
     let parseBlockChildren = (_helpers$parseBlockCh = helpers.parseBlockChildren) !== null && _helpers$parseBlockCh !== void 0 ? _helpers$parseBlockCh : helpers.parseChildren;
     return helpers.createNode("blockquote", void 0, parseBlockChildren(token.tokens || []));
   },
-  renderMarkdown: (node, h2) => {
+  renderMarkdown: (node, h3) => {
     if (!node.content) return "";
     let prefix2 = ">", result = [];
     return node.content.forEach((child, index) => {
       var _h$renderChild, _h$renderChild2;
-      let linesWithPrefix = ((_h$renderChild = (_h$renderChild2 = h2.renderChild) === null || _h$renderChild2 === void 0 ? void 0 : _h$renderChild2.call(h2, child, index)) !== null && _h$renderChild !== void 0 ? _h$renderChild : h2.renderChildren([child])).split(`
+      let linesWithPrefix = ((_h$renderChild = (_h$renderChild2 = h3.renderChild) === null || _h$renderChild2 === void 0 ? void 0 : _h$renderChild2.call(h3, child, index)) !== null && _h$renderChild !== void 0 ? _h$renderChild : h3.renderChildren([child])).split(`
 `).map((line) => line.trim() === "" ? prefix2 : `${prefix2} ${line}`);
       result.push(linesWithPrefix.join(`
 `));
@@ -14289,7 +14289,7 @@ var starInputRegex = /(?:^|\s)(\*\*(?!\s+\*\*)((?:[^*]+))\*\*(?!\s+\*\*))$/, sta
     open: "<strong>",
     close: "</strong>"
   } },
-  renderMarkdown: (node, h2) => `**${h2.renderChildren(node)}**`,
+  renderMarkdown: (node, h3) => `**${h3.renderChildren(node)}**`,
   addCommands() {
     return {
       setBold: () => ({ commands }) => commands.setMark(this.name),
@@ -14324,25 +14324,25 @@ var starInputRegex = /(?:^|\s)(\*\*(?!\s+\*\*)((?:[^*]+))\*\*(?!\s+\*\*))$/, sta
 });
 
 // node_modules/@tiptap/extension-code/dist/index.js
-var inputRegexMatch = (text) => {
-  let match = /`([^`]+)`(?!`)$/.exec(text);
-  return !match || match.index > 0 && text[match.index - 1] === "`" ? null : {
+var inputRegexMatch = (text2) => {
+  let match = /`([^`]+)`(?!`)$/.exec(text2);
+  return !match || match.index > 0 && text2[match.index - 1] === "`" ? null : {
     index: match.index,
     text: match[0],
     replaceWith: match[1]
   };
-}, pasteRegexMatch = (text) => {
+}, pasteRegexMatch = (text2) => {
   let regex = /`([^`]+)`(?!`)/g, matches2 = [], match;
-  for (; (match = regex.exec(text)) !== null; )
-    match.index > 0 && text[match.index - 1] === "`" || matches2.push({
+  for (; (match = regex.exec(text2)) !== null; )
+    match.index > 0 && text2[match.index - 1] === "`" || matches2.push({
       index: match.index,
       text: match[0],
       replaceWith: match[1]
     });
   return matches2;
 };
-function shortestUnusedBacktickRun(text) {
-  let runs = new Set((text.match(/`+/g) || []).map((run3) => run3.length)), length = 1;
+function shortestUnusedBacktickRun(text2) {
+  let runs = new Set((text2.match(/`+/g) || []).map((run3) => run3.length)), length = 1;
   for (; runs.has(length); ) length += 1;
   return length;
 }
@@ -14369,11 +14369,11 @@ var Code = Mark2.create({
     type: "text",
     text: token.text || ""
   }]),
-  renderMarkdown: (node, h2, context) => {
+  renderMarkdown: (node, h3, context) => {
     var _context$meta;
     if (!node.content) return "";
     let markText = typeof (context == null || (_context$meta = context.meta) === null || _context$meta === void 0 ? void 0 : _context$meta.markText) == "string" ? context.meta.markText : "", fence = "`".repeat(shortestUnusedBacktickRun(markText)), padding = markText.startsWith("`") || markText.endsWith("`") ? " " : "";
-    return `${fence}${padding}${h2.renderChildren(node.content)}${padding}${fence}`;
+    return `${fence}${padding}${h3.renderChildren(node.content)}${padding}${fence}`;
   },
   addCommands() {
     return {
@@ -14454,12 +14454,12 @@ var DEFAULT_TAB_SIZE = 4, backtickInputRegex = /^```([a-z]+)?[\s\n]$/, tildeInpu
     var _token$raw, _token$raw2;
     return ((_token$raw = token.raw) === null || _token$raw === void 0 ? void 0 : _token$raw.startsWith("```")) === !1 && ((_token$raw2 = token.raw) === null || _token$raw2 === void 0 ? void 0 : _token$raw2.startsWith("~~~")) === !1 && token.codeBlockStyle !== "indented" ? [] : helpers.createNode("codeBlock", { language: token.lang || null }, token.text ? [helpers.createTextNode(token.text)] : []);
   },
-  renderMarkdown: (node, h2) => {
+  renderMarkdown: (node, h3) => {
     var _node$attrs;
     let output = "", language = ((_node$attrs = node.attrs) === null || _node$attrs === void 0 ? void 0 : _node$attrs.language) || "";
     return node.content ? output = [
       `\`\`\`${language}`,
-      h2.renderChildren(node.content),
+      h3.renderChildren(node.content),
       "```"
     ].join(`
 `) : output = `\`\`\`${language}
@@ -14570,9 +14570,9 @@ var DEFAULT_TAB_SIZE = 4, backtickInputRegex = /^```([a-z]+)?[\s\n]$/, tildeInpu
       key: new PluginKey("codeBlockVSCodeHandler"),
       props: { handlePaste: (view, event) => {
         if (!event.clipboardData || this.editor.isActive(this.type.name)) return !1;
-        let text = event.clipboardData.getData("text/plain"), vscode = event.clipboardData.getData("vscode-editor-data"), vscodeData = vscode ? JSON.parse(vscode) : void 0, language = vscodeData?.mode;
-        if (!text || !language) return !1;
-        let { tr: tr2, schema } = view.state, textNode = schema.text(text.replace(/\r\n?/g, `
+        let text2 = event.clipboardData.getData("text/plain"), vscode = event.clipboardData.getData("vscode-editor-data"), vscodeData = vscode ? JSON.parse(vscode) : void 0, language = vscodeData?.mode;
+        if (!text2 || !language) return !1;
+        let { tr: tr2, schema } = view.state, textNode = schema.text(text2.replace(/\r\n?/g, `
 `));
         return tr2.replaceSelectionWith(this.type.create({ language }, textNode)), tr2.selection.$from.parent.type !== this.type && tr2.setSelection(TextSelection.near(tr2.doc.resolve(Math.max(0, tr2.selection.from - 2)))), tr2.setMeta("paste", !0), view.dispatch(tr2), !0;
       } }
@@ -14585,7 +14585,7 @@ var Document = Node2.create({
   name: "doc",
   topNode: !0,
   content: "block+",
-  renderMarkdown: (node, h2) => node.content ? h2.renderChildren(node.content, `
+  renderMarkdown: (node, h3) => node.content ? h3.renderChildren(node.content, `
 
 `) : ""
 });
@@ -14681,10 +14681,10 @@ var Heading = Node2.create({
     let level = token.depth || 1;
     return this.options.levels.includes(level) ? helpers.createNode("heading", { level }, helpers.parseInline(token.tokens || [])) : helpers.createNode("paragraph", void 0, helpers.parseInline(token.tokens || []));
   },
-  renderMarkdown: (node, h2) => {
+  renderMarkdown: (node, h3) => {
     var _node$attrs;
     let level = !((_node$attrs = node.attrs) === null || _node$attrs === void 0) && _node$attrs.level ? parseInt(node.attrs.level, 10) : 1, headingChars = "#".repeat(level);
-    return node.content ? `${headingChars} ${h2.renderChildren(node.content)}` : "";
+    return node.content ? `${headingChars} ${h3.renderChildren(node.content)}` : "";
   },
   addCommands() {
     return {
@@ -14793,7 +14793,7 @@ var starInputRegex2 = /(?:^|\s)(\*(?!\s+\*)((?:[^*]+))\*(?!\s+\*))$/, starPasteR
     open: "<em>",
     close: "</em>"
   } },
-  renderMarkdown: (node, h2) => `*${h2.renderChildren(node)}*`,
+  renderMarkdown: (node, h3) => `*${h3.renderChildren(node)}*`,
   addKeyboardShortcuts() {
     return {
       "Mod-i": () => this.editor.commands.toggleItalic(),
@@ -15224,9 +15224,9 @@ Options.prototype = {
    * @param {MultiToken} [token] The token from linkify.tokenize
    * @returns {Opts[K] | any}
    */
-  get(key3, operator, token) {
-    let isCallable = operator != null, option = this.o[key3];
-    return option && (typeof option == "object" ? (option = token.t in option ? option[token.t] : defaults[key3], typeof option == "function" && isCallable && (option = option(operator, token))) : typeof option == "function" && isCallable && (option = option(operator, token.t, token)), option);
+  get(key4, operator, token) {
+    let isCallable = operator != null, option = this.o[key4];
+    return option && (typeof option == "object" ? (option = token.t in option ? option[token.t] : defaults[key4], typeof option == "function" && isCallable && (option = option(operator, token))) : typeof option == "function" && isCallable && (option = option(operator, token.t, token)), option);
   },
   /**
    * @template {keyof Opts} L
@@ -15235,8 +15235,8 @@ Options.prototype = {
    * @param {MultiToken} [token]
    * @returns {Opts[L] | any}
    */
-  getObj(key3, operator, token) {
-    let obj = this.o[key3];
+  getObj(key4, operator, token) {
+    let obj = this.o[key4];
     return typeof obj == "function" && operator != null && (obj = obj(operator, token.t, token)), obj;
   },
   /**
@@ -15446,12 +15446,12 @@ function init$1({
     // ＜＞
   ];
   for (let i = 0; i < bracketPairs.length; i++) {
-    let [OPEN, CLOSE] = bracketPairs[i], UrlOpen = tt(Url$1, OPEN);
+    let [OPEN, CLOSE2] = bracketPairs[i], UrlOpen = tt(Url$1, OPEN);
     tt(UrlNonaccept, OPEN, UrlOpen);
     let UrlOpenQ = makeState(Url);
     ta(UrlOpen, qsAccepting, UrlOpenQ);
     let UrlOpenSyms = makeState();
-    ta(UrlOpen, qsNonAccepting, UrlOpenSyms), tt(UrlOpen, CLOSE, Url$1), ta(UrlOpenQ, qsAccepting, UrlOpenQ), ta(UrlOpenQ, qsNonAccepting, UrlOpenSyms), ta(UrlOpenSyms, qsAccepting, UrlOpenQ), ta(UrlOpenSyms, qsNonAccepting, UrlOpenSyms), tt(UrlOpenQ, CLOSE, Url$1), tt(UrlOpenSyms, CLOSE, Url$1);
+    ta(UrlOpen, qsNonAccepting, UrlOpenSyms), tt(UrlOpen, CLOSE2, Url$1), ta(UrlOpenQ, qsAccepting, UrlOpenQ), ta(UrlOpenQ, qsNonAccepting, UrlOpenSyms), ta(UrlOpenSyms, qsAccepting, UrlOpenQ), ta(UrlOpenSyms, qsNonAccepting, UrlOpenSyms), tt(UrlOpenQ, CLOSE2, Url$1), tt(UrlOpenSyms, CLOSE2, Url$1);
   }
   return tt(Start, LOCALHOST, DomainDotTld), tt(Start, NL, Nl), {
     start: Start,
@@ -15627,33 +15627,33 @@ function clickHandler(options) {
   });
 }
 var MARKDOWN_LINK_INPUT_REGEX = /\[([^[\]]+)\]\(((?:[^\s()]|\([^\s()]*\))+)(?:\s+(?:(["'])(.*?)\3|“(.*?)”|‘(.*?)’))?\)$/, MARKDOWN_LINK_PASTE_REGEX = /\[([^[\]]+)\]\(((?:[^\s()]|\([^\s()]*\))+)(?:\s+(?:(["'])(.*?)\3|“(.*?)”|‘(.*?)’))?\)/g;
-function isEscaped(text, index) {
+function isEscaped(text2, index) {
   let backslashes = 0;
-  for (let position = index - 1; position >= 0 && text[position] === "\\"; position -= 1) backslashes += 1;
+  for (let position = index - 1; position >= 0 && text2[position] === "\\"; position -= 1) backslashes += 1;
   return backslashes % 2 === 1;
 }
-function isInsideCodeSpan(text, matchIndex) {
+function isInsideCodeSpan(text2, matchIndex) {
   let openRunLength = 0, index = 0;
   for (; index < matchIndex; ) {
-    if (text[index] !== "`") {
+    if (text2[index] !== "`") {
       index += 1;
       continue;
     }
-    if (openRunLength === 0 && isEscaped(text, index)) {
+    if (openRunLength === 0 && isEscaped(text2, index)) {
       index += 1;
       continue;
     }
     let runLength = 0;
-    for (; index < matchIndex && text[index] === "`"; )
+    for (; index < matchIndex && text2[index] === "`"; )
       runLength += 1, index += 1;
     openRunLength === 0 ? openRunLength = runLength : runLength === openRunLength && (openRunLength = 0);
   }
   return openRunLength > 0;
 }
-function isConvertibleLink(text, match, isAllowedHref) {
+function isConvertibleLink(text2, match, isAllowedHref) {
   var _match$index, _match$index2;
   let [, linkText, href] = match;
-  return (match.index ? text[match.index - 1] : void 0) === "!" || isEscaped(text, (_match$index = match.index) !== null && _match$index !== void 0 ? _match$index : 0) || isInsideCodeSpan(text, (_match$index2 = match.index) !== null && _match$index2 !== void 0 ? _match$index2 : 0) ? !1 : !!linkText.trim() && isAllowedHref(href);
+  return (match.index ? text2[match.index - 1] : void 0) === "!" || isEscaped(text2, (_match$index = match.index) !== null && _match$index !== void 0 ? _match$index : 0) || isInsideCodeSpan(text2, (_match$index2 = match.index) !== null && _match$index2 !== void 0 ? _match$index2 : 0) ? !1 : !!linkText.trim() && isAllowedHref(href);
 }
 function toRuleMatch(match) {
   var _ref, _match$index3;
@@ -15681,9 +15681,9 @@ function getMarkdownLinkAttributes(match) {
 }
 function markdownLinkInputRule(config) {
   let rule = markInputRule({
-    find: (text) => {
-      let match = MARKDOWN_LINK_INPUT_REGEX.exec(text);
-      return !match || !isConvertibleLink(text, match, config.isAllowedHref) ? null : toRuleMatch(match);
+    find: (text2) => {
+      let match = MARKDOWN_LINK_INPUT_REGEX.exec(text2);
+      return !match || !isConvertibleLink(text2, match, config.isAllowedHref) ? null : toRuleMatch(match);
     },
     type: config.type,
     getAttributes: getMarkdownLinkAttributes
@@ -15698,11 +15698,11 @@ function markdownLinkInputRule(config) {
 }
 function markdownLinkPasteRule(config) {
   let rule = markPasteRule({
-    find: (text) => {
+    find: (text2) => {
       var _config$findPlainUrls, _config$findPlainUrls2;
       let markdownMatches = [];
-      for (let match of text.matchAll(MARKDOWN_LINK_PASTE_REGEX)) isConvertibleLink(text, match, config.isAllowedHref) && markdownMatches.push(toRuleMatch(match));
-      let plainUrlMatches = ((_config$findPlainUrls = (_config$findPlainUrls2 = config.findPlainUrls) === null || _config$findPlainUrls2 === void 0 ? void 0 : _config$findPlainUrls2.call(config, text)) !== null && _config$findPlainUrls !== void 0 ? _config$findPlainUrls : []).filter((urlMatch) => !markdownMatches.some((markdownMatch) => matchesOverlap(markdownMatch, urlMatch)));
+      for (let match of text2.matchAll(MARKDOWN_LINK_PASTE_REGEX)) isConvertibleLink(text2, match, config.isAllowedHref) && markdownMatches.push(toRuleMatch(match));
+      let plainUrlMatches = ((_config$findPlainUrls = (_config$findPlainUrls2 = config.findPlainUrls) === null || _config$findPlainUrls2 === void 0 ? void 0 : _config$findPlainUrls2.call(config, text2)) !== null && _config$findPlainUrls !== void 0 ? _config$findPlainUrls : []).filter((urlMatch) => !markdownMatches.some((markdownMatch) => matchesOverlap(markdownMatch, urlMatch)));
       return [...markdownMatches, ...plainUrlMatches];
     },
     type: config.type,
@@ -15845,10 +15845,10 @@ var Link = Mark2.create({
     href: token.href,
     title: token.title || null
   }),
-  renderMarkdown: (node, h2) => {
+  renderMarkdown: (node, h3) => {
     var _node$attrs$href, _node$attrs, _node$attrs$title, _node$attrs2;
-    let href = (_node$attrs$href = (_node$attrs = node.attrs) === null || _node$attrs === void 0 ? void 0 : _node$attrs.href) !== null && _node$attrs$href !== void 0 ? _node$attrs$href : "", title = (_node$attrs$title = (_node$attrs2 = node.attrs) === null || _node$attrs2 === void 0 ? void 0 : _node$attrs2.title) !== null && _node$attrs$title !== void 0 ? _node$attrs$title : "", text = h2.renderChildren(node);
-    return title ? `[${text}](${href} "${title}")` : `[${text}](${href})`;
+    let href = (_node$attrs$href = (_node$attrs = node.attrs) === null || _node$attrs === void 0 ? void 0 : _node$attrs.href) !== null && _node$attrs$href !== void 0 ? _node$attrs$href : "", title = (_node$attrs$title = (_node$attrs2 = node.attrs) === null || _node$attrs2 === void 0 ? void 0 : _node$attrs2.title) !== null && _node$attrs$title !== void 0 ? _node$attrs$title : "", text2 = h3.renderChildren(node);
+    return title ? `[${text2}](${href} "${title}")` : `[${text2}](${href})`;
   },
   addCommands() {
     return {
@@ -15882,11 +15882,11 @@ var Link = Mark2.create({
     })] : [];
   },
   addPasteRules() {
-    let findPlainUrls = (text) => {
+    let findPlainUrls = (text2) => {
       let foundLinks = [];
-      if (text) {
+      if (text2) {
         let { protocols, defaultProtocol } = this.options;
-        find(text, { defaultProtocol }).filter((item) => item.isLink && this.options.isAllowedUri(item.value, {
+        find(text2, { defaultProtocol }).filter((item) => item.isLink && this.options.isAllowedUri(item.value, {
           defaultValidate: (href) => !!isAllowedUri(href, protocols),
           protocols,
           defaultProtocol
@@ -15972,7 +15972,7 @@ var ListItemName$1 = "listItem", TextStyleName$1 = "textStyle", bulletListInputR
     type: "bulletList",
     content: token.items ? helpers.parseChildren(token.items) : []
   },
-  renderMarkdown: (node, h2) => node.content ? h2.renderChildren(node.content, `
+  renderMarkdown: (node, h3) => node.content ? h3.renderChildren(node.content, `
 `) : "",
   markdownOptions: { indentsContent: !0 },
   addCommands() {
@@ -16188,11 +16188,11 @@ function isSameLineOrderedListToken(token) {
   let nestedToken = (_token$tokens = token.tokens) === null || _token$tokens === void 0 ? void 0 : _token$tokens[0];
   return !!(token.text && ((_token$tokens2 = token.tokens) === null || _token$tokens2 === void 0 ? void 0 : _token$tokens2.length) === 1 && nestedToken?.type === "list" && nestedToken.ordered && nestedToken.raw === token.text);
 }
-function parseSameLineOrderedListText(text, helpers) {
-  return helpers.tokenizeInline ? helpers.parseInline(helpers.tokenizeInline(text)) : helpers.parseInline([{
+function parseSameLineOrderedListText(text2, helpers) {
+  return helpers.tokenizeInline ? helpers.parseInline(helpers.tokenizeInline(text2)) : helpers.parseInline([{
     type: "text",
-    raw: text,
-    text
+    raw: text2,
+    text: text2
   }]);
 }
 var ListItem = Node2.create({
@@ -16259,7 +16259,7 @@ var ListItem = Node2.create({
       content: ensureLeadingParagraph(content)
     };
   },
-  renderMarkdown: (node, h2, ctx) => {
+  renderMarkdown: (node, h3, ctx) => {
     let getPrefix = (context) => {
       if (context.parentType === "bulletList") return "- ";
       if (context.parentType === "orderedList") {
@@ -16268,7 +16268,7 @@ var ListItem = Node2.create({
         return getListMarker((_context$meta2 = context.meta) === null || _context$meta2 === void 0 || (_context$meta2 = _context$meta2.parentAttrs) === null || _context$meta2 === void 0 ? void 0 : _context$meta2.type, start2 - 1 + (context.index || 0), ". ");
       }
       return "- ";
-    }, output = renderNestedMarkdownContent(node, h2, getPrefix, ctx, { alignNestedToPrefix: ctx?.parentType === "orderedList" });
+    }, output = renderNestedMarkdownContent(node, h3, getPrefix, ctx, { alignNestedToPrefix: ctx?.parentType === "orderedList" });
     if (!hasEmptyLeadingParagraph(node) || !isNested(ctx)) return output;
     let prefix2 = getPrefix(ctx);
     return `${prefix2}${EMPTY_ITEM_TEXT}${output.slice(prefix2.length)}`;
@@ -16457,9 +16457,9 @@ function collectOrderedListItems(lines) {
   return [listItems, consumed];
 }
 var PLAIN_TEXT_ORDERED_LIST_LINE_REGEX = new RegExp(`^(${ORDERED_LIST_MARKER_PATTERN})([.)])\\s+(.+)$`);
-function parsePlainTextOrderedListPaste(text) {
-  let lines = text.split(`
-`).filter((l) => l.trim().length > 0);
+function parsePlainTextOrderedListPaste(text2) {
+  let lines = text2.split(`
+`).filter((l3) => l3.trim().length > 0);
   if (lines.length === 0) return null;
   let parsedItems = [];
   for (let line of lines) {
@@ -16664,7 +16664,7 @@ var OrderedList = Node2.create({
       content
     };
   },
-  renderMarkdown: (node, h2) => node.content ? h2.renderChildren(node.content, `
+  renderMarkdown: (node, h3) => node.content ? h3.renderChildren(node.content, `
 `) : "",
   markdownTokenizer: {
     name: "orderedList",
@@ -16699,9 +16699,9 @@ var OrderedList = Node2.create({
       var _event$clipboardData, _event$clipboardData2;
       let html = (_event$clipboardData = event.clipboardData) === null || _event$clipboardData === void 0 ? void 0 : _event$clipboardData.getData("text/html");
       if (html?.trim()) return !1;
-      let text = (_event$clipboardData2 = event.clipboardData) === null || _event$clipboardData2 === void 0 ? void 0 : _event$clipboardData2.getData("text/plain");
-      if (!text) return !1;
-      let orderedListContent = parsePlainTextOrderedListPaste(text);
+      let text2 = (_event$clipboardData2 = event.clipboardData) === null || _event$clipboardData2 === void 0 ? void 0 : _event$clipboardData2.getData("text/plain");
+      if (!text2) return !1;
+      let orderedListContent = parsePlainTextOrderedListPaste(text2);
       if (!orderedListContent) return !1;
       try {
         let orderedListNode = view.state.schema.nodeFromJSON(orderedListContent), tr2 = view.state.tr.replaceSelectionWith(orderedListNode);
@@ -16784,18 +16784,18 @@ var OrderedList = Node2.create({
       ["div", 0]
     ];
   },
-  parseMarkdown: (token, h2) => {
+  parseMarkdown: (token, h3) => {
     let content = [];
-    if (token.tokens && token.tokens.length > 0 ? content.push(h2.createNode("paragraph", {}, h2.parseInline(token.tokens))) : token.text ? content.push(h2.createNode("paragraph", {}, [h2.createNode("text", { text: token.text })])) : content.push(h2.createNode("paragraph", {}, [])), token.nestedTokens && token.nestedTokens.length > 0) {
-      let nestedContent = h2.parseChildren(token.nestedTokens);
+    if (token.tokens && token.tokens.length > 0 ? content.push(h3.createNode("paragraph", {}, h3.parseInline(token.tokens))) : token.text ? content.push(h3.createNode("paragraph", {}, [h3.createNode("text", { text: token.text })])) : content.push(h3.createNode("paragraph", {}, [])), token.nestedTokens && token.nestedTokens.length > 0) {
+      let nestedContent = h3.parseChildren(token.nestedTokens);
       content.push(...nestedContent);
     }
-    return h2.createNode("taskItem", { checked: token.checked || !1 }, content);
+    return h3.createNode("taskItem", { checked: token.checked || !1 }, content);
   },
-  renderMarkdown: (node, h2) => {
+  renderMarkdown: (node, h3) => {
     var _node$attrs;
     let prefix2 = `- [${!((_node$attrs = node.attrs) === null || _node$attrs === void 0) && _node$attrs.checked ? "x" : " "}] `;
-    return renderNestedMarkdownContent(node, h2, prefix2, void 0, { indentMainContent: !0 });
+    return renderNestedMarkdownContent(node, h3, prefix2, void 0, { indentMainContent: !0 });
   },
   addExtensions() {
     return this.options.nested ? [createBranchingListDeleteKeymap(this.name, [this.options.taskListTypeName])] : [];
@@ -16833,10 +16833,10 @@ var OrderedList = Node2.create({
             checked
           }), !0;
         }).run(), !editor2.isEditable && this.options.onReadOnlyChecked && (this.options.onReadOnlyChecked(node, checked) || (checkbox.checked = !checkbox.checked));
-      }), Object.entries(this.options.HTMLAttributes).forEach(([key3, value]) => {
-        listItem.setAttribute(key3, value);
-      }), listItem.dataset.checked = node.attrs.checked, checkbox.checked = node.attrs.checked, checkboxWrapper.append(checkbox, checkboxStyler), listItem.append(checkboxWrapper, content), Object.entries(HTMLAttributes).forEach(([key3, value]) => {
-        listItem.setAttribute(key3, value);
+      }), Object.entries(this.options.HTMLAttributes).forEach(([key4, value]) => {
+        listItem.setAttribute(key4, value);
+      }), listItem.dataset.checked = node.attrs.checked, checkbox.checked = node.attrs.checked, checkboxWrapper.append(checkbox, checkboxStyler), listItem.append(checkboxWrapper, content), Object.entries(HTMLAttributes).forEach(([key4, value]) => {
+        listItem.setAttribute(key4, value);
       });
       let prevRenderedAttributeKeys = new Set(Object.keys(HTMLAttributes));
       return {
@@ -16846,10 +16846,10 @@ var OrderedList = Node2.create({
           if (updatedNode.type !== this.type) return !1;
           listItem.dataset.checked = updatedNode.attrs.checked, checkbox.checked = updatedNode.attrs.checked, updateA11Y(updatedNode);
           let extensionAttributes = editor2.extensionManager.attributes, newHTMLAttributes = getRenderedAttributes(updatedNode, extensionAttributes), newKeys = new Set(Object.keys(newHTMLAttributes)), staticAttrs = this.options.HTMLAttributes;
-          return prevRenderedAttributeKeys.forEach((key3) => {
-            newKeys.has(key3) || (key3 in staticAttrs ? listItem.setAttribute(key3, staticAttrs[key3]) : listItem.removeAttribute(key3));
-          }), Object.entries(newHTMLAttributes).forEach(([key3, value]) => {
-            value == null ? key3 in staticAttrs ? listItem.setAttribute(key3, staticAttrs[key3]) : listItem.removeAttribute(key3) : listItem.setAttribute(key3, value);
+          return prevRenderedAttributeKeys.forEach((key4) => {
+            newKeys.has(key4) || (key4 in staticAttrs ? listItem.setAttribute(key4, staticAttrs[key4]) : listItem.removeAttribute(key4));
+          }), Object.entries(newHTMLAttributes).forEach(([key4, value]) => {
+            value == null ? key4 in staticAttrs ? listItem.setAttribute(key4, staticAttrs[key4]) : listItem.removeAttribute(key4) : listItem.setAttribute(key4, value);
           }), prevRenderedAttributeKeys = newKeys, !0;
         }
       };
@@ -16887,8 +16887,8 @@ var OrderedList = Node2.create({
       0
     ];
   },
-  parseMarkdown: (token, h2) => h2.createNode("taskList", {}, h2.parseChildren(token.items || [])),
-  renderMarkdown: (node, h2) => node.content ? h2.renderChildren(node.content, `
+  parseMarkdown: (token, h3) => h3.createNode("taskList", {}, h3.parseChildren(token.items || [])),
+  renderMarkdown: (node, h3) => node.content ? h3.renderChildren(node.content, `
 `) : "",
   markdownTokenizer: {
     name: "taskList",
@@ -16995,7 +16995,7 @@ var EMPTY_PARAGRAPH_MARKDOWN = "&nbsp;", NBSP_CHAR = "\xA0", Paragraph = Node2.c
     let content = helpers.parseInline(tokens);
     return tokens.length === 1 && tokens[0].type === "text" && (tokens[0].raw === EMPTY_PARAGRAPH_MARKDOWN || tokens[0].text === EMPTY_PARAGRAPH_MARKDOWN || tokens[0].raw === NBSP_CHAR || tokens[0].text === NBSP_CHAR) && content.length === 1 && content[0].type === "text" && (content[0].text === EMPTY_PARAGRAPH_MARKDOWN || content[0].text === NBSP_CHAR) ? helpers.createNode("paragraph", void 0, []) : helpers.createNode("paragraph", void 0, content);
   },
-  renderMarkdown: (node, h2, ctx) => {
+  renderMarkdown: (node, h3, ctx) => {
     if (!node) return "";
     let content = Array.isArray(node.content) ? node.content : [];
     if (content.length === 0) {
@@ -17003,7 +17003,7 @@ var EMPTY_PARAGRAPH_MARKDOWN = "&nbsp;", NBSP_CHAR = "\xA0", Paragraph = Node2.c
       let previousContent = Array.isArray(ctx == null || (_ctx$previousNode = ctx.previousNode) === null || _ctx$previousNode === void 0 ? void 0 : _ctx$previousNode.content) ? ctx.previousNode.content : [];
       return (ctx == null || (_ctx$previousNode2 = ctx.previousNode) === null || _ctx$previousNode2 === void 0 ? void 0 : _ctx$previousNode2.type) === "paragraph" && previousContent.length === 0 ? EMPTY_PARAGRAPH_MARKDOWN : "";
     }
-    return h2.renderChildren(content);
+    return h3.renderChildren(content);
   },
   addCommands() {
     return { setParagraph: () => ({ commands }) => commands.setNode(this.name) };
@@ -17040,7 +17040,7 @@ var inputRegex3 = /(?:^|\s)(~~(?!\s+~~)((?:[^~]+))~~(?!\s+~~))$/, pasteRegex = /
   },
   markdownTokenName: "del",
   parseMarkdown: (token, helpers) => helpers.applyMark("strike", helpers.parseInline(token.tokens || [])),
-  renderMarkdown: (node, h2) => `~~${h2.renderChildren(node)}~~`,
+  renderMarkdown: (node, h3) => `~~${h3.renderChildren(node)}~~`,
   addCommands() {
     return {
       setStrike: () => ({ commands }) => commands.setMark(this.name),
@@ -17118,12 +17118,12 @@ var Underline = Mark2.create({
           let codeSpan2 = /^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/.exec(src.slice(match.index));
           codeSpan2 && (delimiters.lastIndex = match.index + codeSpan2[0].length);
         } else if (!match[0].startsWith("\\")) {
-          let text = src.slice(3, match.index);
-          return text ? {
+          let text2 = src.slice(3, match.index);
+          return text2 ? {
             type: "underline",
             raw: src.slice(0, delimiters.lastIndex),
-            text,
-            tokens: lexer.inlineTokens(text)
+            text: text2,
+            tokens: lexer.inlineTokens(text2)
           } : void 0;
         }
         match = delimiters.exec(src);
@@ -17444,8 +17444,8 @@ var CharacterCount = Extension.create({
       limit: null,
       autoTrim: !0,
       mode: "textSize",
-      textCounter: (text) => text.length,
-      wordCounter: (text) => text.split(" ").filter((word) => word !== "").length
+      textCounter: (text2) => text2.length,
+      wordCounter: (text2) => text2.split(" ").filter((word) => word !== "").length
     };
   },
   addStorage() {
@@ -17458,13 +17458,13 @@ var CharacterCount = Extension.create({
     this.storage.characters = (options) => {
       let node = options?.node || this.editor.state.doc;
       if ((options?.mode || this.options.mode) === "textSize") {
-        let text = node.textBetween(0, node.content.size, void 0, " ");
-        return this.options.textCounter(text);
+        let text2 = node.textBetween(0, node.content.size, void 0, " ");
+        return this.options.textCounter(text2);
       }
       return node.nodeSize;
     }, this.storage.words = (options) => {
-      let node = options?.node || this.editor.state.doc, text = node.textBetween(0, node.content.size, " ", " ");
-      return this.options.wordCounter(text);
+      let node = options?.node || this.editor.state.doc, text2 = node.textBetween(0, node.content.size, " ", " ");
+      return this.options.wordCounter(text2);
     };
   },
   addProseMirrorPlugins() {
@@ -17995,7 +17995,12 @@ var DEFAULT_SETTINGS = {
     clarity: !0,
     engagement: !0,
     delivery: !0
-  }
+  },
+  showMarkdown: !0,
+  showAi: !0,
+  focusMode: "off",
+  typewriter: !1,
+  typewriterInFocus: !0
 }, extensionStorage = () => typeof chrome < "u" ? chrome.storage?.local : void 0;
 async function readStored() {
   let storage = extensionStorage();
@@ -18049,27 +18054,27 @@ function getWorker() {
     pending.clear(), worker?.terminate(), worker = void 0;
   }, worker);
 }
-function checkPart(text, options) {
+function checkPart(text2, options) {
   return new Promise((resolve, reject) => {
     let id = ++nextId;
-    pending.set(id, { resolve, reject }), getWorker().postMessage({ id, text, language: "fa", options });
+    pending.set(id, { resolve, reject }), getWorker().postMessage({ id, text: text2, language: "fa", options });
   });
 }
-async function check(text, options, isCurrent = () => !0) {
+async function check(text2, options, isCurrent = () => !0) {
   let issues = [], pending3 = !1, start2 = 0;
-  for (; start2 < text.length; ) {
+  for (; start2 < text2.length; ) {
     if (!isCurrent()) return { issues, pending: pending3 };
-    let end = Math.min(text.length, start2 + 18e3);
-    if (end < text.length) {
-      let lineEnd = text.lastIndexOf(`
+    let end = Math.min(text2.length, start2 + 18e3);
+    if (end < text2.length) {
+      let lineEnd = text2.lastIndexOf(`
 `, end);
       if (lineEnd > start2) end = lineEnd + 1;
       else {
-        let space = text.lastIndexOf(" ", end);
-        space > start2 ? end = space + 1 : /[\uD800-\uDBFF]/.test(text[end - 1]) && end--;
+        let space = text2.lastIndexOf(" ", end);
+        space > start2 ? end = space + 1 : /[\uD800-\uDBFF]/.test(text2[end - 1]) && end--;
       }
     }
-    let part = text.slice(start2, end);
+    let part = text2.slice(start2, end);
     if (part.trim()) {
       let result = await checkPart(part, options);
       pending3 ||= result.pending;
@@ -18083,16 +18088,16 @@ async function check(text, options, isCurrent = () => !0) {
 
 // app/src/text-map.ts
 function textMap(doc3) {
-  let segments = [], text = "", first2 = !0;
-  doc3.descendants((node, pos) => node.isTextblock ? (first2 || (text += `
+  let segments = [], text2 = "", first2 = !0;
+  doc3.descendants((node, pos) => node.isTextblock ? (first2 || (text2 += `
 `), first2 = !1, node.forEach((child, childOffset) => {
-    let at = pos + 1 + childOffset;
+    let at2 = pos + 1 + childOffset;
     child.isText ? (segments.push({
-      offset: text.length,
-      pos: at,
+      offset: text2.length,
+      pos: at2,
       length: child.text.length
-    }), text += child.text) : child.type.name === "hardBreak" ? (segments.push({ offset: text.length, pos: at, length: 1 }), text += `
-`) : (segments.push({ offset: text.length, pos: at, length: 1 }), text += "\uFFFC");
+    }), text2 += child.text) : child.type.name === "hardBreak" ? (segments.push({ offset: text2.length, pos: at2, length: 1 }), text2 += `
+`) : (segments.push({ offset: text2.length, pos: at2, length: 1 }), text2 += "\uFFFC");
   }), !1) : !0);
   function find2(offset, end = !1) {
     let low = 0, high = segments.length - 1;
@@ -18105,7 +18110,7 @@ function textMap(doc3) {
     }
   }
   return {
-    text,
+    text: text2,
     toPos(offset) {
       let segment = find2(offset) ?? find2(offset, !0);
       return segment ? segment.pos + (offset - segment.offset) : -1;
@@ -18150,8 +18155,8 @@ function locate(doc3, issues, mapping, current) {
     if (!range) continue;
     let from2 = mapping.map(range.from, 1), to = mapping.map(range.to, -1);
     if (to <= from2 || current.textBetween(from2, to) !== issue.original) continue;
-    let key3 = `${issue.ruleId}:${from2}:${to}`;
-    seen.has(key3) || (seen.add(key3), located.push({ ...issue, key: key3, from: from2, to }));
+    let key4 = `${issue.ruleId}:${from2}:${to}`;
+    seen.has(key4) || (seen.add(key4), located.push({ ...issue, key: key4, from: from2, to }));
   }
   return located.sort((a, b) => a.from - b.from);
 }
@@ -18208,9 +18213,17 @@ function madeFixCard(fix) {
 
 // app/src/fix-as-typed.ts
 var fixKey = new PluginKey("sarv-fix-as-typed"), HISTORY = "history$";
+function onlyMarks(tr2) {
+  return tr2.steps.every(
+    (step) => /^(add|remove)(Node)?Mark$/.test(step.toJSON().stepType)
+  );
+}
 function followTyping(span, tr2, state) {
   let step = tr2.steps.length === 1 ? tr2.steps[0] : null;
-  if (!(step instanceof ReplaceStep) || tr2.getMeta("uiEvent") || tr2.getMeta(HISTORY) || !state.selection.empty)
+  if (
+    // By name, not instanceof: tests can load two copies of prosemirror.
+    step?.toJSON().stepType !== "replace" || tr2.getMeta("uiEvent") || tr2.getMeta(HISTORY) || !state.selection.empty
+  )
     return null;
   let { from: from2, to, slice: slice2 } = step;
   return slice2.size > 0 && slice2.size <= 2 && state.selection.from === from2 + slice2.size ? span && from2 === to && span.to === from2 ? { from: span.from, to: from2 + slice2.size } : { from: from2, to: from2 + slice2.size } : slice2.size === 0 && span && to === span.to && state.selection.from === from2 && from2 >= span.from ? { from: span.from, to: from2 } : null;
@@ -18228,12 +18241,12 @@ var FixAsTyped = Extension.create({
             if (!tr2.docChanged && !meta) return value;
             let refused = value.refused;
             meta?.refused && refused.add(meta.refused);
-            let size = state.doc.content.size, at = (from2, word) => from2 + word.length <= size && state.doc.textBetween(from2, from2 + word.length) === word, made = value.made.flatMap((fix) => {
+            let size = state.doc.content.size, at2 = (from2, word) => from2 + word.length <= size && state.doc.textBetween(from2, from2 + word.length) === word, made = value.made.flatMap((fix) => {
               let from2 = tr2.mapping.map(fix.from, -1);
-              return tr2.getMeta(HISTORY) && at(from2, fix.original) && (!at(from2, fix.replacement) || fix.original.length > fix.replacement.length) ? (refused.add(fix.original), []) : at(from2, fix.replacement) ? [{ ...fix, from: from2 }] : [];
+              return tr2.getMeta(HISTORY) && at2(from2, fix.original) && (!at2(from2, fix.replacement) || fix.original.length > fix.replacement.length) ? (refused.add(fix.original), []) : at2(from2, fix.replacement) ? [{ ...fix, from: from2 }] : [];
             });
             return {
-              span: meta?.made ? value.span && {
+              span: meta?.made || onlyMarks(tr2) ? value.span && {
                 from: tr2.mapping.map(value.span.from, -1),
                 to: tr2.mapping.map(value.span.to, 1)
               } : tr2.docChanged ? followTyping(value.span, tr2, state) : value.span,
@@ -18339,49 +18352,49 @@ function keepStorage() {
   navigator.storage?.persist?.().catch(() => {
   });
 }
-function titleOf(text) {
-  let line = text.trim().split(`
+function titleOf(text2) {
+  let line = text2.trim().split(`
 `)[0]?.trim() ?? "";
   return line.length > 60 ? `${line.slice(0, 57)}\u2026` : line;
 }
 
 // app/src/export.ts
 var persian = /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/;
-function escapeMarkdown(text) {
-  return text.replace(/([\\`*_[\]#<>|~])/g, "\\$1");
+function escapeMarkdown(text2) {
+  return text2.replace(/([\\`*_[\]#<>|~])/g, "\\$1");
 }
-function codeSpan(text) {
+function codeSpan(text2) {
   let longest = Math.max(
     0,
-    ...(text.match(/`+/g) ?? []).map((run3) => run3.length)
-  ), fence = "`".repeat(longest + 1), pad = /^`|`$/.test(text) ? " " : "";
-  return `${fence}${pad}${text}${pad}${fence}`;
+    ...(text2.match(/`+/g) ?? []).map((run3) => run3.length)
+  ), fence = "`".repeat(longest + 1), pad = /^`|`$/.test(text2) ? " " : "";
+  return `${fence}${pad}${text2}${pad}${fence}`;
 }
 function inlineMarkdown(nodes = []) {
   return nodes.map((node) => {
     if (node.type === "hardBreak") return `  
 `;
     if (node.type !== "text") return "";
-    let marks = node.marks ?? [], has = (type) => marks.some((mark) => mark.type === type), raw = node.text ?? "", [, lead, core, trail] = /^(\s*)([\s\S]*?)(\s*)$/.exec(raw), text = has("code") ? codeSpan(core) : escapeMarkdown(core);
+    let marks = node.marks ?? [], has = (type) => marks.some((mark) => mark.type === type), raw = node.text ?? "", [, lead, core, trail] = /^(\s*)([\s\S]*?)(\s*)$/.exec(raw), text2 = has("code") ? codeSpan(core) : escapeMarkdown(core);
     if (core) {
-      has("bold") && (text = `**${text}**`), has("italic") && (text = `*${text}*`), has("strike") && (text = `~~${text}~~`);
+      has("bold") && (text2 = `**${text2}**`), has("italic") && (text2 = `*${text2}*`), has("strike") && (text2 = `~~${text2}~~`);
       let link = marks.find((mark) => mark.type === "link");
       if (link) {
         let href = String(link.attrs?.href ?? "").replace(
           /[<>\s]/g,
           encodeURIComponent
         );
-        text = `[${text}](<${href}>)`;
+        text2 = `[${text2}](<${href}>)`;
       }
     }
-    return lead + text + trail;
+    return lead + text2 + trail;
   }).join("");
 }
 function escapeLineStart(line) {
-  return line.replace(/^(\s*)([-+])(?=\s|$)/, "$1\\$2").replace(/^(\s*)(\d{1,9})([.)])(?=\s|$)/, "$1$2\\$3").replace(/^(\s*)(=+|-+)(\s*)$/, "$1\\$2$3");
+  return line.replace(/^(\s*)([-+])(?=\s|$)/, "$1\\$2").replace(/^(\s*)([0-9۰-۹٠-٩]{1,9})([.)])(?=\s|$)/, "$1$2\\$3").replace(/^(\s*)(=+|-+)(\s*)$/, "$1\\$2$3");
 }
-function indentLines(text, pad) {
-  return text.split(`
+function indentLines(text2, pad) {
+  return text2.split(`
 `).map((line) => line && pad + line).join(`
 `);
 }
@@ -18648,8 +18661,8 @@ var speech = {
       async stop() {
         open = !1;
         try {
-          let { text } = await ask({ type: "stream-stop", stream });
-          return text;
+          let { text: text2 } = await ask({ type: "stream-stop", stream });
+          return text2;
         } finally {
           partials.delete(stream);
         }
@@ -18687,9 +18700,9 @@ async function record(level, capped, audio) {
   }, source.connect(processor), processor.connect(context.destination), {
     async stop() {
       release();
-      let audio2 = new Float32Array(length), at = 0;
+      let audio2 = new Float32Array(length), at2 = 0;
       for (let chunk of chunks)
-        audio2.set(chunk, at), at += chunk.length;
+        audio2.set(chunk, at2), at2 += chunk.length;
       return audio2;
     },
     cancel: release
@@ -18698,17 +18711,17 @@ async function record(level, capped, audio) {
 
 // app/src/dictation-draft.ts
 var key = new PluginKey("sarvDictationDraft");
-function render2({ stable, text }, spaced) {
+function render2({ stable, text: text2 }, spaced) {
   let box = document.createElement("span");
   box.className = "dictation-draft", box.setAttribute("aria-hidden", "true");
-  let settled = stable && text.startsWith(stable) ? stable : "", changing = document.createElement("span");
-  return changing.className = "changing", changing.textContent = text.slice(settled.length), box.append(`${spaced ? " " : ""}${settled}`, changing), box;
+  let settled = stable && text2.startsWith(stable) ? stable : "", changing = document.createElement("span");
+  return changing.className = "changing", changing.textContent = text2.slice(settled.length), box.append(`${spaced ? " " : ""}${settled}`, changing), box;
 }
-function dictationDraft(editor2, at) {
+function dictationDraft(editor2, at2) {
   let made = !1, plugin = new Plugin({
     key,
     state: {
-      init: () => made ? null : (made = !0, { pos: at, stable: "", text: "" }),
+      init: () => made ? null : (made = !0, { pos: at2, stable: "", text: "" }),
       apply(tr2, draft) {
         if (!draft) return null;
         let next = tr2.getMeta(key);
@@ -18733,9 +18746,9 @@ function dictationDraft(editor2, at) {
     }
   });
   return editor2.registerPlugin(plugin), {
-    update(stable, text) {
+    update(stable, text2) {
       editor2.isDestroyed || editor2.view.dispatch(
-        editor2.state.tr.setMeta(key, { stable, text }).setMeta("addToHistory", !1)
+        editor2.state.tr.setMeta(key, { stable, text: text2 }).setMeta("addToHistory", !1)
       );
     },
     remove() {
@@ -18746,8 +18759,8 @@ function dictationDraft(editor2, at) {
 
 // app/src/direction.ts
 var LETTER2 = new RegExp("\\p{L}", "u"), RIGHT_TO_LEFT = /[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}\p{Script=Adlam}]/u;
-function textDirection(text, fallback) {
-  let letter = LETTER2.exec(text)?.[0];
+function textDirection(text2, fallback) {
+  let letter = LETTER2.exec(text2)?.[0];
   return letter ? RIGHT_TO_LEFT.test(letter) ? "rtl" : "ltr" : fallback;
 }
 function interfaceDirection() {
@@ -18779,6 +18792,2329 @@ var key2 = new PluginKey("sarvDirection"), BlockDirection = Extension.create({
   }
 });
 
+// app/src/markdown-marks.ts
+var INLINE = {
+  bold: "**",
+  italic: "*",
+  strike: "~~",
+  code: "`"
+}, PERSIAN = "\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9", persianDigits = (n) => String(n).replace(/\d/g, (d) => PERSIAN[Number(d)]);
+function blockMark(doc3, pos, block, dir) {
+  let $pos = doc3.resolve(pos + 1), depth = $pos.depth, parts = [], quotes = 0;
+  for (let d = depth - 1; d > 0; d--)
+    $pos.node(d).type.name === "blockquote" && quotes++;
+  if (quotes && parts.push(Array(quotes).fill(">").join(" ")), (depth > 1 ? $pos.node(depth - 1) : null)?.type.name === "listItem" && $pos.index(depth - 1) === 0) {
+    let list = $pos.node(depth - 2);
+    if (list.type.name === "orderedList") {
+      let n = (Number(list.attrs.start) || 1) + $pos.index(depth - 2);
+      parts.push(`${dir === "rtl" ? persianDigits(n) : n}.`);
+    } else parts.push("-");
+  }
+  return block.type.name === "heading" && parts.push("#".repeat(Number(block.attrs.level) || 1)), parts.join(" ");
+}
+function inlineMarks(block, start2, out) {
+  let runs = [], open = /* @__PURE__ */ new Map();
+  block.forEach((child, offset) => {
+    let at2 = start2 + offset, names = new Set(
+      child.marks.map((m) => m.type.name).filter((name) => name in INLINE)
+    );
+    for (let [name, run3] of open)
+      names.has(name) || (runs.push(run3), open.delete(name));
+    for (let name of names) {
+      let run3 = open.get(name);
+      run3 ? run3.to = at2 + child.nodeSize : open.set(name, { name, from: at2, to: at2 + child.nodeSize });
+    }
+  }), runs.push(...open.values());
+  let inclusive = (name) => block.type.schema.marks[name]?.spec.inclusive !== !1, closes = runs.map((run3) => ({ run: run3, side: inclusive(run3.name) ? 1 : -1 })).sort((a, b) => a.run.to - b.run.to || b.run.from - a.run.from), opens = runs.map((run3) => ({
+    run: run3,
+    side: run3.from === start2 && inclusive(run3.name) ? -1 : 1
+  })).sort((a, b) => a.run.from - b.run.from || b.run.to - a.run.to);
+  for (let { run: run3, side } of closes)
+    out.push({ pos: run3.to, text: INLINE[run3.name], side, hang: !1 });
+  for (let { run: run3, side } of opens)
+    out.push({ pos: run3.from, text: INLINE[run3.name], side, hang: !1 });
+}
+function interfaceDirection2() {
+  return typeof document < "u" && document.documentElement.dir === "ltr" ? "ltr" : "rtl";
+}
+function markdownWidgets(doc3, fallback = interfaceDirection2()) {
+  let out = [], previous = fallback;
+  return doc3.descendants((node, pos) => {
+    if (!node.isBlock) return !1;
+    if (!node.isTextblock) return !0;
+    let dir = textDirection(node.textContent, previous);
+    if (previous = dir, node.type.spec.code) return !1;
+    let hang = blockMark(doc3, pos, node, dir);
+    return hang && out.push({ pos: pos + 1, text: hang, side: -1, hang: !0 }), inlineMarks(node, pos + 1, out), !1;
+  }), out.sort((a, b) => a.pos - b.pos || a.side - b.side);
+}
+function render3(text2) {
+  return () => {
+    let span = document.createElement("span");
+    return span.className = "md-mark md-inline", span.textContent = text2, span.contentEditable = "false", span.setAttribute("aria-hidden", "true"), span;
+  };
+}
+function decorate3(doc3) {
+  return DecorationSet.create(
+    doc3,
+    markdownWidgets(doc3).map(({ pos, text: text2, side, hang }) => {
+      if (hang) {
+        let block = doc3.nodeAt(pos - 1);
+        return Decoration.node(
+          pos - 1,
+          pos - 1 + block.nodeSize,
+          { "data-md": text2 },
+          { markdown: text2, hang: !0 }
+        );
+      }
+      return Decoration.widget(pos, render3(text2), {
+        side,
+        markdown: text2,
+        // Same key, same DOM: no redraw on every keystroke.
+        key: `md${side}${text2}`,
+        ignoreSelection: !0,
+        marks: []
+      });
+    })
+  );
+}
+var markdownMarksKey = new PluginKey("sarvMarkdownMarks"), shown = !0;
+function markdownMarksPlugin() {
+  return new Plugin({
+    key: markdownMarksKey,
+    state: {
+      init: (_, state) => ({ show: shown, set: decorate3(state.doc) }),
+      apply(tr2, value) {
+        let show = tr2.getMeta(markdownMarksKey);
+        return show === void 0 && !tr2.docChanged ? value : { show: show ?? value.show, set: decorate3(tr2.doc) };
+      }
+    },
+    props: {
+      decorations: (state) => {
+        let value = markdownMarksKey.getState(state);
+        return value?.show ? value.set : null;
+      },
+      // CSS hides the browser's own bullets and numbers only while ours show.
+      attributes: (state) => markdownMarksKey.getState(state)?.show ? { class: "md-marks" } : {}
+    }
+  });
+}
+function setShowMarkdown(view, show) {
+  shown = show, view.dispatch(view.state.tr.setMeta(markdownMarksKey, show));
+}
+function backspaceMarkdown(state, dispatch) {
+  let { $from, empty: empty2 } = state.selection;
+  if (!empty2 || !$from.parent.isTextblock || $from.parentOffset > 0)
+    return !1;
+  let block = $from.parent, paragraph2 = state.schema.nodes.paragraph;
+  if (block.type.name === "heading" && paragraph2)
+    return dispatch?.(
+      state.tr.setBlockType($from.pos, $from.pos, paragraph2).scrollIntoView()
+    ), !0;
+  let depth = $from.depth;
+  if (depth > 1 && $from.node(depth - 1).type.name === "blockquote" && $from.index(depth - 1) === 0) {
+    let range = $from.blockRange(), target = range && liftTarget(range);
+    return range == null || target == null ? !1 : (dispatch?.(state.tr.lift(range, target).scrollIntoView()), !0);
+  }
+  return !1;
+}
+var PERSIAN_ORDERED_LIST = /^([۰-۹٠-٩]{1,9})\.\s$/, numberOf = (digits) => Number(
+  digits.replace(
+    /[۰-۹٠-٩]/g,
+    (d) => String(d.charCodeAt(0) - (d >= "\u06F0" ? 1776 : 1632))
+  )
+);
+function persianOrderedListRule(type) {
+  return wrappingInputRule({
+    find: PERSIAN_ORDERED_LIST,
+    type,
+    getAttributes: (match) => ({ start: numberOf(match[1]) }),
+    joinPredicate: (match, node) => node.childCount + Number(node.attrs.start) === numberOf(match[1])
+  });
+}
+var MarkdownMarks = Extension.create({
+  name: "markdownMarks",
+  // Before the core and list keymaps, which would join the block instead.
+  priority: 110,
+  addOptions() {
+    return { show: !0 };
+  },
+  addProseMirrorPlugins() {
+    return shown = this.options.show, [markdownMarksPlugin()];
+  },
+  addKeyboardShortcuts() {
+    return {
+      Backspace: ({ editor: editor2 }) => editor2.commands.undoInputRule() || backspaceMarkdown(editor2.state, editor2.view.dispatch)
+    };
+  },
+  addInputRules() {
+    let type = this.editor.schema.nodes.orderedList;
+    return type ? [persianOrderedListRule(type)] : [];
+  }
+});
+
+// node_modules/marked/lib/marked.esm.js
+function X() {
+  return { async: !1, breaks: !1, extensions: null, gfm: !0, hooks: null, pedantic: !1, renderer: null, silent: !1, tokenizer: null, walkTokens: null };
+}
+var $ = X();
+function Oe(l3) {
+  $ = l3;
+}
+var W = { exec: () => null };
+function Q(l3) {
+  let e = [];
+  return (t2) => {
+    let n = Math.max(0, Math.min(3, t2 - 1)), r = e[n];
+    return r || (r = l3(n), e[n] = r), r;
+  };
+}
+function h2(l3, e = "") {
+  let t2 = typeof l3 == "string" ? l3 : l3.source, n = { replace: (r, s) => {
+    let i = typeof s == "string" ? s : s.source;
+    return i = i.replace(x.caret, "$1"), t2 = t2.replace(r, i), n;
+  }, getRegex: () => new RegExp(t2, e) };
+  return n;
+}
+var Te = ((l3 = "") => {
+  try {
+    return !!new RegExp("(?<=1)(?<!1)" + l3);
+  } catch {
+    return !1;
+  }
+})(), Ge = "^ *([^\\n ].*)\\n {0,3}((?:\\| *)?:?-+:? *(?:\\| *:?-+:? *)*(?:\\| *)?)", x = { codeRemoveIndent: /^(?: {0,3}\t| {1,4})/gm, listInterruptsParagraph: /^ {0,3}(?:[*+-]|0{0,8}1[.)])[ \t]+[^ \t\n]/, outputLinkReplace: /\\([\[\]])/g, indentCodeCompensation: /^( {1,3})(?:`{3}|~{3})/, beginningSpace: /^[ \t]{1,3}/, endingHash: /#$/, startingSpaceChar: /^ /, endingSpaceChar: / $/, endingSpaceTabChar: /[ \t]$/, nonSpaceChar: /[^ ]/, newLineCharGlobal: /\n/g, tabCharGlobal: /\t/g, leadingSpaceTab: /^[ \t]+/, multipleSpaceGlobal: /\s+/g, multipleSpaceTabGlobal: /[ \t\r\n]+/g, blankLine: /^[ \t]*$/, doubleBlankLine: /\n[ \t]*\n[ \t]*$/, textIndentedContinuation: /^(?:\n(?: {4}| {0,3}\t)[ \t]*[^ \t\n][^\n]*)+/, blockquoteStart: /^ {0,3}>/, blockquoteSetextReplace: /\n {0,3}((?:=+|-+)[ \t]*)(?=\n|$)/g, blockquoteSetextReplace2: /^ {0,3}>[ \t]?/gm, blockquoteMarkerWhitespace: /^( {0,3}>)(\t[ \t]*)/gm, blockquoteFenceOpen: /^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/, blockquoteFenceClose: /^ {0,3}(`{3,}|~{3,})[ \t]*$/, blockquoteListItemStart: /^ {0,3}(?:[*+-]|\d{1,9}[.)])(?:[ \t]|$)/, nestedBlockMarker: /^ {0,3}(?:(?:[*+-]|\d{1,9}[.)])(?: |$)|> ?)/, listSetextUnderline: /^ {0,3}(?:=+|-+)[ \t]*$/, listReplaceNesting: /^ {1,4}(?=( {4})*[^ ])/g, listIsTask: /^\[[ xX]\][ \t]+\S/, listReplaceTask: /^\[[ xX]\][ \t]+/, listTaskCheckbox: /\[[ xX]\]/, anyLine: /\n.*\n/, hrefBrackets: /^<(.*)>$/, tableHeader: new RegExp(Ge + "(?:\\n|$)"), tableDelimiter: /[:|]/, tableContent: /[^ \t\r\n]/, tableAlignChars: /^\||\| *$/g, tableRowBlankLine: /\n[ \t]*$/, tableAlignRight: /^ *-+: *$/, tableAlignCenter: /^ *:-+: *$/, tableAlignLeft: /^ *:-+ *$/, startATag: /^<a /i, endATag: /^<\/a>/i, startPreScriptTag: /^<(pre|code|kbd|script)(\s|>)/i, endPreScriptTag: /^<\/(pre|code|kbd|script)(\s|>)/i, startAngleBracket: /^</, endAngleBracket: />$/, pedanticHrefTitle: /^([^'"]*[^\s])\s+(['"])(.*)\2/, unicodeAlphaNumeric: /[\p{L}\p{N}]/u, numericCharacterReference: /&#(?:(\d{1,7})|[Xx]([A-Fa-f0-9]{1,6}));/, numericCharacterReferenceOrAmpersand: /&#(?:(\d{1,7})|[Xx]([A-Fa-f0-9]{1,6}));|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g, escapeTest: /[&<>"']/, escapeReplace: /[&<>"']/g, escapeTestNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/, escapeReplaceNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g, caret: /(^|[^\[])\^/g, percentDecode: /%25/g, findPipe: /\|/g, splitPipe: / \|/, slashPipe: /\\\|/g, carriageReturn: /\r\n|\r/g, spaceLine: /^ +$/gm, notSpaceStart: /^\S*/, endingNewline: /\n$/, listItemRegex: (l3) => new RegExp(`^( {0,3}${l3})((?:[	 ][^\\n]*)?(?:\\n|$))`), nextBulletRegex: Q((l3) => new RegExp(`^ {0,${l3}}(?:[*+-]|\\d{1,9}[.)])((?:[ 	][^\\n]*)?(?:\\n|$))`)), hrRegex: Q((l3) => new RegExp(`^ {0,${l3}}((?:-[ 	]*){3,}|(?:_[ 	]*){3,}|(?:\\*[ 	]*){3,})(?:\\n+|$)`)), fencesBeginRegex: Q((l3) => new RegExp(`^ {0,${l3}}(?:\`{3,}(?=[^\`\\n]*(?:\\n|$))|~~~)`)), headingBeginRegex: Q((l3) => new RegExp(`^ {0,${l3}}#{1,6}(?:[ \\t\\n]|$)`)), pedanticHeadingBeginRegex: Q((l3) => new RegExp(`^ {0,${l3}}#`)), htmlBeginRegex: Q((l3) => new RegExp(`^ {0,${l3}}(?:</?(?:${ye})(?:[ \\t]+|\\n|$|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)`, "i")), blockquoteBeginRegex: Q((l3) => new RegExp(`^ {0,${l3}}>`)), nestedContainerMarkers: /^(?: {0,3}(?:(?:[*+-]|\d{1,9}[.)])[ \t]+|>[ \t]?))+/, listTextInterrupt: /^(?:[><]|#{1,6}(?:[ \t]|$)|```|~~~|(?:[*+-]|\d{1,9}[.)])(?:[ \t]|$)|(?:=+|-+)[ \t]*$|(?:[-*_][ \t]*){3,}$)|\|/ }, ct = /^(?:[ \t]*(?:\n|$))+/, ht = /^((?: {4}| {0,3}\t)[^\n]+(?:\n(?:[ \t]*(?:\n|$))*)?)+/, dt = /^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}(?:(?=`)\1`*|(?=~)\1~*)[ \t]*(?=\n|$)|$)/, ie2 = /^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/, gt = /^ {0,3}(#{1,6})(?=[ \t\n]|$)(.*)(?:\n+|$)/, oe = / {0,3}#{1,6}(?:[ \t\n]|$)/, Pe = / {0,3}(?:[*+-]|\d{1,9}[.)])/, ye = "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul", ae = h2(" {0,3}(?:</?(?:tag)(?:[ \\t]+|\\n|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)").replace("tag", ye).getRegex(), Qe = /^(?!bull |blockCode|fences|blockquote|heading|html|table)((?:.|\n(?![ \t]*\n|bull |fences|blockquote|heading|hr|html|table))+?)\n {0,3}(=+|-+)[ \t]*(?:\n+|$)/, We = (l3) => h2(Qe).replace(/bull/g, Pe).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}(?=[^`\n]*(?:\n|$))|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, l3).replace(/hr/g, / {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/).replace(/\|table/g, "").replace(/html/g, ae).getRegex(), ve = We(oe), je = h2(Qe).replace(/bull/g, Pe).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}(?=[^`\n]*(?:\n|$))|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, oe).replace(/hr/g, / {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/).replace(/table/g, / {0,3}\|?(?:[:\- ]*\|)+[\:\- ]*\n/).replace(/html/g, ae).getRegex(), Se = /^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table|[ \t]+\n)[^\n]+)*)/, kt = /^[^\n]+/, _e = /(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+/, ft = h2(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<(?:\\.|[^\n<>\\])*>)(?:(?: +(?:\n[ \t]*)?| *\n[ \t]*)(title))? *(?:\n+|$)/).replace("label", _e).replace("title", /(?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\\n]|\n(?!\n))*'|\((?:\\[\s\S]|[^()\\])*\))/).getRegex(), xt = h2(/^(bull)([ \t][^\n]*?)?(?:\n|$)/).replace(/bull/g, Pe).getRegex(), Ce = /<!--(?:-?>|[\s\S]*?(?:-->|$))/, mt = h2("^ {0,3}(?:<(script|pre|style|textarea)(?:[\\s>]|$)[\\s\\S]*?(?:</\\1>[^\\n]*\\n*|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>[^\\n]*\\n*|$)|<![A-Z][\\s\\S]*?(?:>[^\\n]*\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>[^\\n]*\\n*|$)|</?(tag)(?:[ \\t]+|\\n|/?>|$)[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|<(?!(?:script|pre|style|textarea)(?![a-z0-9-]))([a-z][a-z0-9-]*)(?:attribute)*?[ \\t]*/?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|</[a-z][a-z0-9-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$))", "i").replace("comment", Ce).replace("tag", ye).replace("attribute", /[ \t]+[a-zA-Z:_][\w.:-]*(?:[ \t]*=[ \t]*"[^"\n]*"|[ \t]*=[ \t]*'[^'\n]*'|[ \t]*=[ \t]*[^\s"'=<>`]+)?/).getRegex(), $e = (l3, e = oe) => h2(Se).replace("hr", ie2).replace("heading", e).replace("|lheading", "").replace("|table", "").replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", l3).replace("html", ae).getRegex(), bt = $e(x.listInterruptsParagraph), Ue = / {0,3}(?:[*+-]|\d{1,9}[.)])(?:[ \t]|\n|$)/, Rt = $e(Ue), Ze = / {0,3}> ?(?:(?!blank)(paragraph)|[^\n]*)(?:\n|$)/, Ke = (l3) => h2(/^(first)(?:next)*/).replace("first", h2(Ze).replace("blank", /[ \t]*(?:\n|$)| {4}/).getRegex()).replace("next", h2(Ze).replace("blank", /[ \t]*(?:\n|$)/).getRegex()).replace(/paragraph/g, l3).getRegex(), Ot = Ke(Rt), Ie = { blockquote: Ot, code: ht, def: ft, fences: dt, heading: gt, hr: ie2, html: mt, lheading: ve, lheadingAfterDef: h2(ve).replace("(?: {4}| {0,3}\\t)|", "").getRegex(), list: xt, newline: ct, paragraph: bt, table: W, text: kt }, Tt = h2(Ge + "(?:\\n((?:(?! *\\n|hr|heading|blockquote|code|fences|list|html).*(?:\\n|$))*)\\n*|$)").replace("hr", ie2).replace("heading", oe).replace("blockquote", " {0,3}>").replace("code", "(?: {4}| {0,3}	)[^\\n]").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", " {0,3}(?:[*+-]|0{0,8}1[.)])[ \\t]").replace("html", ae).getRegex(), wt = { ...Ie, lheading: je, lheadingAfterDef: h2(je).replace("(?: {4}| {0,3}\\t)|", "").getRegex(), table: Tt, paragraph: h2(Se).replace("hr", ie2).replace("heading", oe).replace("|lheading", "").replace("table", x.tableHeader).replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", x.listInterruptsParagraph).replace("html", ae).getRegex() }, Xe = / {0,3}#{1,6}(?:\s|$)/, Pt = We(Xe), yt = { ...Ie, blockquote: Ke($e(Ue, Xe)), html: h2(`^ *(?:comment(?: *\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1>(?: *\\n{2,}|\\s*$)|<tag(?:"[^"]*"|'[^']*'|\\s[^'"/>\\s]*)*?/?>(?: *\\n{2,}|\\s*$))`).replace("comment", Ce).replace(/tag/g, "(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(), def: /^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +(["(][^\n]+[")]))? *(?:\n+|$)/, heading: /^(#{1,6})(.*)(?:\n+|$)/, fences: W, lheading: /^(.+?)\n {0,3}(=+|-+) *(?:\n+|$)/, paragraph: h2(Se).replace("hr", ie2).replace("heading", ` *#{1,6} *[^
+]`).replace("|table", "").replace("blockquote", " {0,3}>").replace("|fences", "").replace("|list", "").replace("|html", "").replace("|tag", "").replace("lheading", Pt).getRegex() }, St = /^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/, _t = /^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/, Ve = /^( {2,}|\\)\n(?!\s*$)[ \t]*/, Ct = /^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/, M = /[\p{P}\p{S}]/u, V = /[\s\p{P}\p{S}]/u, J = /[^\s\p{P}\p{S}]/u, $t = h2(/^((?![*_])punctSpace)/, "u").replace(/punctSpace/g, V).getRegex(), It = /[\p{Pi}\p{Ps}"']/u, Je = /(?!~)[\p{P}\p{S}]/u, Lt = /(?!~)[\s\p{P}\p{S}]/u, At = /(?:[^\s\p{P}\p{S}]|~)/u, Et = h2(/link|precode-code|html/, "g").replace("link", /\[(?:[^\[\]`]|(?<a>`+)[^`]+\k<a>(?!`))*?\]\((?:\\[\s\S]|[^\\\(\)]|\((?:\\[\s\S]|[^\\\(\)])*\))*\)/).replace("precode-", Te ? "(?<!`)()" : "(^^|[^`])").replace("code", /(?<b>`+)[^`]+\k<b>(?!`)/).replace("html", /<(?! )[^<>]*?>/).getRegex(), Ye = /^(?:\*+(?:((?!\*)punct)|([^\s*]))?)|^_+(?:((?!_)punct)|([^\s_]))?/, zt = h2(Ye, "u").replace(/punct/g, M).getRegex(), Mt = h2(Ye, "u").replace(/punct/g, Je).getRegex(), Bt = /^(?:\*+(?:((?!\*)(?!openQuote)punct)|([^\s*]))?)|^_+(?:((?!_)(?!openQuote)punct)|([^\s_]))?/, Dt = h2(Bt, "u").replace(/openQuote/g, It).replace(/punct/g, M).getRegex(), et = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)", qt = h2(et, "gu").replace(/notPunctSpace/g, J).replace(/punctSpace/g, V).replace(/punct/g, M).getRegex(), Ht = h2(et, "gu").replace(/\(\?=\[\\s\]\|\$\)/g, "(?=~*(?:[\\s]|$))").replace(/\(\?=punctSpace\|\$\)/g, "(?=~*(?:punctSpace|$))").replace(/\(\?=notPunctSpace\)/g, `(?=~*${J.source})`).replace(/\(\?=punct\)/g, "(?=~*punct)").replace(/notPunctSpace/g, At).replace(/punctSpace/g, Lt).replace(/punct/g, Je).getRegex(), vt = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)[\\s](\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|(?:(?!\\*)punct|notPunctSpace)(\\*+)(?!\\*)(?=notPunctSpace)", jt = h2(vt, "gu").replace(/notPunctSpace/g, J).replace(/punctSpace/g, V).replace(/punct/g, M).getRegex(), Zt = h2("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)", "gu").replace(/notPunctSpace/g, J).replace(/punctSpace/g, V).replace(/punct/g, M).getRegex(), Nt = "^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)[\\s](_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)|(?:(?!_)punct|notPunctSpace)(_+)(?!_)(?=notPunctSpace)", Ft = h2(Nt, "gu").replace(/notPunctSpace/g, J).replace(/punctSpace/g, V).replace(/punct/g, M).getRegex(), Gt = h2(/^~~?(?:((?!~)punct)|[^\s~])/, "u").replace(/punct/g, M).getRegex(), Qt = "^[^~]+(?=[^~])|(?!~)punct(~~?)(?=[\\s]|$)|notPunctSpace(~~?)(?!~)(?=punctSpace|$)|(?!~)punctSpace(~~?)(?=notPunctSpace)|[\\s](~~?)(?!~)(?=punct)|(?!~)punct(~~?)(?!~)(?=punct)|notPunctSpace(~~?)(?=notPunctSpace)", Wt = h2(Qt, "gu").replace(/notPunctSpace/g, J).replace(/punctSpace/g, V).replace(/punct/g, M).getRegex(), Ut = h2(/\\(punct)/, "gu").replace(/punct/g, M).getRegex(), Kt = h2(/(`+)(?:[^`]|[^`][\s\S]*?[^`])\1(?!`)|`+|\\(punct)/, "gu").replace(/punct/g, M).getRegex(), Xt = h2(/^<(scheme:[^ \x00-\x1f<>]*|email)>/).replace("scheme", /[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email", /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex(), Vt = h2(Ce).replace("(?:-->|$)", "-->").getRegex(), Jt = h2("^comment|^</[a-zA-Z][a-zA-Z0-9-]*\\s*>|^<[a-zA-Z][a-zA-Z0-9-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>").replace("comment", Vt).replace("attribute", /\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex(), tt2 = /\[(?:\\[\s\S]|[^\[\]\\])*\]/, de = h2(/(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\])|[^\[\]\\`])*?/).replace("brackets", tt2).getRegex(), ge = /\\[^ \t\n\x00-\x1f]|\\(?=[ \t\n])|[^ \t\n\x00-\x1f\\()]/, Yt = h2(/\((?:char)*\)/).replace("char", ge).getRegex(), en = h2(/\((?:char|p1)*\)/).replace("char", ge).replace("p1", Yt).getRegex(), tn = h2(/\((?:char|p2)*\)/).replace("char", ge).replace("p2", en).getRegex(), nn = h2(/(?!<)(?:char|p3)+/).replace("char", ge).replace("p3", tn).getRegex(), rn = h2(/^!?\[(label)\]\([ \t\n]*(href)(?:(?:[ \t]+(?:\n[ \t]*)?|\n[ \t]*)(title))?[ \t\n]*\)/).replace("label", de).replace("href", h2(/<(?:\\.|[^\n<>\\])*>|bareHref|(?=\))/).replace("bareHref", nn).getRegex()).replace("title", /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\((?:\\[\s\S]|[^()\\])*\)/).getRegex(), sn = h2(/^!?\[(label)\]\[(ref)\]/).replace("label", de).replace("ref", _e).getRegex(), on = h2(/^!?\[(ref)\](?:\[\])?/).replace("ref", _e).getRegex(), Ne = /(?!\s*\])(?:\\[\s\S]|[^\[\]\\]){1,999}/, an = h2(/(?:[^\[\]\\`]*(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\]))){0,999}?[^\[\]\\`]*?/).replace("brackets", tt2).getRegex(), ln = h2("reflink|nolink(?!\\()", "g").replace("reflink", h2(/^!?\[(label)\]\[(ref)\]/).replace("label", an).replace("ref", Ne).getRegex()).replace("nolink", h2(/^!?\[(ref)\](?:\[\])?/).replace("ref", Ne).getRegex()).getRegex(), Fe = /[hH][tT][tT][pP][sS]?|[fF][tT][pP]/, un = /[A-Za-z0-9._+-]+@[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])/, pn = h2(/(?:mailto:email|xmpp:email(?:\/[A-Za-z0-9@.]+)?)/).replace(/email/g, un).getRegex(), Le = { _backpedal: W, anyPunctuation: Ut, anyPunctuationOutsideCode: Kt, autolink: Xt, blockSkip: Et, br: Ve, code: _t, del: W, delLDelim: W, delRDelim: W, emStrongLDelim: zt, emStrongRDelimAst: qt, emStrongRDelimUnd: Zt, escape: St, link: rn, nolink: on, punctuation: $t, reflink: sn, reflinkSearch: ln, tag: Jt, text: Ct, url: W }, cn = { ...Le, emStrongLDelim: Dt, emStrongRDelimAst: jt, emStrongRDelimUnd: Ft, link: h2(/^!?\[(label)\]\((.*?)\)/).replace("label", de).getRegex(), reflink: h2(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label", de).getRegex() }, we = { ...Le, emStrongRDelimAst: Ht, emStrongLDelim: Mt, delLDelim: Gt, delRDelim: Wt, url: h2(/^emailProtocol|^((?:protocol):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/).replace("emailProtocol", pn).replace("protocol", Fe).replace("email", /[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])/).getRegex(), _backpedal: /(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/, del: /^(~~?)(?=[^\s~])((?:\\[\s\S]|[^\\])*?(?:\\[\s\S]|[^\s~\\]))\1(?=[^~]|$)/, text: h2(/^(?:[A-Za-z0-9.+-]+(?=@)|[^a-zA-Z0-9](?=emailProtocol)|(`+|~+|[^`~])(?:(?=[`~])|(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|protocolStart(?:protocol):\/\/|wwwStart|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9](?=emailProtocol)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@))))/).replace("protocolStart", Te ? "(?<![a-zA-Z])" : "").replace("protocol", Fe).replace(/emailProtocol/g, /(?:mailto|xmpp):/).replace("wwwStart", Te ? "(?<![^\\s*_~(])www\\." : "www\\.").getRegex() }, hn = { ...we, br: h2(Ve).replace("{2,}", "*").getRegex(), text: h2(we.text).replace("\\b_", "\\b_| {2,}\\n").replace(/\{2,\}/g, "*").getRegex() }, le = { normal: Ie, gfm: wt, pedantic: yt }, Y = { normal: Le, gfm: we, breaks: hn, pedantic: cn }, dn = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }, nt = (l3) => dn[l3];
+function P(l3, e) {
+  if (e) {
+    if (x.escapeTest.test(l3)) return l3.replace(x.escapeReplace, nt);
+  } else if (x.escapeTestNoEncode.test(l3)) return l3.replace(x.escapeReplaceNoEncode, nt);
+  return l3;
+}
+function st(l3) {
+  return x.numericCharacterReference.test(l3) ? l3.replace(x.numericCharacterReferenceOrAmpersand, (e, t2, n) => {
+    if (t2 === void 0 && n === void 0) return "&amp;";
+    let r = t2 === void 0 ? Number.parseInt(n, 16) : Number.parseInt(t2, 10);
+    return r === 0 || r > 1114111 || r >= 55296 && r <= 57343 ? "\uFFFD" : r === 38 ? "&amp;" : String.fromCodePoint(r);
+  }) : l3;
+}
+function Ae(l3) {
+  try {
+    l3 = encodeURI(l3).replace(x.percentDecode, "%");
+  } catch {
+    return null;
+  }
+  return l3;
+}
+function ke(l3, e) {
+  let t2 = l3.replace(x.findPipe, (s, i, o) => {
+    let a = !1, p = i;
+    for (; --p >= 0 && o[p] === "\\"; ) a = !a;
+    return a ? "|" : " |";
+  }), n = t2.split(x.splitPipe), r = 0;
+  if (x.tableContent.test(n[0]) || n.shift(), n.length > 0 && !x.tableContent.test(n[n.length - 1]) && n.pop(), e) if (n.length > e) n.splice(e);
+  else for (; n.length < e; ) n.push("");
+  for (; r < n.length; r++) {
+    let s = n[r], i = s.search(x.tableContent);
+    if (i === -1) {
+      n[r] = "";
+      continue;
+    }
+    let o = s.length;
+    for (; !x.tableContent.test(s[o - 1]); ) o--;
+    n[r] = s.slice(i, o).replace(x.slashPipe, "|");
+  }
+  return n;
+}
+function B(l3, e, t2) {
+  let n = l3.length;
+  if (n === 0) return "";
+  let r = 0;
+  for (; r < n; ) {
+    let s = l3.charAt(n - r - 1);
+    if (s === e && !t2) r++;
+    else if (s !== e && t2) r++;
+    else break;
+  }
+  return l3.slice(0, n - r);
+}
+function Ee(l3) {
+  let e = l3.split(`
+`), t2 = e.length - 1;
+  for (; t2 >= 0 && x.blankLine.test(e[t2]); ) t2--;
+  return e.length - t2 <= 2 ? l3 : e.slice(0, t2 + 1).join(`
+`);
+}
+function te(l3, e = !1) {
+  let t2 = e ? x.multipleSpaceGlobal : x.multipleSpaceTabGlobal;
+  return l3.trim().replace(t2, " ").toLowerCase().toUpperCase().toLowerCase();
+}
+function ze(l3, e) {
+  if (l3.indexOf(e[0]) === -1 && l3.indexOf(e[1]) === -1) return -1;
+  let t2 = 0;
+  for (let n = 0; n < l3.length; n++) if (l3[n] === "\\") n++;
+  else if (l3[n] === e[0]) t2++;
+  else if (l3[n] === e[1] && (t2--, t2 < 0)) return n;
+  return t2 > 0 ? -2 : -1;
+}
+var ee = /* @__PURE__ */ new WeakMap();
+function Me(l3) {
+  let e = { "*": -1, _: -1 }, t2 = -1, n = l3.length;
+  for (let r = 0; r < n; r++) {
+    let s = l3[r];
+    if (s !== "*" && s !== "_" && s !== "~") continue;
+    let i = r === 0 ? `
+` : l3[r - 1], o = r + 1;
+    for (; o < n && l3[o] === s; ) o++;
+    i !== " " && i !== "	" && i !== `
+` && i !== "\r" && i !== "\f" && (s === "~" ? t2 = r : e[s] = r), r = o - 1;
+  }
+  return { maskedSrc: l3, lastPossibleEmStrongCloserIndex: e, lastPossibleDelCloserIndex: t2 };
+}
+function it(l3, e) {
+  let t2 = Me(e), n = ee.get(l3);
+  n ? n.push(t2) : ee.set(l3, [t2]);
+}
+function ot(l3) {
+  let e = ee.get(l3);
+  e && (e.pop(), e.length === 0 && ee.delete(l3));
+}
+function fe(l3, e, t2) {
+  let n = ee.get(l3)?.at(-1);
+  return n && n.maskedSrc === e ? n.lastPossibleEmStrongCloserIndex[t2] : Me(e).lastPossibleEmStrongCloserIndex[t2];
+}
+function xe(l3, e) {
+  let t2 = ee.get(l3)?.at(-1);
+  return t2 && t2.maskedSrc === e ? t2.lastPossibleDelCloserIndex : Me(e).lastPossibleDelCloserIndex;
+}
+function ne(l3, e = 0) {
+  let t2 = e, n = "";
+  for (let r of l3) if (r === "	") {
+    let s = 4 - t2 % 4;
+    n += " ".repeat(s), t2 += s;
+  } else n += r, t2++;
+  return n;
+}
+function at(l3) {
+  let e, t2 = !1;
+  return l3.map((n) => {
+    if (t2) return n;
+    let { depth: r, expanded: s, keptIndent: i, content: o } = gn(n, e?.depth ?? 1 / 0);
+    if (e?.depth !== r && (e = void 0), e) {
+      let p = x.blockquoteFenceClose.exec(o)?.[1];
+      return !p || p[0] !== e.marker[0] || p.length < e.marker.length ? i : (e = void 0, s);
+    }
+    if (t2 = x.blockquoteListItemStart.test(o), t2) return n;
+    let a = x.blockquoteFenceOpen.exec(o)?.[1];
+    return a && (e = { marker: a, depth: r }), s;
+  }).join(`
+`);
+}
+function gn(l3, e) {
+  let t2 = 0, n = 0, r = 0, s = 0, i = "";
+  for (; r < e; ) {
+    let u = t2, d = n;
+    for (; l3[u] === " " || l3[u] === "	"; ) d += rt(l3[u], d), u++;
+    if (l3[u] !== ">" || d - s > 3) break;
+    i += " ".repeat(d - n) + ">", r++, t2 = u + 1, n = d + 1, s = l3[t2] === " " || l3[t2] === "	" ? n + 1 : n;
+  }
+  if (r === 0) return { depth: r, expanded: l3, keptIndent: l3, content: l3 };
+  let o = "", a = "";
+  for (; (l3[t2] === " " || l3[t2] === "	") && n < s + 4; ) {
+    let u = rt(l3[t2], n);
+    o += " ".repeat(u), a += n < s && u > 1 ? " ".repeat(u) : l3[t2], n += u, t2++;
+  }
+  let p = l3.slice(t2);
+  return { depth: r, expanded: i + o + p, keptIndent: i + a + p, content: " ".repeat(Math.max(0, n - s)) + p };
+}
+function rt(l3, e) {
+  return l3 === "	" ? 4 - e % 4 : 1;
+}
+function kn(l3, e) {
+  let t2 = "";
+  for (let n = 0; n < l3.length; n++) {
+    if (l3[n] === "`") {
+      let r = e.inline.code.exec(l3.slice(n));
+      if (r) {
+        t2 += r[0], n += r[0].length - 1;
+        continue;
+      }
+    }
+    if (l3[n] === "\\" && (l3[n + 1] === "[" || l3[n + 1] === "]")) {
+      t2 += l3[n + 1], n++;
+      continue;
+    }
+    t2 += l3[n];
+  }
+  return t2;
+}
+function lt(l3, e, t2, n, r) {
+  let s = e.href, i = e.title || null, o = kn(l3[1], r), a = l3[0].charAt(0) === "!", p = n.state.inLink, u = n.state.linkEmitted, d = n.state.inRawBlock;
+  n.state.inLink = !0, n.state.linkEmitted = !1;
+  let k = n.inlineTokens(o), g = n.state.linkEmitted;
+  if (n.state.linkEmitted = u, n.state.inLink = p, !a) {
+    if (g) {
+      n.state.inRawBlock = d;
+      return;
+    }
+    n.state.linkEmitted = !0;
+  }
+  return { type: a ? "image" : "link", raw: t2, href: s, title: i, text: o, tokens: k };
+}
+function fn(l3, e, t2, n) {
+  let r = l3.match(t2.other.indentCodeCompensation);
+  if (r === null) return e;
+  let s = r[1].length;
+  return e.split(`
+`).map((i) => {
+    let o = i.match(t2.other.beginningSpace);
+    if (o === null) return i;
+    let [a] = o, p = a.indexOf("	");
+    if (p !== -1 && p < s) {
+      if (n) return " ".repeat(4 - s) + i.slice(p + 1);
+      if (l3[s] === "~") return i;
+    }
+    return i.slice(Math.min(a.length, s));
+  }).join(`
+`);
+}
+function ut(l3, e, t2) {
+  let n = l3, r;
+  for (; !e.test(n) && (r = t2.other.nestedBlockMarker.exec(n)); ) n = n.slice(r[0].length);
+  return n;
+}
+function pt(l3, e, t2, n) {
+  if (!e.includes("<")) return !1;
+  for (let r = 0; r < e.length; r++) {
+    if (e[r] === "\\") {
+      r++;
+      continue;
+    }
+    if (e[r] === "`") {
+      let o = n.inline.code.exec(e.slice(r));
+      if (o) {
+        r += o[0].length - 1;
+        continue;
+      }
+    }
+    if (e[r] !== "<") continue;
+    let s = l3.slice(t2 + r), i = n.inline.tag.exec(s) || n.inline.autolink.exec(s);
+    if (i) {
+      if (i[0].length > e.length - r) return !0;
+      r += i[0].length - 1;
+    }
+  }
+  return !1;
+}
+var I = class {
+  options;
+  rules;
+  lexer;
+  constructor(e) {
+    this.options = e || $;
+  }
+  space(e) {
+    let t2 = this.rules.block.newline.exec(e);
+    if (t2 && t2[0].length > 0) return { type: "space", raw: t2[0] };
+  }
+  code(e) {
+    if (!this.options.pedantic && this.lexer?.state.lastToken?.type === "def") return;
+    let t2 = this.rules.block.code.exec(e);
+    if (t2) {
+      let n = this.options.pedantic ? t2[0] : Ee(t2[0]), r = n.replace(this.rules.other.codeRemoveIndent, "");
+      return { type: "code", raw: n, codeBlockStyle: "indented", text: r };
+    }
+  }
+  fences(e) {
+    let t2 = this.rules.block.fences.exec(e);
+    if (t2) {
+      let n = t2[0], r = fn(n, t2[3] || "", this.rules, this.lexer.state.top && !this.lexer.state.inBlockquote);
+      t2[3] !== void 0 && (r === "" || r.endsWith(`
+`)) && (r += `
+`);
+      let s = t2[2];
+      if (s) {
+        let i = 0, o = s.length;
+        for (; i < o && (s[i] === " " || s[i] === "	"); ) i++;
+        for (; o > i && (s[o - 1] === " " || s[o - 1] === "	"); ) o--;
+        s = s.slice(i, o).replace(this.rules.inline.anyPunctuation, "$1");
+      }
+      return { type: "code", raw: n, lang: s, text: r };
+    }
+  }
+  heading(e) {
+    let t2 = this.rules.block.heading.exec(e);
+    if (t2) {
+      let n = t2[2].trim();
+      if (this.rules.other.endingHash.test(n)) {
+        let r = B(n, "#");
+        (this.options.pedantic || !r || this.rules.other.endingSpaceTabChar.test(r)) && (n = r.trim());
+      }
+      return { type: "heading", raw: B(t2[0], `
+`), depth: t2[1].length, text: n, tokens: this.lexer.inline(n) };
+    }
+  }
+  hr(e) {
+    let t2 = this.rules.block.hr.exec(e);
+    if (t2) return { type: "hr", raw: B(t2[0], `
+`) };
+  }
+  blockquote(e) {
+    let t2 = this.rules.block.blockquote.exec(e);
+    if (t2) {
+      let n = B(t2[0], `
+`).split(`
+`), r = "", s = "", i = [];
+      for (; n.length > 0; ) {
+        let o = !1, a = [], p;
+        for (p = 0; p < n.length; p++) if (this.rules.other.blockquoteStart.test(n[p])) a.push(n[p]), o = !0;
+        else if (!o) a.push(n[p]);
+        else break;
+        n = n.slice(p);
+        let u = a.join(`
+`), k = (this.lexer.state.top && !this.lexer.state.inBlockquote && u.includes("	") ? at(a) : u).replace(this.rules.other.blockquoteMarkerWhitespace, (R, _, b) => b.startsWith(" ") ? _ + " " + b.slice(1) : _ + ne(b, _.length)).replace(this.rules.other.blockquoteSetextReplace, `
+    $1`).replace(this.rules.other.blockquoteSetextReplace2, "");
+        r = r ? `${r}
+${u}` : u, s = s ? `${s}
+${k}` : k;
+        let g = this.lexer.state.top, c = this.lexer.state.inBlockquote, O = this.lexer.state.lastToken;
+        if (this.lexer.state.top = !0, this.lexer.state.inBlockquote = !0, this.lexer.blockTokens(k, i, !0), this.lexer.state.top = g, this.lexer.state.inBlockquote = c, n.length === 0) break;
+        let m = i.length - 1;
+        for (; !this.options.pedantic && m >= 0 && i[m].type === "space"; ) m--;
+        let w = i[m], f = i.slice(m + 1).map((R) => R.raw).join("");
+        if (w?.type === "code" || w?.type === "heading" || w?.type === "hr" || w?.type === "html" || w?.type === "table") break;
+        if (w?.type === "blockquote") {
+          let R = w, _ = n.join(`
+`), b = R.raw + f + `
+` + _.replace(this.rules.other.blockquoteSetextReplace2, "");
+          this.lexer.state.inBlockquote = !0, this.lexer.state.lastToken = i[m - 1];
+          let L = this.blockquote(b);
+          this.lexer.state.inBlockquote = c, this.lexer.state.lastToken = O, i.splice(m, i.length - m, L);
+          let A = b.substring(L.raw.length).replace(/^\n/, ""), E = A ? A.split(`
+`).length : 0, Z = E ? n.slice(0, -E) : n;
+          if (Z.length > 0 && (r = `${r}
+${Z.join(`
+`)}`), s = s.substring(0, s.length - f.length - R.text.length) + L.text, n = n.slice(Z.length), n.length > 0 && this.rules.other.blockquoteStart.test(n[0])) continue;
+          break;
+        } else if (w?.type === "list") {
+          let R = w, _ = R.raw + f + `
+` + n.join(`
+`);
+          this.lexer.state.inBlockquote = !0, this.lexer.state.lastToken = i[m - 1];
+          let b = this.list(_);
+          this.lexer.state.top = g, this.lexer.state.inBlockquote = c, this.lexer.state.lastToken = O, i.splice(m, i.length - m, b);
+          let L = R.raw.length + f.length, A = b.raw.length > L ? _.slice(L + 1, b.raw.length).split(`
+`).length : 0;
+          if (A > 0) {
+            let E = n.slice(0, A).join(`
+`);
+            r = `${r}
+${E}`, s = `${s}
+${E}`;
+          }
+          if (n = n.slice(A), n.length > 0 && !this.rules.other.blockquoteStart.test(n[0])) break;
+          continue;
+        }
+      }
+      return { type: "blockquote", raw: r, tokens: i, text: s };
+    }
+  }
+  list(e) {
+    let t2 = this.rules.block.list.exec(e);
+    if (t2) {
+      if (!this.options.pedantic && this.lexer.state.lastToken?.type === "text" && !this.rules.other.listInterruptsParagraph.test(e)) return;
+      let n = e, r = () => n.length - e.length, s = t2[1].trim(), i = s.length > 1, o = { type: "list", raw: "", ordered: i, start: i ? +s.slice(0, -1) : "", loose: !1, items: [] };
+      s = i ? `\\d{1,9}\\${s.slice(-1)}` : `\\${s}`, this.options.pedantic && (s = i ? s : "[*+-]");
+      let a = this.rules.other.listItemRegex(s), p = !1;
+      for (; e; ) {
+        let g = !1, c = "";
+        if (!(t2 = a.exec(e)) || this.rules.block.hr.test(e)) break;
+        let O = r();
+        e = e.substring(t2[0].length);
+        let m = t2[2].split(`
+`, 1)[0], w = t2[1].length, f = this.options.pedantic ? ne(m, w) : m.replace(this.rules.other.leadingSpaceTab, (A) => ne(A, w)), R = e.split(`
+`, 1)[0], _ = !f.trim(), b = 0;
+        if (this.options.pedantic ? (b = 2, c = f.trimStart()) : _ ? b = w + 1 : (b = f.search(this.rules.other.nonSpaceChar), b = b > 4 ? 1 : b, c = f.slice(b), f = c, b += w), _ && this.rules.other.blankLine.test(R) && (e = e.substring(R.length + 1), g = !0), !g) {
+          let A = this.rules.other.nextBulletRegex(b), E = this.rules.other.hrRegex(b), Z = this.rules.other.fencesBeginRegex(b), G = this.options.pedantic ? this.rules.other.pedanticHeadingBeginRegex(b) : this.rules.other.headingBeginRegex(b), re = this.rules.other.htmlBeginRegex(b), pe = this.rules.other.blockquoteBeginRegex(b), ce = !1, N = this.options.pedantic ? -2 : -1, De = 0, he = 0;
+          for (; e; ) {
+            let qe = e.split(`
+`, 1)[0], q;
+            if (R = qe, this.options.pedantic ? (R = R.replace(this.rules.other.listReplaceNesting, "  "), q = R) : q = R.replace(this.rules.other.leadingSpaceTab, (H) => ne(H)), Z.test(R) || G.test(R) || re.test(R) || pe.test(R) || A.test(R) || E.test(R)) break;
+            if (q.search(this.rules.other.nonSpaceChar) >= b || !R.trim()) c += `
+` + q.slice(b), ce = !1;
+            else {
+              if (_) break;
+              if (N > -2 && he <= c.length) {
+                for (let C of c.slice(he).split(`
+`)) {
+                  let K = C.search(this.rules.other.nonSpaceChar);
+                  if (N >= 0 && K >= 0 && (K >= N + 4 || !this.rules.other.listTextInterrupt.test(C.slice(K)))) continue;
+                  N = -1;
+                  let v = C.includes("	") ? C : ut(C, E, this.rules), se = v.search(this.rules.other.nonSpaceChar);
+                  if (se < 0 || se > 3) continue;
+                  let Re = v.slice(se);
+                  if (!this.rules.other.listTextInterrupt.test(Re)) N = C.length - Re.length, De = v === C ? N + 4 : 0;
+                  else if ("`~<".includes(Re[0])) {
+                    N = -2;
+                    break;
+                  }
+                }
+                he = c.length + 1;
+              }
+              let H = f;
+              if (!this.options.pedantic && !c.includes(`
+`) && !f.includes("	") && (H = ut(f, E, this.rules), !H.trim())) break;
+              let me = H.replace(this.rules.other.tabCharGlobal, "    ").search(this.rules.other.nonSpaceChar) >= 4;
+              if (me && N < 0 || Z.test(H) || G.test(H) || re.test(H) || E.test(H)) break;
+              if (!this.options.pedantic && !ce) {
+                let C = f.replace(this.rules.other.nestedContainerMarkers, "");
+                if (this.rules.block.fences.test(C) || this.rules.block.heading.test(C) || this.rules.block.hr.test(C)) break;
+              }
+              let He = !this.options.pedantic && this.rules.other.listSetextUnderline.test(R) && (me || !R.includes("	") && this.rules.block.lheading.test(`${f}
+${R}`)) ? " ".repeat(me ? De : 4) + R.trimStart() : R, be = !this.options.pedantic && !ce && q.startsWith("    ") ? this.rules.block.list.exec(f) : null;
+              if (be?.[2]) {
+                let C = be[1].length, K = be[2].replace(this.rules.other.leadingSpaceTab, (se) => ne(se, C)), v = K.search(this.rules.other.nonSpaceChar);
+                v > 0 && v <= 4 && !this.rules.other.nestedBlockMarker.test(K.slice(v)) && q.search(this.rules.other.nonSpaceChar) >= C + v && this.rules.other.listInterruptsParagraph.test(q.slice(C + v)) && (He = `    ${q}`);
+              }
+              c += `
+` + He, he = c.length + 1, ce = !0;
+            }
+            _ = !R.trim(), e = e.substring(qe.length + 1), f = q.slice(b);
+          }
+        }
+        let L = n.slice(O, r());
+        o.loose || (p ? o.loose = !0 : this.rules.other.doubleBlankLine.test(L) && (p = !0)), o.items.push({ type: "list_item", raw: L, task: !!this.options.gfm && this.rules.other.listIsTask.test(c), loose: !1, text: c, tokens: [] });
+      }
+      let u = o.items.at(-1);
+      if (u) u.raw = u.raw.trimEnd(), u.text = u.text.trimEnd();
+      else return;
+      o.raw = n.slice(0, r()).trimEnd();
+      let d = [], k = this.lexer.state.top;
+      for (let g of o.items) if (this.lexer.state.top = !1, d.push(this.lexer.inlineQueue.length), g.tokens = this.lexer.blockTokens(g.text, []), !o.loose) {
+        let c = g.tokens.filter((m) => m.type === "space"), O = c.length > 0 && c.some((m) => this.rules.other.anyLine.test(m.raw));
+        o.loose = O;
+      }
+      this.lexer.state.top = k;
+      for (let g = 0; g < o.items.length; g++) {
+        let c = o.items[g], O = c.tokens[0];
+        if (c.task && (O?.type === "text" || O?.type === "paragraph")) {
+          c.text = c.text.replace(this.rules.other.listReplaceTask, ""), O.raw = O.raw.replace(this.rules.other.listReplaceTask, ""), O.text = O.text.replace(this.rules.other.listReplaceTask, "");
+          let m = this.lexer.inlineQueue;
+          for (let f = d[g]; f < m.length; f++) if (m[f].tokens === O.tokens) {
+            m[f].src = m[f].src.replace(this.rules.other.listReplaceTask, "");
+            break;
+          }
+          let w = this.rules.other.listTaskCheckbox.exec(c.raw);
+          if (w) {
+            let f = { type: "checkbox", raw: w[0] + " ", checked: w[0] !== "[ ]" };
+            c.checked = f.checked, o.loose ? c.tokens[0] && ["paragraph", "text"].includes(c.tokens[0].type) && "tokens" in c.tokens[0] && c.tokens[0].tokens ? (c.tokens[0].raw = f.raw + c.tokens[0].raw, c.tokens[0].text = f.raw + c.tokens[0].text, c.tokens[0].tokens.unshift(f)) : c.tokens.unshift({ type: "paragraph", raw: f.raw, text: f.raw, tokens: [f] }) : c.tokens.unshift(f);
+          }
+        } else c.task && (c.task = !1);
+      }
+      if (o.loose) for (let g of o.items) {
+        g.loose = !0;
+        for (let c of g.tokens) c.type === "text" && (c.type = "paragraph");
+      }
+      return o;
+    }
+  }
+  html(e) {
+    let t2 = this.rules.block.html.exec(e);
+    if (t2) {
+      let n = this.lexer.state.lastToken?.type;
+      if (!this.options.pedantic && (n === "paragraph" || n === "text") && !this.rules.other.htmlBeginRegex(4).test(e)) return;
+      let r = Ee(t2[0]);
+      return { type: "html", block: !0, raw: r, pre: t2[1] === "pre" || t2[1] === "script" || t2[1] === "style", text: r };
+    }
+  }
+  def(e) {
+    let t2 = this.rules.block.def.exec(e);
+    if (t2) {
+      if (!this.rules.other.startAngleBracket.test(t2[2]) && ze(t2[2], "()") !== -1) return;
+      let n = te(t2[1], this.options.pedantic), r = t2[2] ? t2[2].replace(this.rules.other.hrefBrackets, "$1").replace(this.rules.inline.anyPunctuation, "$1") : "", s = t2[3] ? t2[3].substring(1, t2[3].length - 1).replace(this.rules.inline.anyPunctuation, "$1") : t2[3];
+      return { type: "def", tag: n, raw: B(t2[0], `
+`), href: r, title: s };
+    }
+  }
+  table(e) {
+    let t2, n;
+    if (this.options.gfm && !this.options.pedantic) {
+      let o = this.rules.other.tableHeader.exec(e);
+      if (!o || !this.rules.other.tableDelimiter.test(o[2]) || (t2 = ke(o[1]), n = o[2].replace(this.rules.other.tableAlignChars, "").split("|"), t2.length !== n.length)) return;
+    }
+    let r = this.rules.block.table.exec(e);
+    if (!r || !this.rules.other.tableDelimiter.test(r[2])) return;
+    t2 ??= ke(r[1]), n ??= r[2].replace(this.rules.other.tableAlignChars, "").split("|");
+    let s = this.rules.other.tableContent.test(r[3] ?? "") ? r[3].replace(this.rules.other.tableRowBlankLine, "").split(`
+`) : [], i = { type: "table", raw: B(r[0], `
+`), header: [], align: [], rows: [] };
+    if (t2.length === n.length) {
+      for (let o of n) this.rules.other.tableAlignRight.test(o) ? i.align.push("right") : this.rules.other.tableAlignCenter.test(o) ? i.align.push("center") : this.rules.other.tableAlignLeft.test(o) ? i.align.push("left") : i.align.push(null);
+      for (let o = 0; o < t2.length; o++) i.header.push({ text: t2[o], tokens: this.lexer.inline(t2[o]), header: !0, align: i.align[o] });
+      for (let o of s) i.rows.push(ke(o, i.header.length).map((a, p) => ({ text: a, tokens: this.lexer.inline(a), header: !1, align: i.align[p] })));
+      return i;
+    }
+  }
+  lheading(e) {
+    let n = (!this.options.pedantic && this.lexer?.state.lastToken?.type === "def" ? this.rules.block.lheadingAfterDef : this.rules.block.lheading).exec(e);
+    if (n) {
+      let r = n[1].trim();
+      return { type: "heading", raw: B(n[0], `
+`), depth: n[2].charAt(0) === "=" ? 1 : 2, text: r, tokens: this.lexer.inline(r) };
+    }
+  }
+  paragraph(e) {
+    let t2 = this.rules.block.paragraph.exec(e);
+    if (t2) {
+      let n = t2[1].charAt(t2[1].length - 1) === `
+` ? t2[1].slice(0, -1) : t2[1];
+      return { type: "paragraph", raw: t2[0], text: n, tokens: this.lexer.inline(n) };
+    }
+  }
+  text(e) {
+    let t2 = this.rules.block.text.exec(e);
+    if (t2) {
+      let n = t2[0], r = t2[0], s = this.rules.other.textIndentedContinuation.exec(e.slice(n.length));
+      return s && (n += s[0], r += s[0].replace(this.rules.other.codeRemoveIndent, "")), { type: "text", raw: n, text: r, tokens: this.lexer.inline(r) };
+    }
+  }
+  escape(e) {
+    if (e.charCodeAt(0) !== 92) return;
+    let t2 = this.rules.inline.escape.exec(e);
+    if (t2) return { type: "escape", raw: t2[0], text: t2[1] };
+  }
+  tag(e) {
+    if (e.charCodeAt(0) !== 60) return;
+    let t2 = this.rules.inline.tag.exec(e);
+    if (t2) return !this.lexer.state.inLink && this.rules.other.startATag.test(t2[0]) ? this.lexer.state.inLink = !0 : this.lexer.state.inLink && this.rules.other.endATag.test(t2[0]) && (this.lexer.state.inLink = !1), !this.lexer.state.inRawBlock && this.rules.other.startPreScriptTag.test(t2[0]) ? this.lexer.state.inRawBlock = !0 : this.lexer.state.inRawBlock && this.rules.other.endPreScriptTag.test(t2[0]) && (this.lexer.state.inRawBlock = !1), { type: "html", raw: t2[0], inLink: this.lexer.state.inLink, inRawBlock: this.lexer.state.inRawBlock, block: !1, text: t2[0] };
+  }
+  link(e) {
+    if (this.lexer.state.linkParenPossible === !1) return;
+    let t2 = e.charCodeAt(0);
+    if (t2 !== 91 && t2 !== 33) return;
+    let n = this.rules.inline.link.exec(e);
+    if (n) {
+      let r = n[0].charAt(0) === "!" ? 2 : 1;
+      if (!this.options.pedantic && pt(e, n[1], r, this.rules)) return;
+      let s = n[2].trim();
+      if (!this.options.pedantic && this.rules.other.startAngleBracket.test(s)) {
+        if (!this.rules.other.endAngleBracket.test(s)) return;
+        let p = B(s.slice(0, -1), "\\");
+        if ((s.length - p.length) % 2 === 0) return;
+      } else {
+        let p = ze(n[2], "()");
+        if (p === -2) return;
+        if (p > -1) {
+          let d = (n[0].indexOf("!") === 0 ? 5 : 4) + n[1].length + p;
+          n[2] = n[2].substring(0, p), n[0] = n[0].substring(0, d).trim(), n[3] = "";
+        }
+      }
+      let i = B(n[0].slice(0, -1), "\\");
+      if ((n[0].length - i.length) % 2 === 0) return;
+      let o = n[2], a = "";
+      if (this.options.pedantic) {
+        let p = this.rules.other.pedanticHrefTitle.exec(o);
+        p && (o = p[1], a = p[3]);
+      } else a = n[3] ? n[3].slice(1, -1) : "";
+      return this.options.pedantic && (o = o.trim()), this.rules.other.startAngleBracket.test(o) && (this.options.pedantic && !this.rules.other.endAngleBracket.test(s) ? o = o.slice(1) : o = o.slice(1, -1)), lt(n, { href: o && o.replace(this.rules.inline.anyPunctuation, "$1"), title: a && a.replace(this.rules.inline.anyPunctuation, "$1") }, n[0], this.lexer, this.rules);
+    }
+  }
+  reflink(e, t2) {
+    let n = e.charCodeAt(0);
+    if (n !== 91 && n !== 33) return;
+    let r;
+    if ((r = this.rules.inline.reflink.exec(e)) || (r = this.rules.inline.nolink.exec(e))) {
+      let s = r[0].charAt(0) === "!" ? 2 : 1;
+      if (!this.options.pedantic && pt(e, r[1], s, this.rules)) return;
+      let i = t2[te(r[2] || r[1], this.options.pedantic)];
+      if (!i) {
+        let o = r[0].charAt(0);
+        return { type: "text", raw: o, text: o };
+      }
+      return lt(r, i, r[0], this.lexer, this.rules);
+    }
+  }
+  emStrong(e, t2, n = "") {
+    let r = this.rules.inline.emStrongLDelim.exec(e);
+    if (!r || !r[1] && !r[2] && !r[3] && !r[4]) return;
+    let s = r[0][0], i = n === s, o = t2.length - e.length, a = o;
+    for (; !this.options.pedantic && a > 0 && t2[a - 1] === s; ) a--;
+    let p = [...t2.slice(Math.max(0, a - 2), a)].at(-1) ?? "", u = p === "*" || p === "_" || !!this.rules.inline.punctuation.exec(p);
+    a < o && (n = p);
+    let d = a < o ? u : n === "*" || n === "_" || !!this.rules.inline.punctuation.exec(n);
+    if (r[4] && n.match(this.rules.other.unicodeAlphaNumeric)) return;
+    let k = r[1] || r[3] || "";
+    if (!k || !n || d) {
+      let g = [...r[0]].length - 1, c, O, m = g, w = 0, f = o - a + g, R = !this.options.pedantic && !!p.trim() && (!!k || s === "*" && !u);
+      if (s !== "*" && s !== "_") return;
+      let _ = s === "*" ? this.rules.inline.emStrongRDelimAst : this.rules.inline.emStrongRDelimUnd, b = fe(this, t2, s), L = t2.length - e.length + g;
+      if (b < L) return;
+      t2 = t2.slice(-1 * e.length + g);
+      let A = b - L;
+      for (_.lastIndex = 0; (r = _.exec(t2)) !== null && !(r.index > A); ) {
+        if (c = r[1] || r[2] || r[3] || r[4] || r[5] || r[6], !c) continue;
+        O = [...c].length;
+        let E = O > m - g;
+        if (r[3] || r[4]) {
+          m += O;
+          continue;
+        } else if ((r[5] || r[6] || R && E) && f % 3 && !((f + O) % 3)) {
+          if (i && (r[5] || r[6])) break;
+          w += O;
+          continue;
+        }
+        if (m -= O, m > 0) continue;
+        O = Math.min(O, O + m + w);
+        let Z = [...r[0]][0].length, G = e.slice(0, g + r.index + Z + O);
+        if (Math.min(g, O) % 2) {
+          let pe = G.slice(1, -1);
+          return { type: "em", raw: G, text: pe, tokens: this.lexer.inlineTokens(pe) };
+        }
+        let re = G.slice(2, -2);
+        return { type: "strong", raw: G, text: re, tokens: this.lexer.inlineTokens(re) };
+      }
+    }
+  }
+  codespan(e) {
+    if (e.charCodeAt(0) !== 96) return;
+    let t2 = this.rules.inline.code.exec(e);
+    if (t2) {
+      let n = t2[2].replace(this.rules.other.newLineCharGlobal, " "), r = this.rules.other.nonSpaceChar.test(n), s = this.rules.other.startingSpaceChar.test(n) && this.rules.other.endingSpaceChar.test(n);
+      return r && s && (n = n.substring(1, n.length - 1)), { type: "codespan", raw: t2[0], text: n };
+    }
+  }
+  br(e) {
+    let t2 = e.charCodeAt(0);
+    if (t2 !== 32 && t2 !== 92 && t2 !== 10) return;
+    let n = this.rules.inline.br.exec(e);
+    if (n) return { type: "br", raw: n[0] };
+  }
+  del(e, t2, n = "") {
+    if (e.charCodeAt(0) !== 126) return;
+    let r = this.rules.inline.delLDelim.exec(e);
+    if (r && (!r[1] || !n || this.rules.inline.punctuation.exec(n))) {
+      let i = [...r[0]].length - 1, o, a, p = i, u = this.rules.inline.delRDelim, d = xe(this, t2), k = t2.length - e.length + i;
+      if (d < k) return;
+      t2 = t2.slice(-1 * e.length + i);
+      let g = d - k;
+      for (u.lastIndex = 0; (r = u.exec(t2)) !== null && !(r.index > g); ) {
+        if (o = r[1] || r[2] || r[3] || r[4] || r[5] || r[6], !o || (a = [...o].length, a !== i)) continue;
+        if (r[3] || r[4]) {
+          p += a;
+          continue;
+        }
+        if (p -= a, p > 0) continue;
+        a = Math.min(a, a + p);
+        let c = [...r[0]][0].length, O = e.slice(0, i + r.index + c + a), m = O.slice(i, -i);
+        return { type: "del", raw: O, text: m, tokens: this.lexer.inlineTokens(m) };
+      }
+    }
+  }
+  autolink(e) {
+    if (e.charCodeAt(0) !== 60) return;
+    let t2 = this.rules.inline.autolink.exec(e);
+    if (t2) {
+      let n, r;
+      return t2[2] === "@" ? (n = t2[1], r = "mailto:" + n) : (n = t2[1], r = n), { type: "link", raw: t2[0], text: n, href: r, autolink: !0, tokens: [{ type: "text", raw: n, text: n }] };
+    }
+  }
+  url(e) {
+    let t2;
+    if (t2 = this.rules.inline.url.exec(e)) {
+      let n, r;
+      if (t2[2] === "@") n = t2[0], r = "mailto:" + n;
+      else {
+        let s;
+        do
+          s = t2[0], t2[0] = this.rules.inline._backpedal.exec(t2[0])?.[0] ?? "";
+        while (s !== t2[0]);
+        n = t2[0], t2[1] === "www." ? r = "http://" + t2[0] : r = t2[0];
+      }
+      return { type: "link", raw: t2[0], text: n, href: r, autolink: !0, tokens: [{ type: "text", raw: n, text: n }] };
+    }
+  }
+  inlineText(e) {
+    let t2 = this.rules.inline.text.exec(e);
+    if (t2) {
+      let n = this.lexer.state.inRawBlock;
+      return { type: "text", raw: t2[0], text: n ? t2[0] : st(t2[0]), escaped: n };
+    }
+  }
+}, y = class l {
+  tokens;
+  options;
+  state;
+  inlineQueue;
+  tokenizer;
+  constructor(e) {
+    this.tokens = [], this.tokens.links = /* @__PURE__ */ Object.create(null), this.options = e || $, this.options.tokenizer = this.options.tokenizer || new I(), this.tokenizer = this.options.tokenizer, this.tokenizer.options = this.options, this.tokenizer.lexer = this, this.inlineQueue = [], this.state = { inLink: !1, inRawBlock: !1, linkEmitted: !1, linkParenPossible: !0, top: !0, inBlockquote: !1 };
+    let t2 = { other: x, block: le.normal, inline: Y.normal };
+    this.options.pedantic ? (t2.block = le.pedantic, t2.inline = Y.pedantic) : this.options.gfm && (t2.block = le.gfm, this.options.breaks ? t2.inline = Y.breaks : t2.inline = Y.gfm), this.tokenizer.rules = t2;
+  }
+  static get rules() {
+    return { block: le, inline: Y };
+  }
+  static lex(e, t2) {
+    return new l(t2).lex(e);
+  }
+  static lexInline(e, t2) {
+    let n = new l(t2);
+    return e.includes("\r") && (e = e.replace(x.carriageReturn, `
+`)), n.inlineTokens(e);
+  }
+  lex(e) {
+    e = e.replace(x.carriageReturn, `
+`), this.blockTokens(e, this.tokens);
+    for (let t2 = 0; t2 < this.inlineQueue.length; t2++) {
+      let n = this.inlineQueue[t2];
+      this.state.inRawBlock = !1, this.inlineTokens(n.src, n.tokens);
+    }
+    return this.inlineQueue = [], this.tokens;
+  }
+  blockTokens(e, t2 = [], n = !1) {
+    this.tokenizer.lexer = this;
+    let r = this.state.lastToken;
+    this.options.pedantic && (e = e.replace(x.tabCharGlobal, "    ").replace(x.spaceLine, ""));
+    let s = 1 / 0, i, o = this.options.gfm && !this.options.pedantic && this.tokenizer.paragraph === I.prototype.paragraph;
+    for (; e; ) {
+      if (e.length < s) s = e.length;
+      else {
+        this.infiniteLoopError(e.charCodeAt(0));
+        break;
+      }
+      this.state.lastToken = t2.at(-1);
+      let a;
+      if (this.options.extensions?.block?.some((u) => (a = u.call({ lexer: this }, e, t2)) ? (e = e.substring(a.raw.length), t2.push(a), !0) : !1)) continue;
+      if (a = this.tokenizer.space(e)) {
+        e = e.substring(a.raw.length);
+        let u = t2.at(-1);
+        a.raw.length === 1 && u !== void 0 ? u.raw += `
+` : t2.push(a);
+        continue;
+      }
+      if (a = this.tokenizer.code(e)) {
+        e = e.substring(a.raw.length);
+        let u = t2.at(-1);
+        u?.type === "paragraph" || u?.type === "text" ? (u.raw += (u.raw.endsWith(`
+`) ? "" : `
+`) + a.raw, u.text += `
+` + a.text, this.inlineQueue.at(-1).src = u.text) : t2.push(a);
+        continue;
+      }
+      if (a = this.tokenizer.fences(e)) {
+        e = e.substring(a.raw.length), t2.push(a);
+        continue;
+      }
+      if (a = this.tokenizer.heading(e)) {
+        e = e.substring(a.raw.length), t2.push(a);
+        continue;
+      }
+      if (a = this.tokenizer.hr(e)) {
+        e = e.substring(a.raw.length), t2.push(a);
+        continue;
+      }
+      if (a = this.tokenizer.blockquote(e)) {
+        e = e.substring(a.raw.length), t2.push(a);
+        continue;
+      }
+      if (a = this.tokenizer.list(e)) {
+        e = e.substring(a.raw.length), t2.push(a);
+        continue;
+      }
+      if (a = this.tokenizer.html(e)) {
+        e = e.substring(a.raw.length), t2.push(a);
+        continue;
+      }
+      if (a = this.tokenizer.def(e)) {
+        e = e.substring(a.raw.length);
+        let u = t2.at(-1);
+        u?.type === "paragraph" || u?.type === "text" ? (u.raw += (u.raw.endsWith(`
+`) ? "" : `
+`) + a.raw, u.text += `
+` + a.raw, this.inlineQueue.at(-1).src = u.text) : (this.tokens.links[a.tag] || (this.tokens.links[a.tag] = { href: a.href, title: a.title }), t2.push(a));
+        continue;
+      }
+      if (a = this.tokenizer.table(e)) {
+        e = e.substring(a.raw.length), t2.push(a);
+        continue;
+      }
+      if (a = this.tokenizer.lheading(e)) {
+        e = e.substring(a.raw.length), t2.push(a);
+        continue;
+      }
+      let p = e;
+      if (this.options.extensions?.startBlock) {
+        let u = 1 / 0, d = e.slice(1), k;
+        this.options.extensions.startBlock.forEach((g) => {
+          k = g.call({ lexer: this }, d), typeof k == "number" && k >= 0 && (u = Math.min(u, k));
+        }), u < 1 / 0 && u >= 0 && (p = e.substring(0, u + 1));
+      }
+      if (this.state.top && (a = this.tokenizer.paragraph(p))) {
+        let u = t2.at(-1);
+        (n || u === i && o) && u?.type === "paragraph" ? (u.raw += (u.raw.endsWith(`
+`) ? "" : `
+`) + a.raw, u.text += `
+` + a.text, this.inlineQueue.pop(), this.inlineQueue.at(-1).src = u.text, i = u) : (t2.push(a), i = a), n = p.length !== e.length, e = e.substring(a.raw.length);
+        continue;
+      }
+      if (a = this.tokenizer.text(e)) {
+        e = e.substring(a.raw.length);
+        let u = t2.at(-1);
+        u?.type === "text" ? (u.raw += (u.raw.endsWith(`
+`) ? "" : `
+`) + a.raw, u.text += `
+` + a.text, this.inlineQueue.pop(), this.inlineQueue.at(-1).src = u.text) : t2.push(a);
+        continue;
+      }
+      if (e) {
+        this.infiniteLoopError(e.charCodeAt(0));
+        break;
+      }
+    }
+    return this.state.top = !0, this.state.lastToken = r, t2;
+  }
+  inline(e, t2 = []) {
+    return this.inlineQueue.push({ src: e, tokens: t2 }), t2;
+  }
+  linkInText(e) {
+    if (!e.includes("[")) return !1;
+    let t2 = this.tokenizer.rules.inline.link;
+    for (let n of e.matchAll(this.tokenizer.rules.inline.blockSkip)) if (t2.test(n[0]) && e.charAt(n.index - 1) !== "!") return !0;
+    for (let n of e.matchAll(this.tokenizer.rules.inline.reflinkSearch)) {
+      let r = n[0], s = r.lastIndexOf("[");
+      if (!(r.charAt(0) === "!" || !Object.hasOwn(this.tokens.links, te(r.slice(s + 1, -1), this.options.pedantic))) && !(s > 1 && this.linkInText(r.slice(1, s - 1)))) return !0;
+    }
+    return !1;
+  }
+  inlineTokens(e, t2 = []) {
+    this.tokenizer.lexer = this;
+    let n = this.state.linkParenPossible;
+    this.state.linkParenPossible = e.includes(")");
+    try {
+      return this.#t(e, t2);
+    } finally {
+      this.state.linkParenPossible = n;
+    }
+  }
+  #t(e, t2) {
+    let n = e.includes("*") || e.includes("_") || e.includes("~"), r = n || this.options.hooks?.emStrongMask || this.tokenizer.emStrong !== I.prototype.emStrong || this.tokenizer.del !== I.prototype.del ? this.#r(e) : e;
+    if (!n) return this.#e(e, r, t2);
+    it(this.tokenizer, r);
+    try {
+      return this.#e(e, r, t2);
+    } finally {
+      ot(this.tokenizer);
+    }
+  }
+  #e(e, t2, n) {
+    let r = !1, s = "", i = 1 / 0;
+    for (; e; ) {
+      if (e.length < i) i = e.length;
+      else {
+        this.infiniteLoopError(e.charCodeAt(0));
+        break;
+      }
+      r || (s = ""), r = !1;
+      let o;
+      if (this.options.extensions?.inline?.some((u) => (o = u.call({ lexer: this }, e, n)) ? (e = e.substring(o.raw.length), n.push(o), !0) : !1)) continue;
+      if (o = this.tokenizer.escape(e)) {
+        e = e.substring(o.raw.length), n.push(o);
+        continue;
+      }
+      if (o = this.tokenizer.tag(e)) {
+        e = e.substring(o.raw.length), n.push(o);
+        continue;
+      }
+      if (o = this.tokenizer.link(e)) {
+        e = e.substring(o.raw.length), n.push(o);
+        continue;
+      }
+      if (o = this.tokenizer.reflink(e, this.tokens.links)) {
+        e = e.substring(o.raw.length);
+        let u = n.at(-1);
+        o.type === "text" && u?.type === "text" ? (u.raw += o.raw, u.text += o.text) : n.push(o);
+        continue;
+      }
+      let a = e[0];
+      if (a === "*" || a === "_") {
+        let u = t2.length - e.length;
+        if (fe(this.tokenizer, t2, a) <= u) {
+          let k = 1;
+          for (; k < e.length && e.charCodeAt(k) === a.charCodeAt(0); ) k++;
+          let g = e.substring(0, k), c = n.at(-1);
+          c?.type === "text" && !!c.escaped === this.state.inRawBlock ? (c.raw += g, c.text += g) : n.push({ type: "text", raw: g, text: g, escaped: this.state.inRawBlock }), e = e.substring(k), s = a, r = !0;
+          continue;
+        }
+      } else if (a === "~") {
+        let u = t2.length - e.length;
+        if (xe(this.tokenizer, t2) <= u) {
+          let k = 1;
+          for (; k < e.length && e.charCodeAt(k) === 126; ) k++;
+          let g = e.substring(0, k), c = n.at(-1);
+          c?.type === "text" && !!c.escaped === this.state.inRawBlock ? (c.raw += g, c.text += g) : n.push({ type: "text", raw: g, text: g, escaped: this.state.inRawBlock }), e = e.substring(k), s = a, r = !0;
+          continue;
+        }
+      }
+      if (o = this.tokenizer.emStrong(e, t2, s)) {
+        e = e.substring(o.raw.length), n.push(o);
+        continue;
+      }
+      if (o = this.tokenizer.codespan(e)) {
+        e = e.substring(o.raw.length), n.push(o);
+        continue;
+      }
+      if (o = this.tokenizer.br(e)) {
+        e = e.substring(o.raw.length), n.push(o);
+        continue;
+      }
+      if (o = this.tokenizer.del(e, t2, s)) {
+        e = e.substring(o.raw.length), n.push(o);
+        continue;
+      }
+      if (o = this.tokenizer.autolink(e)) {
+        e = e.substring(o.raw.length), n.push(o);
+        continue;
+      }
+      if (!this.state.inLink && (o = this.tokenizer.url(e))) {
+        e = e.substring(o.raw.length), n.push(o);
+        continue;
+      }
+      let p = e;
+      if (this.options.extensions?.startInline) {
+        let u = 1 / 0, d = e.slice(1), k;
+        this.options.extensions.startInline.forEach((g) => {
+          k = g.call({ lexer: this }, d), typeof k == "number" && k >= 0 && (u = Math.min(u, k));
+        }), u < 1 / 0 && u >= 0 && (p = e.substring(0, u + 1));
+      }
+      if (o = this.tokenizer.inlineText(p)) {
+        e = e.substring(o.raw.length), o.raw.slice(-1) !== "_" && (s = o.raw.slice(-1)), r = !0;
+        let u = n.at(-1);
+        u?.type === "text" ? (u.raw += o.raw, u.text += o.text) : n.push(o);
+        continue;
+      }
+      if (e) {
+        this.infiniteLoopError(e.charCodeAt(0));
+        break;
+      }
+    }
+    return n;
+  }
+  #n(e, t2) {
+    let { blockSkip: n, tag: r, autolink: s } = this.tokenizer.rules.inline, i = "", o = 0, a;
+    for (n.lastIndex = 0; a = n.exec(e); ) {
+      let p = a.index + (a[2] ? a[2].length : 0), u = a.index + a[0].length;
+      if (e.charAt(p) === "<") {
+        let d = t2.slice(p), k = r.exec(d) || s.exec(d);
+        if (!k) {
+          n.lastIndex = p + 1;
+          continue;
+        }
+        u = p + k[0].length, n.lastIndex = u;
+      }
+      i += e.slice(o, p) + "[" + "a".repeat(u - p - 2) + "]", o = u;
+    }
+    return i + e.slice(o);
+  }
+  #r(e) {
+    let t2 = e;
+    if (this.tokens.links && e.includes("[")) {
+      let n = this.tokenizer.rules.inline.reflinkSearch, r = (s) => {
+        let i = s.lastIndexOf("[");
+        if (!Object.hasOwn(this.tokens.links, te(s.slice(i + 1, -1), this.options.pedantic))) return s;
+        if (i > 1 && s.charAt(0) !== "!") {
+          let o = s.slice(1, i - 1);
+          if (this.linkInText(o)) return "[" + o.replace(n, r) + "][" + "a".repeat(s.length - i - 2) + "]";
+        }
+        return "[" + "a".repeat(s.length - 2) + "]";
+      };
+      t2 = t2.replace(n, r);
+    }
+    return t2 = t2.replace(this.tokenizer.rules.inline.anyPunctuationOutsideCode, (n, r, s) => s ? "+".repeat(n.length) : r ? r + n.slice(r.length, -r.length).replace(/`/g, "+") + r : n), t2 = this.#n(t2, e), t2 = this.options.hooks?.emStrongMask?.call({ lexer: this }, t2) ?? t2, t2;
+  }
+  infiniteLoopError(e) {
+    let t2 = "Infinite loop on byte: " + e;
+    if (this.options.silent) console.error(t2);
+    else throw new Error(t2);
+  }
+};
+function Be(l3, e = !1) {
+  let t2;
+  for (let n = 0; n < l3.length; n++) {
+    let r = l3[n], s = r;
+    if (r.type === "codespan" || r.type === "escape" || e && r.type === "text") {
+      let i = P(r.text, !0);
+      i !== r.text && (s = { ...r, text: i });
+    } else if (r.type === "link" && r.autolink) {
+      let i = P(r.text, !0), o = r.tokens, a = o && (o.length === 1 && o[0].type === "text" && o[0].text === r.text ? i !== r.text ? [{ ...o[0], text: i }] : o : Be(o, !0));
+      (i !== r.text || a !== o) && (s = a !== o ? { ...r, text: i, tokens: a } : { ...r, text: i });
+    } else if ("tokens" in r && r.tokens) {
+      let i = Be(r.tokens, e);
+      i !== r.tokens && (s = { ...r, tokens: i });
+    }
+    s !== r ? (t2 || (t2 = l3.slice(0, n)), t2.push(s)) : t2 && t2.push(r);
+  }
+  return t2 || l3;
+}
+var D = class {
+  options;
+  parser;
+  constructor(e) {
+    this.options = e || $;
+  }
+  space(e) {
+    return "";
+  }
+  code({ text: e, lang: t2, escaped: n }) {
+    let r = (t2 || "").trim().match(x.notSpaceStart)?.[0], s = e ? e.replace(x.endingNewline, "") + `
+` : "";
+    return r ? '<pre><code class="language-' + P(r) + '">' + (n ? s : P(s, !0)) + `</code></pre>
+` : "<pre><code>" + (n ? s : P(s, !0)) + `</code></pre>
+`;
+  }
+  blockquote({ tokens: e }) {
+    return `<blockquote>
+${this.parser.parse(e)}</blockquote>
+`;
+  }
+  html({ text: e }) {
+    return e;
+  }
+  def(e) {
+    return "";
+  }
+  heading({ tokens: e, depth: t2 }) {
+    return `<h${t2}>${this.parser.parseInline(e)}</h${t2}>
+`;
+  }
+  hr(e) {
+    return `<hr>
+`;
+  }
+  list(e) {
+    let t2 = e.ordered, n = e.start, r = "";
+    for (let o = 0; o < e.items.length; o++) {
+      let a = e.items[o];
+      r += this.listitem(a);
+    }
+    let s = t2 ? "ol" : "ul", i = t2 && n !== 1 ? ' start="' + n + '"' : "";
+    return "<" + s + i + `>
+` + r + "</" + s + `>
+`;
+  }
+  listitem(e) {
+    return `<li>${this.parser.parse(e.tokens)}</li>
+`;
+  }
+  checkbox({ checked: e }) {
+    return "<input " + (e ? 'checked="" ' : "") + 'disabled="" type="checkbox"> ';
+  }
+  paragraph({ tokens: e }) {
+    return `<p>${this.parser.parseInline(e)}</p>
+`;
+  }
+  table(e) {
+    let t2 = "", n = "";
+    for (let s = 0; s < e.header.length; s++) n += this.tablecell(e.header[s]);
+    t2 += this.tablerow({ text: n });
+    let r = "";
+    for (let s = 0; s < e.rows.length; s++) {
+      let i = e.rows[s];
+      n = "";
+      for (let o = 0; o < i.length; o++) n += this.tablecell(i[o]);
+      r += this.tablerow({ text: n });
+    }
+    return r && (r = `<tbody>${r}</tbody>`), `<table>
+<thead>
+` + t2 + `</thead>
+` + r + `</table>
+`;
+  }
+  tablerow({ text: e }) {
+    return `<tr>
+${e}</tr>
+`;
+  }
+  tablecell(e) {
+    let t2 = this.parser.parseInline(e.tokens), n = e.header ? "th" : "td";
+    return (e.align ? `<${n} align="${e.align}">` : `<${n}>`) + t2 + `</${n}>
+`;
+  }
+  strong({ tokens: e }) {
+    return `<strong>${this.parser.parseInline(e)}</strong>`;
+  }
+  em({ tokens: e }) {
+    return `<em>${this.parser.parseInline(e)}</em>`;
+  }
+  codespan({ text: e }) {
+    return `<code>${P(e, !0)}</code>`;
+  }
+  br(e) {
+    return "<br>";
+  }
+  del({ tokens: e }) {
+    return `<del>${this.parser.parseInline(e)}</del>`;
+  }
+  link({ href: e, title: t2, text: n, tokens: r, autolink: s }) {
+    let i = s ? P(n, !0) : this.parser.parseInline(r), o = Ae(e);
+    if (o === null) return i;
+    e = P(o, s);
+    let a = '<a href="' + e + '"';
+    return t2 && (a += ' title="' + P(t2) + '"'), a += ">" + i + "</a>", a;
+  }
+  image({ href: e, title: t2, text: n, tokens: r }) {
+    r && (n = this.parser.parseInline(Be(r), this.parser.textRenderer));
+    let s = Ae(e);
+    if (s === null) return P(n);
+    e = s;
+    let i = `<img src="${P(e)}" alt="${P(n)}"`;
+    return t2 && (i += ` title="${P(t2)}"`), i += ">", i;
+  }
+  text(e) {
+    return "tokens" in e && e.tokens ? this.parser.parseInline(e.tokens) : "escaped" in e && e.escaped ? e.text : P(e.text);
+  }
+}, j = class {
+  parser;
+  strong({ text: e, tokens: t2 }) {
+    return t2 ? this.parser.parseInline(t2, this) : e;
+  }
+  em({ text: e, tokens: t2 }) {
+    return t2 ? this.parser.parseInline(t2, this) : e;
+  }
+  codespan({ text: e }) {
+    return e;
+  }
+  del({ text: e, tokens: t2 }) {
+    return t2 ? this.parser.parseInline(t2, this) : e;
+  }
+  html({ text: e }) {
+    return e;
+  }
+  text({ text: e }) {
+    return e;
+  }
+  link({ text: e, tokens: t2 }) {
+    return t2 ? this.parser.parseInline(t2, this) : e;
+  }
+  image({ text: e, tokens: t2 }) {
+    return t2 ? this.parser.parseInline(t2, this) : e;
+  }
+  br() {
+    return `
+`;
+  }
+  checkbox({ raw: e }) {
+    return e;
+  }
+}, S = class l2 {
+  options;
+  renderer;
+  textRenderer;
+  constructor(e) {
+    this.options = e || $, this.options.renderer = this.options.renderer || new D(), this.renderer = this.options.renderer, this.renderer.options = this.options, this.renderer.parser = this, this.textRenderer = new j(), this.textRenderer.parser = this;
+  }
+  static parse(e, t2) {
+    return new l2(t2).parse(e);
+  }
+  static parseInline(e, t2) {
+    return new l2(t2).parseInline(e);
+  }
+  parse(e) {
+    this.renderer.parser = this;
+    let t2 = "";
+    for (let n = 0; n < e.length; n++) {
+      let r = e[n], s = this.options.extensions?.renderers;
+      if (s && Object.hasOwn(s, r.type) && s[r.type]) {
+        let o = r, a = s[o.type].call({ parser: this }, o);
+        if (a !== !1 || !["space", "hr", "heading", "code", "table", "blockquote", "list", "checkbox", "html", "def", "paragraph", "text"].includes(o.type)) {
+          t2 += a === !1 ? "" : a ?? "";
+          continue;
+        }
+      }
+      let i = r;
+      switch (i.type) {
+        case "space": {
+          t2 += this.renderer.space(i);
+          break;
+        }
+        case "hr": {
+          t2 += this.renderer.hr(i);
+          break;
+        }
+        case "heading": {
+          t2 += this.renderer.heading(i);
+          break;
+        }
+        case "code": {
+          t2 += this.renderer.code(i);
+          break;
+        }
+        case "table": {
+          t2 += this.renderer.table(i);
+          break;
+        }
+        case "blockquote": {
+          t2 += this.renderer.blockquote(i);
+          break;
+        }
+        case "list": {
+          t2 += this.renderer.list(i);
+          break;
+        }
+        case "checkbox": {
+          t2 += this.renderer.checkbox(i);
+          break;
+        }
+        case "html": {
+          t2 += this.renderer.html(i);
+          break;
+        }
+        case "def": {
+          t2 += this.renderer.def(i);
+          break;
+        }
+        case "paragraph": {
+          t2 += this.renderer.paragraph(i);
+          break;
+        }
+        case "text": {
+          t2 += this.renderer.text(i);
+          break;
+        }
+        default: {
+          let o = 'Token with "' + i.type + '" type was not found.';
+          if (this.options.silent) return console.error(o), "";
+          throw new Error(o);
+        }
+      }
+    }
+    return t2;
+  }
+  parseInline(e, t2 = this.renderer) {
+    t2.parser = this;
+    let n = "";
+    for (let r = 0; r < e.length; r++) {
+      let s = e[r], i = this.options.extensions?.renderers;
+      if (i && Object.hasOwn(i, s.type) && i[s.type]) {
+        let a = i[s.type].call({ parser: this }, s);
+        if (a !== !1 || !["escape", "html", "link", "image", "checkbox", "strong", "em", "codespan", "br", "del", "text"].includes(s.type)) {
+          n += a === !1 ? "" : a ?? "";
+          continue;
+        }
+      }
+      let o = s;
+      switch (o.type) {
+        case "escape": {
+          n += t2.text(o);
+          break;
+        }
+        case "html": {
+          n += t2.html(o);
+          break;
+        }
+        case "link": {
+          n += t2.link(o);
+          break;
+        }
+        case "image": {
+          n += t2.image(o);
+          break;
+        }
+        case "checkbox": {
+          n += t2.checkbox(o);
+          break;
+        }
+        case "strong": {
+          n += t2.strong(o);
+          break;
+        }
+        case "em": {
+          n += t2.em(o);
+          break;
+        }
+        case "codespan": {
+          n += t2.codespan(o);
+          break;
+        }
+        case "br": {
+          n += t2.br(o);
+          break;
+        }
+        case "del": {
+          n += t2.del(o);
+          break;
+        }
+        case "text": {
+          n += t2.text(o);
+          break;
+        }
+        default: {
+          let a = 'Token with "' + o.type + '" type was not found.';
+          if (this.options.silent) return console.error(a), "";
+          throw new Error(a);
+        }
+      }
+    }
+    return n;
+  }
+}, z = class {
+  options;
+  block;
+  constructor(e) {
+    this.options = e || $;
+  }
+  static passThroughHooks = /* @__PURE__ */ new Set(["preprocess", "postprocess", "processAllTokens", "emStrongMask"]);
+  static passThroughHooksRespectAsync = /* @__PURE__ */ new Set(["preprocess", "postprocess", "processAllTokens"]);
+  preprocess(e) {
+    return e;
+  }
+  postprocess(e) {
+    return e;
+  }
+  processAllTokens(e) {
+    return e;
+  }
+  emStrongMask(e) {
+    return e;
+  }
+  provideLexer(e = this.block) {
+    return e ? y.lex : y.lexInline;
+  }
+  provideParser(e = this.block) {
+    return e ? S.parse : S.parseInline;
+  }
+};
+function F(l3, e) {
+  if (Array.isArray(e)) for (let t2 = 0; t2 < e.length; t2++) l3.push(e[t2]);
+  else l3.push(e);
+}
+var ue = class {
+  defaults = X();
+  options = this.setOptions;
+  parse = this.parseMarkdown(!0);
+  parseInline = this.parseMarkdown(!1);
+  Parser = S;
+  Renderer = D;
+  TextRenderer = j;
+  Lexer = y;
+  Tokenizer = I;
+  Hooks = z;
+  constructor(...e) {
+    this.use(...e);
+  }
+  walkTokens(e, t2) {
+    let n = [];
+    for (let r of e) switch (F(n, t2.call(this, r)), r.type) {
+      case "table": {
+        let s = r;
+        for (let i of s.header) F(n, this.walkTokens(i.tokens, t2));
+        for (let i of s.rows) for (let o of i) F(n, this.walkTokens(o.tokens, t2));
+        break;
+      }
+      case "list": {
+        let s = r;
+        F(n, this.walkTokens(s.items, t2));
+        break;
+      }
+      default: {
+        let s = r;
+        this.defaults.extensions?.childTokens?.[s.type] ? this.defaults.extensions.childTokens[s.type].forEach((i) => {
+          if (s[i]) {
+            let o = s[i].flat(1 / 0);
+            F(n, this.walkTokens(o, t2));
+          }
+        }) : s.tokens && F(n, this.walkTokens(s.tokens, t2));
+      }
+    }
+    return n;
+  }
+  use(...e) {
+    let t2 = this.defaults.extensions || { renderers: /* @__PURE__ */ Object.create(null), childTokens: /* @__PURE__ */ Object.create(null) };
+    return e.forEach((n) => {
+      let r = { ...n };
+      if (r.async = this.defaults.async || r.async || !1, n.extensions && (n.extensions.forEach((s) => {
+        if (!s.name) throw new Error("extension name required");
+        if ("renderer" in s && s.renderer) {
+          let i = s.renderer, o = t2.renderers[s.name];
+          o ? t2.renderers[s.name] = function(...a) {
+            let p = i.apply(this, a);
+            return p === !1 && (p = o.apply(this, a)), p;
+          } : t2.renderers[s.name] = i;
+        }
+        if ("tokenizer" in s && s.tokenizer) {
+          if (!s.level || s.level !== "block" && s.level !== "inline") throw new Error("extension level must be 'block' or 'inline'");
+          let i = t2[s.level];
+          i ? i.unshift(s.tokenizer) : t2[s.level] = [s.tokenizer], s.start && (s.level === "block" ? t2.startBlock ? t2.startBlock.push(s.start) : t2.startBlock = [s.start] : s.level === "inline" && (t2.startInline ? t2.startInline.push(s.start) : t2.startInline = [s.start]));
+        }
+        "childTokens" in s && s.childTokens && (t2.childTokens[s.name] = s.childTokens);
+      }), r.extensions = t2), n.renderer) {
+        let s = this.defaults.renderer || new D(this.defaults);
+        for (let i in n.renderer) {
+          if (!(i in s)) throw new Error(`renderer '${i}' does not exist`);
+          if (["options", "parser"].includes(i)) continue;
+          let o = i, a = n.renderer[o];
+          if (a === void 0) continue;
+          let p = s[o];
+          s[o] = (...u) => {
+            let d = a.apply(s, u);
+            return d === !1 && (d = p.apply(s, u)), d === !1 ? "" : d ?? "";
+          };
+        }
+        r.renderer = s;
+      }
+      if (n.tokenizer) {
+        let s = this.defaults.tokenizer || new I(this.defaults);
+        for (let i in n.tokenizer) {
+          if (!(i in s)) throw new Error(`tokenizer '${i}' does not exist`);
+          if (["options", "rules", "lexer"].includes(i)) continue;
+          let o = i, a = n.tokenizer[o];
+          if (a === void 0) continue;
+          let p = s[o];
+          s[o] = (...u) => {
+            let d = a.apply(s, u);
+            return d === !1 && (d = p.apply(s, u)), d;
+          };
+        }
+        r.tokenizer = s;
+      }
+      if (n.hooks) {
+        let s = this.defaults.hooks || new z();
+        for (let i in n.hooks) {
+          if (!(i in s)) throw new Error(`hook '${i}' does not exist`);
+          if (["options", "block"].includes(i)) continue;
+          let o = i, a = n.hooks[o];
+          if (a === void 0) continue;
+          let p = s[o];
+          if (z.passThroughHooks.has(i)) {
+            let u = z.passThroughHooksRespectAsync.has(i);
+            s[o] = function(d) {
+              let k = (this && typeof this == "object" ? "options" in this && this.options ? this : "lexer" in this ? this.lexer?.options?.hooks : void 0 : void 0) ?? s;
+              if (u && k.options.async) return (async () => {
+                let c = await a.call(k, d);
+                return p.call(k, c);
+              })();
+              let g = a.call(k, d);
+              return p.call(k, g);
+            };
+          } else s[o] = function(...u) {
+            let d = this && typeof this == "object" && this.options ? this : s;
+            if (d.options.async) return (async () => {
+              let g = await a.apply(d, u);
+              return g === !1 && (g = await p.apply(d, u)), g;
+            })();
+            let k = a.apply(d, u);
+            return k === !1 && (k = p.apply(d, u)), k;
+          };
+        }
+        r.hooks = s;
+      }
+      if (n.walkTokens) {
+        let s = this.defaults.walkTokens, i = n.walkTokens;
+        r.walkTokens = function(o) {
+          let a = [];
+          return F(a, i.call(this, o)), s && F(a, s.call(this, o)), a;
+        };
+      }
+      this.defaults = { ...this.defaults, ...r };
+    }), this;
+  }
+  setOptions(e) {
+    return this.defaults = { ...this.defaults, ...e }, this;
+  }
+  lexer(e, t2) {
+    return y.lex(e, t2 ?? this.defaults);
+  }
+  parser(e, t2) {
+    return S.parse(e, t2 ?? this.defaults);
+  }
+  parseMarkdown(e) {
+    return (n, r) => {
+      let s = { ...r }, i = { ...this.defaults, ...s }, o = this.onError(!!i.silent, !!i.async);
+      if (this.defaults.async === !0 && s.async === !1) return o(new Error("marked(): The async option was set to true by an extension. Remove async: false from the parse options object to return a Promise."));
+      if (typeof n > "u" || n === null) return o(new Error("marked(): input parameter is undefined or null"));
+      if (typeof n != "string") return o(new Error("marked(): input parameter is of type " + Object.prototype.toString.call(n) + ", string expected"));
+      if (i.hooks && ((i.async || i.hooks !== this.defaults.hooks) && Object.getPrototypeOf(i.hooks) === z.prototype && (i.hooks = Object.assign(Object.create(z.prototype), i.hooks)), i.hooks.options = i, i.hooks.block = e), i.async) return (async () => {
+        let a = i.hooks ? await i.hooks.preprocess(n) : n, u = await (i.hooks ? await i.hooks.provideLexer(e) : e ? y.lex : y.lexInline)(a, i), d = i.hooks ? await i.hooks.processAllTokens(u) : u;
+        i.walkTokens && await Promise.all(this.walkTokens(d, i.walkTokens));
+        let g = await (i.hooks ? await i.hooks.provideParser(e) : e ? S.parse : S.parseInline)(d, i);
+        return i.hooks ? await i.hooks.postprocess(g) : g;
+      })().catch(o);
+      try {
+        i.hooks && (n = i.hooks.preprocess(n));
+        let p = (i.hooks ? i.hooks.provideLexer(e) : e ? y.lex : y.lexInline)(n, i);
+        i.hooks && (p = i.hooks.processAllTokens(p)), i.walkTokens && this.walkTokens(p, i.walkTokens);
+        let d = (i.hooks ? i.hooks.provideParser(e) : e ? S.parse : S.parseInline)(p, i);
+        return i.hooks && (d = i.hooks.postprocess(d)), d;
+      } catch (a) {
+        return o(a);
+      }
+    };
+  }
+  onError(e, t2) {
+    return (n) => {
+      let r = n instanceof Error ? n : new Error(String(n)), s = r.message + `
+Please report this to https://github.com/markedjs/marked.`;
+      if (e) {
+        let i = "<p>An error occurred:</p><pre>" + P(s, !0) + "</pre>";
+        return t2 ? Promise.resolve(i) : i;
+      }
+      try {
+        r.message = s;
+      } catch {
+      }
+      if (t2) return Promise.reject(r);
+      throw r;
+    };
+  }
+}, U = new ue();
+function T(l3, e) {
+  return U.parse(l3, e);
+}
+function xn(l3, e) {
+  return U.parseInline(l3, e);
+}
+T.options = T.setOptions = function(l3) {
+  return U.setOptions(l3), T.defaults = U.defaults, Oe(T.defaults), T;
+};
+T.getDefaults = X;
+T.defaults = $;
+function mn(...l3) {
+  return U.use(...l3), T.defaults = U.defaults, Oe(T.defaults), T;
+}
+T.use = mn;
+T.walkTokens = function(l3, e) {
+  return U.walkTokens(l3, e);
+};
+T.parseInline = xn;
+T.Parser = S;
+T.parser = S.parse;
+T.Renderer = D;
+T.TextRenderer = j;
+T.Lexer = y;
+T.lexer = y.lex;
+T.Tokenizer = I;
+T.Hooks = z;
+T.parse = T;
+var lr = T.options, ur = T.setOptions, pr = T.walkTokens, cr = T.parseInline;
+var dr = S.parse, gr = y.lex;
+
+// app/src/markdown-io.ts
+var PERSIAN_DIGITS = /[۰-۹٠-٩]/g, latinDigit = (d) => String(d.charCodeAt(0) - (d >= "\u06F0" ? 1776 : 1632));
+function latinDigits(text2) {
+  return text2.replace(PERSIAN_DIGITS, latinDigit);
+}
+function normalizeListNumbers(md) {
+  let fence = null;
+  return md.split(`
+`).map((line) => {
+    let open = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    return open ? (fence ? open[0] === fence[0] && open.length >= fence.length && (fence = null) : fence = open, line) : fence ? line : line.replace(
+      /^(\s*(?:>\s*)*)([۰-۹٠-٩]{1,9})([.)])(?=\s)/,
+      (_, lead, number, dot) => lead + latinDigits(number) + dot
+    );
+  }).join(`
+`);
+}
+function sameMarks(a = [], b = []) {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+function tidy(nodes) {
+  let out = [];
+  for (let node of nodes) {
+    if (node.type === "text" && !node.text) continue;
+    let last = out[out.length - 1];
+    node.type === "text" && last?.type === "text" && sameMarks(last.marks, node.marks) ? last.text += node.text : out.push(node);
+  }
+  return out;
+}
+function text(value, marks) {
+  let out = [];
+  return value.split(`
+`).forEach((part, index) => {
+    index && out.push({ type: "hardBreak" }), part && out.push({
+      type: "text",
+      text: part,
+      ...marks.length ? { marks: marks.map((m) => ({ ...m })) } : {}
+    });
+  }), out;
+}
+function safeHref(href) {
+  let scheme2 = /^([a-z][a-z0-9+.-]*):/i.exec(href.trim())?.[1];
+  return !scheme2 || /^(https?|mailto|tel)$/i.test(scheme2);
+}
+function inline(tokens = [], marks = []) {
+  let out = [], add = (type) => [...marks, { type }];
+  for (let token of tokens)
+    switch (token.type) {
+      case "text":
+      case "escape": {
+        let t2 = token;
+        t2.tokens?.length ? out.push(...inline(t2.tokens, marks)) : out.push(...text(t2.text, marks));
+        break;
+      }
+      case "strong":
+        out.push(...inline(token.tokens, add("bold")));
+        break;
+      case "em":
+        out.push(...inline(token.tokens, add("italic")));
+        break;
+      case "del":
+        out.push(...inline(token.tokens, add("strike")));
+        break;
+      case "codespan":
+        out.push(...text(token.text, [{ type: "code" }]));
+        break;
+      case "br":
+        out.push({ type: "hardBreak" });
+        break;
+      case "link": {
+        let link = token;
+        /^[[<]/.test(link.raw) ? safeHref(link.href) ? out.push(
+          ...inline(link.tokens, [
+            ...marks,
+            { type: "link", attrs: { href: link.href } }
+          ])
+        ) : out.push(...inline(link.tokens, marks)) : out.push(...text(link.raw, marks));
+        break;
+      }
+      case "image":
+        out.push(...text(token.text, marks));
+        break;
+      default:
+        out.push(...text(token.raw, marks));
+    }
+  return out;
+}
+function paragraph(content) {
+  let tidied = tidy(content);
+  return tidied.length ? { type: "paragraph", content: tidied } : { type: "paragraph" };
+}
+function rawParagraphs(raw) {
+  return raw.trim().split(/\n{2,}/).filter(Boolean).map((part) => paragraph(text(part, [])));
+}
+function blocks(tokens) {
+  let out = [];
+  for (let token of tokens)
+    switch (token.type) {
+      case "space":
+      case "def":
+        break;
+      case "heading": {
+        let heading = token, content = tidy(inline(heading.tokens));
+        out.push({
+          type: "heading",
+          attrs: { level: Math.min(6, heading.depth) },
+          ...content.length ? { content } : {}
+        });
+        break;
+      }
+      case "paragraph":
+        out.push(paragraph(inline(token.tokens)));
+        break;
+      case "text": {
+        let t2 = token;
+        out.push(paragraph(t2.tokens ? inline(t2.tokens) : text(t2.text, [])));
+        break;
+      }
+      case "blockquote": {
+        let content = blocks(token.tokens);
+        out.push({
+          type: "blockquote",
+          content: content.length ? content : [{ type: "paragraph" }]
+        });
+        break;
+      }
+      case "code": {
+        let code = token.text;
+        out.push({
+          type: "codeBlock",
+          ...code ? { content: [{ type: "text", text: code }] } : {}
+        });
+        break;
+      }
+      case "hr":
+        out.push({ type: "horizontalRule" });
+        break;
+      case "list": {
+        let list = token, items = list.items.map((item) => {
+          let content = blocks(item.tokens);
+          return content[0]?.type !== "paragraph" && content.unshift({ type: "paragraph" }), { type: "listItem", content };
+        }), start2 = Number(list.start) || 1;
+        out.push(
+          list.ordered ? {
+            type: "orderedList",
+            ...start2 !== 1 ? { attrs: { start: start2 } } : {},
+            content: items
+          } : { type: "bulletList", content: items }
+        );
+        break;
+      }
+      default:
+        out.push(...rawParagraphs(token.raw));
+    }
+  return out;
+}
+function parseMarkdown(md) {
+  let tokens = y.lex(normalizeListNumbers(md.replace(/\r\n?/g, `
+`)), {
+    gfm: !0
+  }), content = blocks(tokens);
+  return {
+    type: "doc",
+    content: content.length ? content : [{ type: "paragraph" }]
+  };
+}
+function looksLikeMarkdown(input) {
+  let lines = input.replace(/\r\n?/g, `
+`).split(`
+`), count = (pattern) => lines.filter((line) => pattern.test(line)).length;
+  return !!(count(/^#{1,6}[ \t]+\S/) >= 1 || count(/^\s{0,3}(```|~~~)/) >= 2 || count(/^\s{0,3}>[ \t]?\S/) >= 1 && lines.length > 1 || count(/^\s*[*+][ \t]+\S/) >= 2 || count(/^\s*[0-9۰-۹٠-٩]{1,9}[.)][ \t]+\S/) >= 2 || (input.match(/\*\*[^*\n]+\*\*/g) ?? []).length >= 2 || /\[[^\]\n]+\]\((<[^>\n]+>|[^)\s]+)\)/.test(input));
+}
+function markdownSlice(schema, md) {
+  return Slice.maxOpen(schema.nodeFromJSON(parseMarkdown(md)).content);
+}
+function pastesAsMarkdown(text2, html) {
+  return !text2 || !looksLikeMarkdown(text2) ? !1 : !RICH_HTML.test(html) && !/\bdata-pm-slice=/.test(html);
+}
+var RICH_HTML = /<(h[1-6]|ul|ol|li|strong|b|em|i|s|del|a|blockquote|table)\b/i;
+function pasteMarkdown(view, event) {
+  let data = event.clipboardData, md = data?.getData("text/plain") ?? "";
+  return !pastesAsMarkdown(md, data?.getData("text/html") ?? "") || view.state.selection.$from.parent.type.spec.code ? !1 : (view.dispatch(
+    view.state.tr.replaceSelection(markdownSlice(view.state.schema, md)).scrollIntoView().setMeta("paste", !0).setMeta("uiEvent", "paste")
+  ), !0);
+}
+
+// app/src/authorship.ts
+var AI_MARK = "aiText", AI_META = "sarvAi", AiText = Mark2.create({
+  name: AI_MARK,
+  // Typing right after AI text is the writer's, not AI's.
+  inclusive: !1,
+  addAttributes() {
+    return {
+      by: {
+        default: "",
+        parseHTML: (element) => safeBy(element.getAttribute("data-ai")),
+        renderHTML: (attrs) => ({ "data-ai": attrs.by ?? "" })
+      }
+    };
+  },
+  parseHTML() {
+    return [{ tag: "span.ai-text[data-ai]" }];
+  },
+  renderHTML({ HTMLAttributes }) {
+    return ["span", { ...HTMLAttributes, class: "ai-text" }, 0];
+  },
+  addProseMirrorPlugins() {
+    return [authorshipPlugin(this.type)];
+  }
+});
+function safeBy(value) {
+  return value && /^[\p{L}\p{N} ().-]{1,40}$/u.test(value) ? value : "";
+}
+function authorshipPlugin(type) {
+  let reading = null, pasted = null;
+  return new Plugin({
+    key: new PluginKey("sarvAuthorship"),
+    props: {
+      transformPastedText(text2) {
+        return reading = "writer", text2;
+      },
+      transformPastedHTML(html) {
+        return reading = /\bdata-pm-slice=/.test(html) ? "ai" : "writer", html;
+      },
+      // Last, for every paste and drop; a drag inside the editor reads no
+      // clipboard at all.
+      transformPasted(slice2) {
+        return pasted = reading ?? "ai", reading = null, slice2;
+      }
+    },
+    appendTransaction(transactions, old, state) {
+      let verdict = pasted;
+      transactions.some(isPaste) && (pasted = null);
+      let ranges = humanRanges(transactions, old.selection, verdict);
+      if (!ranges.length) return null;
+      let tr2 = state.tr;
+      for (let { from: from2, to } of ranges)
+        state.doc.rangeHasMark(from2, to, type) && tr2.removeMark(from2, to, type);
+      return tr2.steps.length ? tr2 : null;
+    }
+  });
+}
+function isPaste(tr2) {
+  let event = tr2.getMeta("uiEvent");
+  return event === "paste" || event === "drop";
+}
+function isHuman(tr2, pasted) {
+  return !tr2.docChanged || tr2.getMeta(AI_META) || isHistoryTransaction(tr2) ? !1 : !isPaste(tr2) || pasted === "writer";
+}
+function humanRanges(transactions, selection, pasted) {
+  let ranges = [];
+  for (let tr2 of transactions) {
+    ranges = ranges.map(({ from: from2, to }) => ({
+      from: tr2.mapping.map(from2, 1),
+      to: tr2.mapping.map(to, -1)
+    })).filter(({ from: from2, to }) => to > from2);
+    let before = selection;
+    selection = tr2.selection, isHuman(tr2, pasted) && tr2.mapping.maps.forEach((map2, index) => {
+      let rest = tr2.mapping.slice(index + 1);
+      map2.forEach((oldFrom, oldTo, newFrom, newTo) => {
+        if (newTo <= newFrom) return;
+        let changed = index === 0 && !before.empty && before.from === oldFrom && before.to === oldTo ? { from: newFrom, to: newTo } : narrow(tr2, index, oldFrom, oldTo, newFrom, newTo);
+        if (!changed) return;
+        let from2 = rest.map(changed.from, 1), to = rest.map(changed.to, -1);
+        to > from2 && ranges.push({ from: from2, to });
+      });
+    });
+  }
+  return ranges;
+}
+function flatText(doc3, from2, to) {
+  let $from = doc3.resolve(from2);
+  if (!$from.parent.isTextblock || to > $from.end()) return null;
+  let text2 = doc3.textBetween(from2, to);
+  return text2.length === to - from2 ? text2 : null;
+}
+function narrow(tr2, index, oldFrom, oldTo, newFrom, newTo) {
+  let step = tr2.steps[index];
+  if (!step.slice || step.gapFrom !== void 0 || oldTo === oldFrom)
+    return { from: newFrom, to: newTo };
+  let before = flatText(tr2.docs[index], oldFrom, oldTo), after = flatText(tr2.docs[index + 1] ?? tr2.doc, newFrom, newTo);
+  if (before === null || after === null) return { from: newFrom, to: newTo };
+  let start2 = 0;
+  for (; start2 < before.length && start2 < after.length && before[start2] === after[start2]; )
+    start2++;
+  let end = 0;
+  for (; end < before.length - start2 && end < after.length - start2 && before[before.length - 1 - end] === after[after.length - 1 - end]; )
+    end++;
+  start2 && /[\uD800-\uDBFF]/.test(after[start2 - 1]) && start2--, end && /[\uDC00-\uDFFF]/.test(after[after.length - end]) && end--;
+  let from2 = newFrom + start2, to = newTo - end;
+  return to > from2 ? { from: from2, to } : null;
+}
+function aiContent(content, by) {
+  return content.map((node) => ({
+    ...node,
+    ...node.type === "text" ? {
+      marks: [
+        ...(node.marks ?? []).filter((mark) => mark.type !== AI_MARK),
+        { type: AI_MARK, attrs: { by } }
+      ]
+    } : {},
+    ...node.content ? { content: aiContent(node.content, by) } : {}
+  }));
+}
+function insertAi(editor2, range, content, by) {
+  return editor2.chain().focus().insertContentAt(range, aiContent(content, by)).setMeta(AI_META, !0).run();
+}
+var SPACE2 = /\s/u;
+function authorshipShare(doc3) {
+  let ai = 0, total = 0;
+  doc3.descendants((node) => {
+    if (!node.isText) return !0;
+    let count = 0;
+    for (let char of node.text) SPACE2.test(char) || count++;
+    return total += count, node.marks.some((mark) => mark.type.name === AI_MARK) && (ai += count), !1;
+  });
+  let own = total ? Math.round((total - ai) / total * 100) : 100;
+  return ai && ai < total && (own = Math.min(99, Math.max(1, own))), { ai, total, own };
+}
+function stripAi(json) {
+  let { marks, content, ...rest } = json, kept = marks?.filter((mark) => mark.type !== AI_MARK);
+  return {
+    ...rest,
+    ...kept?.length ? { marks: kept } : {},
+    ...content ? { content: joinText(content.map(stripAi)) } : {}
+  };
+}
+function joinText(nodes) {
+  let out = [];
+  for (let node of nodes) {
+    let last = out[out.length - 1];
+    node.type === "text" && last?.type === "text" && JSON.stringify(last.marks ?? []) === JSON.stringify(node.marks ?? []) ? out[out.length - 1] = { ...last, text: (last.text ?? "") + node.text } : out.push(node);
+  }
+  return out;
+}
+
+// app/src/focus.ts
+var NEXT = {
+  off: "sentence",
+  sentence: "paragraph",
+  paragraph: "off"
+}, STOP = /[.!?؟…۔]/, CLOSE = /[»"”’'›)\]}]/, SPACE3 = /[^\S\n]/;
+function starts(text2) {
+  let found2 = [0];
+  for (let i = 0; i < text2.length; i++) {
+    if (text2[i] === `
+`) {
+      found2.push(i + 1);
+      continue;
+    }
+    if (!STOP.test(text2[i])) continue;
+    let j2 = i;
+    for (; j2 < text2.length && STOP.test(text2[j2]); ) j2++;
+    for (; j2 < text2.length && CLOSE.test(text2[j2]); ) j2++;
+    if (j2 === text2.length || !/\s/.test(text2[j2])) {
+      i = j2 - 1;
+      continue;
+    }
+    let k = j2;
+    for (; k < text2.length && SPACE3.test(text2[k]); ) k++;
+    k < text2.length && text2[k] !== `
+` && found2.push(k), i = k - 1;
+  }
+  return found2;
+}
+function sentenceRange(text2, offset) {
+  let at2 = Math.max(0, Math.min(offset, text2.length)), all = starts(text2), index = 0;
+  for (; index + 1 < all.length && all[index + 1] <= at2; ) index++;
+  let start2 = all[index], end = index + 1 < all.length ? all[index + 1] : text2.length;
+  for (; end > start2 && /\s/.test(text2[end - 1]); ) end--;
+  for (; start2 < end && /\s/.test(text2[start2]); ) start2++;
+  return start2 < end ? [start2, end] : [at2, at2];
+}
+function currentBlock(state) {
+  let { $head } = state.selection;
+  if ($head.depth === 0) return null;
+  let depth = $head.depth;
+  for (let d = $head.depth; d > 0; d--)
+    if ($head.node(d).isTextblock) {
+      depth = d;
+      break;
+    }
+  let parent = depth > 1 ? $head.node(depth - 1) : null;
+  parent && /item/i.test(parent.type.name) && depth--;
+  let from2 = $head.before(depth);
+  return { from: from2, to: from2 + $head.node(depth).nodeSize };
+}
+function currentSentence(state) {
+  let { $head } = state.selection, block = $head.parent;
+  if (!block.isTextblock) return null;
+  let text2 = block.textBetween(0, block.content.size, void 0, `
+`), [start2, end] = sentenceRange(text2, $head.parentOffset);
+  if (start2 === end) return null;
+  let base2 = $head.start();
+  return { from: base2 + start2, to: base2 + end };
+}
+function focusDecorations(state, mode) {
+  if (mode === "off") return DecorationSet.empty;
+  let attrs = { class: "is-current" };
+  if (mode === "paragraph") {
+    let block = currentBlock(state);
+    return block ? DecorationSet.create(state.doc, [
+      Decoration.node(block.from, block.to, attrs)
+    ]) : DecorationSet.empty;
+  }
+  let sentence = currentSentence(state);
+  return sentence ? DecorationSet.create(state.doc, [
+    Decoration.inline(sentence.from, sentence.to, attrs)
+  ]) : DecorationSet.empty;
+}
+var focusKey = new PluginKey("sarvFocus");
+function focusPlugin(initial = () => "off", changed = () => {
+}) {
+  return new Plugin({
+    key: focusKey,
+    state: {
+      init: (_, state) => {
+        let mode = initial();
+        return { mode, decorations: focusDecorations(state, mode) };
+      },
+      apply(tr2, value, _old, state) {
+        let mode = tr2.getMeta(focusKey) ?? value.mode;
+        return mode === "off" ? value.mode === "off" ? value : { mode, decorations: DecorationSet.empty } : mode === value.mode && !tr2.docChanged && !tr2.selectionSet ? value : { mode, decorations: focusDecorations(state, mode) };
+      }
+    },
+    view: () => ({
+      update(view, previous) {
+        let mode = focusModeOf(view.state), before = focusModeOf(previous);
+        mode !== before && queueMicrotask(() => changed(mode, before));
+      }
+    }),
+    props: {
+      decorations: (state) => focusKey.getState(state)?.decorations,
+      attributes: (state) => {
+        let mode = focusKey.getState(state)?.mode ?? "off";
+        return mode === "off" ? {} : { class: `focus-${mode}` };
+      }
+    }
+  });
+}
+function focusModeOf(state) {
+  return focusKey.getState(state)?.mode ?? "off";
+}
+var Focus2 = Extension.create({
+  name: "focusMode",
+  addOptions() {
+    return { mode: "off", onChange: () => {
+    }, canLeave: () => !0 };
+  },
+  addStorage() {
+    return { mode: this.options.mode };
+  },
+  addCommands() {
+    return {
+      setFocusMode: (mode) => ({ tr: tr2, dispatch }) => (dispatch && (tr2.setMeta(focusKey, mode).setMeta("addToHistory", !1), this.storage.mode = mode), !0),
+      cycleFocusMode: () => ({ commands, state }) => commands.setFocusMode(NEXT[focusModeOf(state)])
+    };
+  },
+  addKeyboardShortcuts() {
+    return {
+      "Mod-Shift-f": () => this.editor.commands.cycleFocusMode(),
+      Escape: () => focusModeOf(this.editor.state) !== "off" && this.options.canLeave() ? this.editor.commands.setFocusMode("off") : !1
+    };
+  },
+  addProseMirrorPlugins() {
+    return [
+      focusPlugin(
+        () => this.storage.mode,
+        (mode, previous) => this.options.onChange(mode, previous)
+      )
+    ];
+  }
+});
+
+// app/src/typewriter.ts
+var TYPEWRITER_LINE = 0.45, TYPING_WINDOW = 400, key3 = new PluginKey("sarvTypewriter");
+function scroller(dom) {
+  for (let node = dom.parentElement; node; node = node.parentElement) {
+    let { overflowY } = getComputedStyle(node);
+    if (/(auto|scroll)/.test(overflowY)) return node;
+  }
+  return document.scrollingElement ?? document.body;
+}
+function reducedMotion() {
+  return matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function typewriterDelta(caretTop, caretBottom, boxTop, boxHeight) {
+  return (caretTop + caretBottom) / 2 - (boxTop + boxHeight * TYPEWRITER_LINE);
+}
+var Scroller = class {
+  view = null;
+  enabled;
+  typedAt = -1 / 0;
+  pointer = !1;
+  /** The state just scrolled for, so ProseMirror's own scroll to the
+   * caret is skipped for it. */
+  scrolledFor = null;
+  found = null;
+  padding = "";
+  padded = !1;
+  resize = null;
+  listening = !1;
+  constructor(enabled) {
+    this.enabled = enabled;
+  }
+  release = () => {
+    this.pointer = !1;
+  };
+  /** Found once the editor is on the page; until then nothing scrolls. */
+  get box() {
+    let dom = this.view?.dom;
+    return !this.found && dom?.isConnected && (this.found = scroller(dom), this.padding = this.found.style.paddingBottom), this.found;
+  }
+  attach(view) {
+    this.view = view, this.listening || (this.listening = !0, addEventListener("pointerup", this.release), addEventListener("pointercancel", this.release));
+  }
+  /** Room under the text, so the last line can reach the caret line.
+   * True when it was just turned on. */
+  pad(on2 = this.enabled) {
+    let box = this.box;
+    if (on2 === this.padded || !box) return !1;
+    if (this.padded = on2, on2) {
+      let fit = () => {
+        box.style.paddingBottom = `${Math.round(box.clientHeight * (1 - TYPEWRITER_LINE))}px`;
+      };
+      fit(), typeof ResizeObserver < "u" && (this.resize = new ResizeObserver(fit), this.resize.observe(box));
+    } else
+      this.resize?.disconnect(), this.resize = null, box.style.paddingBottom = this.padding;
+    return on2;
+  }
+  /** Moves the page so the caret line sits at TYPEWRITER_LINE. */
+  center() {
+    let { view, box } = this;
+    if (!view || !box) return;
+    let caret;
+    try {
+      caret = view.coordsAtPos(view.state.selection.head);
+    } catch {
+      return;
+    }
+    let page = box === document.scrollingElement, top = page ? 0 : box.getBoundingClientRect().top, height = page ? innerHeight : box.clientHeight, delta = typewriterDelta(caret.top, caret.bottom, top, height);
+    Math.abs(delta) < 2 || (box.scrollBy({ top: delta, behavior: reducedMotion() ? "auto" : "smooth" }), this.scrolledFor = view.state);
+  }
+  update(view, previous) {
+    this.view = view;
+    let { state } = view;
+    if (this.pad()) return this.center();
+    !this.enabled || this.pointer || key3.getState(state) === key3.getState(previous) && (performance.now() - this.typedAt > TYPING_WINDOW || state.doc === previous.doc && state.selection.eq(previous.selection) || this.center());
+  }
+  destroy() {
+    removeEventListener("pointerup", this.release), removeEventListener("pointercancel", this.release), this.listening = !1, this.pad(!1);
+  }
+}, Typewriter = Extension.create({
+  name: "typewriter",
+  addOptions() {
+    return { enabled: !1, onChange: () => {
+    } };
+  },
+  addStorage() {
+    return { scroller: new Scroller(this.options.enabled) };
+  },
+  addCommands() {
+    return {
+      setTypewriter: (on2, quiet = !1) => ({ tr: tr2, dispatch }) => {
+        let { scroller: scroller2 } = this.storage;
+        return dispatch && on2 !== scroller2.enabled && (scroller2.enabled = on2, tr2.setMeta("addToHistory", !1), quiet || queueMicrotask(() => this.options.onChange(on2))), !0;
+      },
+      toggleTypewriter: () => ({ commands }) => commands.setTypewriter(!this.storage.scroller.enabled)
+    };
+  },
+  addKeyboardShortcuts() {
+    return {
+      "Mod-Shift-t": () => this.editor.commands.toggleTypewriter()
+    };
+  },
+  onDestroy() {
+    this.storage.scroller.destroy();
+  },
+  addProseMirrorPlugins() {
+    let { scroller: scroller2 } = this.storage, typed = () => (scroller2.typedAt = performance.now(), !1);
+    return [
+      new Plugin({
+        key: key3,
+        state: {
+          init: () => ({}),
+          apply: (_tr, token) => token
+        },
+        view(view) {
+          return scroller2.attach(view), {
+            update: (view2, previous) => scroller2.update(view2, previous)
+          };
+        },
+        props: {
+          // These run before ProseMirror handles the key, so Enter and
+          // Backspace count as typing by the time the view updates.
+          handleDOMEvents: {
+            keydown: typed,
+            beforeinput: typed,
+            compositionend: typed,
+            pointerdown: () => (scroller2.pointer = !0, scroller2.typedAt = -1 / 0, !1)
+          },
+          // Skip ProseMirror's jump to the caret when the page was just
+          // moved for it; any other scroll to the caret still happens.
+          handleScrollToSelection: (view) => scroller2.scrolledFor === view.state
+        }
+      })
+    ];
+  }
+});
+
+// app/src/reading-stats.ts
+var WORD2 = new RegExp("[\\p{L}\\p{N}](?:[\\p{L}\\p{M}\\p{N}\\u200c\\u200d_'\u2019-]|[.,\u066B\u066C/:](?=\\p{N}))*", "gu");
+function wordCount(text2) {
+  return text2.match(WORD2)?.length ?? 0;
+}
+function readingMinutes(words, wpm = 200) {
+  return words > 0 ? Math.ceil(words / wpm) : 0;
+}
+
 // app/src/main.ts
 setUiLanguage("fa");
 document.documentElement.lang = "fa";
@@ -18791,7 +21127,10 @@ function applyLook() {
   document.documentElement.dataset.theme = resolvedTheme(settings.theme), document.documentElement.style.setProperty(
     "--font",
     fontStack(settings.font)
-  );
+  ), document.documentElement.style.setProperty(
+    "--write-font",
+    fontStack(settings.font === DEFAULT_FONT ? "vazirmatn" : settings.font)
+  ), root.classList.toggle("show-ai", settings.showAi);
 }
 async function start() {
   settings = await getSettings(), applyLook(), matchMedia("(prefers-color-scheme: dark)").addEventListener(
@@ -18799,7 +21138,25 @@ async function start() {
     applyLook
   ), keepStorage(), showEditor();
 }
-var status = el("span", { className: "status", "aria-live": "polite" }), docTitle = el("span", { className: "doc-title" }), docList = el("nav", { className: "doc-list", "aria-label": "\u0646\u0648\u0634\u062A\u0647\u200C\u0647\u0627" }), panel = el("aside", { className: "panel", "aria-label": "\u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u0647\u0627" }), sheet = el("div", { className: "sheet-layer", hidden: !0 });
+var status = el("span", { className: "status", "aria-live": "polite" }), docTitle = el("span", { className: "doc-title" }), docList = el("nav", { className: "doc-list", "aria-label": "\u0646\u0648\u0634\u062A\u0647\u200C\u0647\u0627" }), panel = el("aside", { className: "panel", "aria-label": "\u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u0647\u0627" }), sheet = el("div", { className: "sheet-layer", hidden: !0 }), writeFooter = el("div", {
+  className: "write-footer",
+  "aria-live": "off"
+}), viewMenu = el("div", {
+  className: "view-menu",
+  role: "dialog",
+  "aria-label": t("view.menu"),
+  hidden: !0
+}), viewButton = iconButton("view", t("view.menu"), () => toggleViewMenu());
+viewButton.setAttribute("aria-expanded", "false");
+var openFile = el("input", {
+  type: "file",
+  accept: ".md,.markdown,.txt,text/markdown,text/plain",
+  hidden: !0
+});
+openFile.onchange = async () => {
+  let file = openFile.files?.[0];
+  openFile.value = "", file && await openTextFile(file);
+};
 function showEditor() {
   let sidebar = el(
     "div",
@@ -18809,7 +21166,9 @@ function showEditor() {
       { className: "sidebar-head" },
       el("img", { src: "brand/logo.svg", alt: "", className: "brand" }),
       el("strong", {}, "\u0633\u0631\u0648"),
-      iconButton("plus", "\u0646\u0648\u0634\u062A\u0647\u0654 \u062A\u0627\u0632\u0647", () => openDoc(createDoc()), "icon")
+      iconButton("open", t("file.openMarkdown"), () => openFile.click()),
+      iconButton("plus", "\u0646\u0648\u0634\u062A\u0647\u0654 \u062A\u0627\u0632\u0647", () => openDoc(createDoc()), "icon"),
+      openFile
     ),
     docList
   ), menu = iconButton(
@@ -18832,6 +21191,7 @@ function showEditor() {
       "div",
       { className: "actions" },
       mic,
+      viewButton,
       iconButton("sparkle", "\u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC \u0648 \u062A\u0631\u062C\u0645\u0647", () => openRewrite()),
       iconButton("download", "\u062E\u0631\u0648\u062C\u06CC", () => openExport()),
       iconButton("gear", "\u062A\u0646\u0638\u06CC\u0645\u0627\u062A", () => openSettings())
@@ -18849,13 +21209,121 @@ function showEditor() {
       header,
       toolbar,
       el("div", { className: "page" }, surface),
-      suggestionsToggle
+      // Before the toggle: the footer's background would cover it.
+      writeFooter,
+      suggestionsToggle,
+      // Outside the top bar, which focus mode dims.
+      viewMenu
     ),
     panel,
     sheet
   ), root.onclick = (event) => {
     event.target.closest(".sidebar a") && root.classList.remove("show-docs");
-  }, currentId = listDocs()[0]?.id ?? createDoc(), mountEditor(surface), openDoc(currentId);
+  }, root.onmousemove = () => {
+    root.classList.contains("typing") && (root.classList.remove("typing"), renderStats());
+  }, currentId = listDocs()[0]?.id ?? createDoc(), mountEditor(surface), settings.focusMode !== "off" && onFocusChange(settings.focusMode, "off"), openDoc(currentId);
+}
+function toggleViewMenu(open = viewMenu.hidden) {
+  viewMenu.hidden = !open, viewButton.setAttribute("aria-expanded", String(open)), open && (renderViewMenu(), viewMenu.querySelector("button, input")?.focus());
+}
+var outsideViewMenu = (target) => !viewMenu.contains(target) && !viewButton.contains(target);
+addEventListener("pointerdown", (event) => {
+  !viewMenu.hidden && outsideViewMenu(event.target) && toggleViewMenu(!1);
+});
+viewMenu.addEventListener("focusout", (event) => {
+  let next = event.relatedTarget;
+  next && outsideViewMenu(next) && toggleViewMenu(!1);
+});
+function renderViewMenu() {
+  if (!editor) return;
+  let mode = focusModeOf(editor.state), modes = el(
+    "div",
+    { className: "segmented", role: "group", "aria-label": t("view.focus") },
+    ...["off", "sentence", "paragraph"].map((each) => {
+      let button = el(
+        "button",
+        { type: "button", "aria-pressed": String(each === mode) },
+        t(`view.focus.${each}`)
+      );
+      return button.onclick = () => {
+        toggleViewMenu(!1), editor?.chain().focus().setFocusMode(each).run();
+      }, button;
+    })
+  ), toggle = (label, hint, checked, change) => {
+    let box = el("input", { type: "checkbox", checked });
+    return box.onchange = () => change(box.checked), el(
+      "label",
+      { className: "view-toggle" },
+      box,
+      el("span", {}, el("span", {}, label), el("small", {}, hint))
+    );
+  }, mod = /Mac|iP(hone|ad|od)/.test(navigator.platform) ? "\u2318" : "Ctrl", key4 = (letter) => el("kbd", { dir: "ltr" }, `${mod}+Shift+${letter}`);
+  viewMenu.replaceChildren(
+    el("h3", {}, t("view.focus")),
+    modes,
+    el("p", { className: "muted small" }, t("view.focus.hint")),
+    toggle(
+      t("view.typewriter"),
+      t("view.typewriter.hint"),
+      editor.storage.typewriter.scroller.enabled,
+      (on2) => editor?.commands.setTypewriter(on2)
+    ),
+    toggle(
+      t("view.showMarkdown"),
+      t("view.showMarkdown.hint"),
+      settings.showMarkdown,
+      (on2) => {
+        editor && setShowMarkdown(editor.view, on2), saveSetting({ showMarkdown: on2 });
+      }
+    ),
+    toggle(t("view.showAi"), t("view.showAi.hint"), settings.showAi, (on2) => {
+      root.classList.toggle("show-ai", on2), saveSetting({ showAi: on2 });
+    }),
+    ...isNative ? [] : [
+      el(
+        "p",
+        { className: "muted small shortcuts" },
+        `${t("view.focus")} `,
+        key4("F"),
+        `${t("stats.separator")}${t("view.typewriter")} `,
+        key4("T")
+      )
+    ]
+  );
+}
+var saving = Promise.resolve();
+function saveSetting(patch) {
+  return saving = saving.then(async () => {
+    settings = await updateSettings(patch);
+  }), saving;
+}
+var typewriterByFocus = !1;
+function onFocusChange(mode, previous) {
+  root.classList.toggle("focusing", mode !== "off"), root.classList.remove("show-docs", "show-panel"), settings.focusMode !== mode && saveSetting({ focusMode: mode }), viewMenu.hidden || renderViewMenu(), editor && (previous === "off" && settings.typewriterInFocus && !editor.storage.typewriter.scroller.enabled ? (typewriterByFocus = !0, editor.commands.setTypewriter(!0, !0)) : mode === "off" && typewriterByFocus && (typewriterByFocus = !1, editor.commands.setTypewriter(!1, !0)));
+}
+function renderStats() {
+  if (!editor) return;
+  let { doc: doc3 } = editor.state, words = wordCount(doc3.textBetween(0, doc3.content.size, `
+`, `
+`));
+  if (!words) {
+    writeFooter.textContent = "";
+    return;
+  }
+  let share = authorshipShare(doc3), parts = [
+    ["", t(words === 1 ? "stats.word" : "stats.words", { n: words })],
+    [
+      // Phones drop it to keep the footer on one line.
+      "stat-time",
+      // 200 words a minute, as reading-stats.ts counts.
+      words < 200 ? t("stats.underMinute") : t("stats.minutes", { n: readingMinutes(words) })
+    ]
+  ];
+  share.ai && parts.push(["", t("stats.own", { n: share.own })]), writeFooter.replaceChildren(
+    ...parts.map(
+      ([className, text2], index) => el("span", { className }, index ? t("stats.separator") + text2 : text2)
+    )
+  );
 }
 function renderDocList() {
   let docs = listDocs();
@@ -18957,7 +21425,7 @@ function updateFormatButtons() {
   for (let { node, active } of formatButtons)
     node.setAttribute("aria-pressed", String(active()));
 }
-var checkTimer, saveTimer, pendingMapping = null, checkRun = 0;
+var checkTimer, saveTimer, pendingMapping = null, checkRun = 0, typingTimer;
 function mountEditor(surface) {
   editor = new Editor({
     element: surface,
@@ -18967,8 +21435,23 @@ function mountEditor(surface) {
       Placeholder.configure({ placeholder: "\u0628\u0646\u0648\u06CC\u0633\u06CC\u062F \u06CC\u0627 \u0628\u0686\u0633\u0628\u0627\u0646\u06CC\u062F\u2026" }),
       CharacterCount,
       BlockDirection,
+      MarkdownMarks.configure({ show: settings.showMarkdown }),
+      AiText,
       Issues,
-      FixAsTyped
+      FixAsTyped,
+      Focus2.configure({
+        mode: settings.focusMode,
+        // Escape closes an open sheet or the view menu first.
+        canLeave: () => sheet.hidden && viewMenu.hidden,
+        onChange: (mode, previous) => onFocusChange(mode, previous)
+      }),
+      Typewriter.configure({
+        enabled: settings.typewriter,
+        // Only the writer's own changes; focus mode's are quiet.
+        onChange: (on2) => {
+          typewriterByFocus = !1, viewMenu.hidden || renderViewMenu(), saveSetting({ typewriter: on2 });
+        }
+      })
     ],
     editorProps: {
       attributes: {
@@ -18983,10 +21466,15 @@ function mountEditor(surface) {
           "[data-issue]"
         );
         return setActive(target?.dataset.issue ?? null, !!target), !1;
-      }
+      },
+      // Plain text that reads as Markdown comes in formatted; rich paste
+      // and other text paste as before.
+      handlePaste: (view, event) => pasteMarkdown(view, event)
     },
     onUpdate: () => {
-      scheduleCheck(), scheduleSave();
+      scheduleCheck(), scheduleSave(), root.classList.add("typing"), clearTimeout(typingTimer), typingTimer = setTimeout(() => {
+        root.classList.remove("typing"), renderStats();
+      }, 1200);
     },
     onTransaction: ({ transaction }) => {
       pendingMapping && transaction.docChanged && pendingMapping.appendMapping(transaction.mapping);
@@ -19007,7 +21495,7 @@ function openDoc(id) {
       doc: createDocument(content, editor.schema),
       plugins: editor.state.plugins
     })
-  ), loadedId = id, dirty = !1, ignored.clear(), renderDocList(), docTitle.textContent = listDocs().find((doc3) => doc3.id === id)?.title || "\u0628\u06CC\u200C\u0639\u0646\u0648\u0627\u0646", root.classList.remove("show-docs"), runCheck();
+  ), loadedId = id, dirty = !1, ignored.clear(), renderDocList(), docTitle.textContent = listDocs().find((doc3) => doc3.id === id)?.title || "\u0628\u06CC\u200C\u0639\u0646\u0648\u0627\u0646", root.classList.remove("show-docs"), renderStats(), runCheck();
 }
 var dirty = !1;
 function scheduleSave() {
@@ -19086,8 +21574,8 @@ async function runCheck() {
   }
 }
 var ignoreKey = (issue) => `${issue.ruleId}|${issue.original}`, filter = "all";
-function setActive(key3, reveal = !1) {
-  editor && (editor.view.dispatch(editor.state.tr.setMeta(issuesKey, { active: key3 })), key3 && reveal && (root.classList.add("show-panel"), panel.querySelector(`[data-key="${CSS.escape(key3)}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" })));
+function setActive(key4, reveal = !1) {
+  editor && (editor.view.dispatch(editor.state.tr.setMeta(issuesKey, { active: key4 })), key4 && reveal && (root.classList.add("show-panel"), panel.querySelector(`[data-key="${CSS.escape(key4)}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" })));
 }
 function apply2(issue, replacement) {
   if (!editor) return;
@@ -19238,7 +21726,7 @@ function closeSheet() {
 }
 var sheetClosed;
 addEventListener("keydown", (event) => {
-  event.key === "Escape" && event.isTrusted && !sheet.hidden && closeSheet();
+  event.key !== "Escape" || !event.isTrusted || (sheet.hidden ? viewMenu.hidden ? !event.defaultPrevented && editor && focusModeOf(editor.state) !== "off" && editor.commands.setFocusMode("off") : (toggleViewMenu(!1), viewButton.focus()) : closeSheet());
 });
 var TONES = [
   "improve",
@@ -19272,7 +21760,7 @@ function textOf(doc3, from2, to) {
   );
 }
 function openRewrite() {
-  editor && import("./chunks/byok-CBRDON5V.js").then(openRewriteWithKey, () => toast(STALE));
+  editor && import("./chunks/byok-KAKDGY56.js").then(openRewriteWithKey, () => toast(STALE));
 }
 var STALE = "\u0627\u06CC\u0646 \u0628\u062E\u0634 \u0628\u0627\u0632 \u0646\u0634\u062F\u061B \u0634\u0627\u06CC\u062F \xAB\u0633\u0631\u0648\xBB \u0628\u0647\u200C\u0631\u0648\u0632 \u0634\u062F\u0647 \u06CC\u0627 \u0627\u06CC\u0646\u062A\u0631\u0646\u062A \u0642\u0637\u0639 \u0627\u0633\u062A. \u0635\u0641\u062D\u0647 \u0631\u0627 \u062F\u0648\u0628\u0627\u0631\u0647 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F.";
 function openRewriteWithKey(byok) {
@@ -19299,13 +21787,13 @@ function openRewriteWithKey(byok) {
   }
   let label = byok.providerLabel(settings);
   rewriteSheet(async (request, signal) => {
-    let text = await byok.run(
+    let text2 = await byok.run(
       settings,
       request,
       signal
     );
-    return text === null ? null : { text, note: `\u0628\u0627 ${label}\u060C \u0628\u0627 \u06A9\u0644\u06CC\u062F \u062E\u0648\u062F\u062A\u0627\u0646` };
-  });
+    return text2 === null ? null : { text: text2, note: `\u0628\u0627 ${label}\u060C \u0628\u0627 \u06A9\u0644\u06CC\u062F \u062E\u0648\u062F\u062A\u0627\u0646` };
+  }, label);
 }
 function openRewriteShared(byok) {
   let ownKey = el("button", { type: "button" }, t("sharedAi.useOwnKey"));
@@ -19338,10 +21826,11 @@ function openRewriteShared(byok) {
       settings,
       request,
       signal
-    )
+    ),
+    "Claude (Sarv shared)"
   );
 }
-function rewriteSheet(send) {
+function rewriteSheet(send, by) {
   let range = selectedRange();
   if (!range.text.trim()) {
     toast("\u0645\u062A\u0646\u06CC \u0631\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F \u06CC\u0627 \u0645\u06A9\u0627\u0646\u200C\u0646\u0645\u0627 \u0631\u0627 \u062F\u0631 \u06CC\u06A9 \u0628\u0646\u062F \u0628\u06AF\u0630\u0627\u0631\u06CC\u062F.");
@@ -19404,12 +21893,14 @@ function rewriteSheet(send) {
     }
     let lines = (result.textContent ?? "").split(`
 `), words = (line) => line ? [{ type: "text", text: line }] : [], $from = state.doc.resolve(range.from), oneBlock = $from.parent.isTextblock && $from.sameParent(state.doc.resolve(range.to));
-    editor.chain().focus().insertContentAt(
+    insertAi(
+      editor,
       { from: range.from, to: range.to },
       oneBlock ? lines.flatMap(
         (line, index) => index ? [{ type: "hardBreak" }, ...words(line)] : words(line)
-      ) : lines.map((line) => ({ type: "paragraph", content: words(line) }))
-    ).run(), closeSheet();
+      ) : lines.map((line) => ({ type: "paragraph", content: words(line) })),
+      by
+    ), closeSheet();
   };
   let again = el("button", { type: "button" }, t("rewrite.anotherVersion"));
   again.onclick = () => lastRequest && run3(lastRequest);
@@ -19470,7 +21961,7 @@ async function startDictation(target) {
     cancel
   ), tick, showDraft, live = await speech.live(
     settings.englishInLatin,
-    ({ stable, text }) => showDraft?.(stable, text)
+    ({ stable, text: text2 }) => showDraft?.(stable, text2)
   ).catch(() => {
   }), active;
   try {
@@ -19514,23 +22005,23 @@ async function startDictation(target) {
     let audio = await active.stop();
     try {
       if (audio.length < 16e3 / 2) throw new Error("short");
-      let text;
+      let text2;
       try {
         if (!live) throw new Error("not live");
-        text = await live.stop();
+        text2 = await live.stop();
       } catch {
-        ({ text } = await speech.transcribe(audio, settings.englishInLatin));
+        ({ text: text2 } = await speech.transcribe(audio, settings.englishInLatin));
       }
-      if (!text) toast("\u0686\u06CC\u0632\u06CC \u0634\u0646\u06CC\u062F\u0647 \u0646\u0634\u062F.");
+      if (!text2) toast("\u0686\u06CC\u0632\u06CC \u0634\u0646\u06CC\u062F\u0647 \u0646\u0634\u062F.");
       else if (editor !== target || loadedId !== docId)
-        await navigator.clipboard?.writeText(text).catch(() => {
-        }), toast(`\u0646\u0648\u0634\u062A\u0647 \u0639\u0648\u0636 \u0634\u062F\u061B \u0645\u062A\u0646 \u062F\u0631 \u062D\u0627\u0641\u0638\u0647\u0654 \u0645\u0648\u0642\u062A \u0627\u0633\u062A: ${text}`, 9e3);
+        await navigator.clipboard?.writeText(text2).catch(() => {
+        }), toast(`\u0646\u0648\u0634\u062A\u0647 \u0639\u0648\u0636 \u0634\u062F\u061B \u0645\u062A\u0646 \u062F\u0631 \u062D\u0627\u0641\u0638\u0647\u0654 \u0645\u0648\u0642\u062A \u0627\u0633\u062A: ${text2}`, 9e3);
       else {
-        let size = target.state.doc.content.size, at = { from: Math.min(from2, size), to: Math.min(to, size) }, before = target.state.doc.textBetween(
-          Math.max(0, at.from - 1),
-          at.from
-        ), spaced = before && !/\s/.test(before) ? ` ${text}` : text;
-        target.chain().focus().insertContentAt(at, spaced).run();
+        let size = target.state.doc.content.size, at2 = { from: Math.min(from2, size), to: Math.min(to, size) }, before = target.state.doc.textBetween(
+          Math.max(0, at2.from - 1),
+          at2.from
+        ), spaced = before && !/\s/.test(before) ? ` ${text2}` : text2;
+        target.chain().focus().insertContentAt(at2, spaced).run();
       }
     } catch (error) {
       toast(
@@ -19577,7 +22068,7 @@ function offerModel() {
 }
 function openExport() {
   if (!editor) return;
-  let json = editor.getJSON(), title = titleOf(editor.getText({ blockSeparator: `
+  let json = stripAi(editor.getJSON()), title = titleOf(editor.getText({ blockSeparator: `
 ` })), option = (label, hint, run3) => {
     let button = el(
       "button",
@@ -19634,7 +22125,7 @@ function select(label, value, options, change) {
     "select",
     {},
     ...options.map(
-      ([key3, text]) => el("option", { value: key3, selected: key3 === value }, text)
+      ([key4, text2]) => el("option", { value: key4, selected: key4 === value }, text2)
     )
   );
   return node.onchange = () => change(node.value), el("label", { className: "field" }, el("span", {}, label), node);
@@ -19689,16 +22180,10 @@ async function openSettings(section) {
     let file = restore.files?.[0];
     if (file)
       try {
-        let text = await file.text();
-        if (file.name.endsWith(".json"))
-          toast(
-            `${importAll(JSON.parse(text)).toLocaleString("fa-IR")} \u0646\u0648\u0634\u062A\u0647 \u0622\u0645\u062F.`
-          );
-        else {
-          let id = createDoc(textToDoc(text), titleOf(text));
-          closeSheet(), openDoc(id);
-        }
-        renderDocList();
+        let text2 = await file.text();
+        file.name.endsWith(".json") ? toast(
+          `${importAll(JSON.parse(text2)).toLocaleString("fa-IR")} \u0646\u0648\u0634\u062A\u0647 \u0622\u0645\u062F.`
+        ) : (closeSheet(), await openTextFile(file)), renderDocList();
       } catch {
         toast("\u0627\u06CC\u0646 \u0641\u0627\u06CC\u0644 \u062E\u0648\u0627\u0646\u062F\u0647 \u0646\u0634\u062F.");
       }
@@ -19707,7 +22192,7 @@ async function openSettings(section) {
   {
     let byok;
     try {
-      byok = await import("./chunks/byok-CBRDON5V.js");
+      byok = await import("./chunks/byok-KAKDGY56.js");
     } catch {
       toast(STALE);
       return;
@@ -19744,6 +22229,18 @@ async function openSettings(section) {
       ],
       (theme) => save({ theme })
     ),
+    (() => {
+      let box = el("input", {
+        type: "checkbox",
+        checked: settings.typewriterInFocus
+      });
+      return box.onchange = () => save({ typewriterInFocus: box.checked }), el(
+        "label",
+        { className: "checks" },
+        box,
+        t("settings.typewriterInFocus")
+      );
+    })(),
     el("h3", {}, "\u0628\u0631\u0631\u0633\u06CC \u0645\u062A\u0646"),
     select(
       "\u0633\u0628\u06A9 \u0646\u0648\u0634\u062A\u0646",
@@ -19813,10 +22310,19 @@ async function openSettings(section) {
     )
   ), section && document.getElementById(section)?.scrollIntoView({ block: "start" });
 }
-function textToDoc(text) {
+async function openTextFile(file) {
+  try {
+    let text2 = await file.text(), content = /\.(md|markdown)$/i.test(file.name) || looksLikeMarkdown(text2) ? parseMarkdown(text2) : textToDoc(text2), doc3 = createDocument(content, editor.schema), plain = doc3.textBetween(0, doc3.content.size, `
+`);
+    openDoc(createDoc(content, titleOf(plain)));
+  } catch {
+    toast("\u0627\u06CC\u0646 \u0641\u0627\u06CC\u0644 \u062E\u0648\u0627\u0646\u062F\u0647 \u0646\u0634\u062F.");
+  }
+}
+function textToDoc(text2) {
   return {
     type: "doc",
-    content: text.replace(/\r\n?/g, `
+    content: text2.replace(/\r\n?/g, `
 `).split(/\n{2,}/).map((block) => {
       let heading = /^(#{1,4})\s+(.*)$/.exec(block.trim());
       return heading ? {

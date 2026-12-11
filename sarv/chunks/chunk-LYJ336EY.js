@@ -833,7 +833,28 @@ var pages = defineMessages(
     "sharedAi.region": "AI services do not permit use from Iran, so Sarv's shared Claude is not available there. Checking, dictation and export still work.",
     "sharedAi.failed": "That did not work. Try again.",
     "sharedAi.orTurnOn": "Or turn on Sarv's shared Claude in settings.",
-    "sharedAi.ownKeyNote": "With your own API key, the text you send goes from your browser straight to the service you choose here, under that service's terms; it does not pass through baaqcheh's server."
+    "sharedAi.ownKeyNote": "With your own API key, the text you send goes from your browser straight to the service you choose here, under that service's terms; it does not pass through baaqcheh's server.",
+    // The web editor, after iA Writer (app/src/main.ts)
+    "view.menu": "View",
+    "view.focus": "Focus",
+    "view.focus.off": "Off",
+    "view.focus.sentence": "Sentence",
+    "view.focus.paragraph": "Paragraph",
+    "view.focus.hint": "Press Esc to leave focus",
+    "view.typewriter": "Typewriter scrolling",
+    "view.typewriter.hint": "The line you write stays in the middle of the page",
+    "view.showMarkdown": "Show Markdown marks",
+    "view.showMarkdown.hint": "Marks like ## and ** show faintly beside the text.",
+    "view.showAi": "Show AI-written text",
+    "view.showAi.hint": "Text from rewriting and translation shows in a softer ink until you change it.",
+    "settings.typewriterInFocus": "Turn on typewriter scrolling in focus mode",
+    "stats.word": "{n} word",
+    "stats.words": "{n} words",
+    "stats.minutes": "{n} min read",
+    "stats.underMinute": "under a minute",
+    "stats.own": "{n}% your own",
+    "stats.separator": " \xB7 ",
+    "file.openMarkdown": "Open a Markdown file"
   },
   {
     // Shared between pages
@@ -1056,7 +1077,29 @@ var pages = defineMessages(
     "sharedAi.region": "\u0633\u0631\u0648\u06CC\u0633\u200C\u0647\u0627\u06CC \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u0627\u0632 \u0627\u06CC\u0631\u0627\u0646 \u0631\u0627 \u0645\u062C\u0627\u0632 \u0646\u0645\u06CC\u200C\u062F\u0627\u0646\u0646\u062F\u060C \u067E\u0633 Claude \u0645\u0634\u062A\u0631\u06A9 \xAB\u0633\u0631\u0648\xBB \u062F\u0631 \u0627\u06CC\u0631\u0627\u0646 \u062F\u0631 \u062F\u0633\u062A\u0631\u0633 \u0646\u06CC\u0633\u062A. \u0628\u0631\u0631\u0633\u06CC \u0645\u062A\u0646\u060C \u0646\u0648\u0634\u062A\u0646 \u0628\u0627 \u0635\u062F\u0627 \u0648 \u062E\u0631\u0648\u062C\u06CC \u06AF\u0631\u0641\u062A\u0646 \u06A9\u0627\u0631 \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F.",
     "sharedAi.failed": "\u06A9\u0627\u0631 \u0627\u0646\u062C\u0627\u0645 \u0646\u0634\u062F. \u062F\u0648\u0628\u0627\u0631\u0647 \u0627\u0645\u062A\u062D\u0627\u0646 \u06A9\u0646\u06CC\u062F.",
     "sharedAi.orTurnOn": "\u06CC\u0627 Claude \u0645\u0634\u062A\u0631\u06A9 \xAB\u0633\u0631\u0648\xBB \u0631\u0627 \u062F\u0631 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A \u0631\u0648\u0634\u0646 \u06A9\u0646\u06CC\u062F.",
-    "sharedAi.ownKeyNote": "\u0628\u0627 \u06A9\u0644\u06CC\u062F API \u062E\u0648\u062F\u062A\u0627\u0646\u060C \u0645\u062A\u0646\u06CC \u06A9\u0647 \u0645\u06CC\u200C\u0641\u0631\u0633\u062A\u06CC\u062F \u0627\u0632 \u0645\u0631\u0648\u0631\u06AF\u0631 \u0634\u0645\u0627 \u0645\u0633\u062A\u0642\u06CC\u0645 \u0628\u0647 \u0633\u0631\u0648\u06CC\u0633\u06CC \u0645\u06CC\u200C\u0631\u0648\u062F \u06A9\u0647 \u0627\u06CC\u0646\u200C\u062C\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F \u0648 \u062A\u0627\u0628\u0639 \u0634\u0631\u0627\u06CC\u0637 \u0647\u0645\u0627\u0646 \u0633\u0631\u0648\u06CC\u0633 \u0627\u0633\u062A\u061B \u062F\u0631 \u0627\u06CC\u0646 \u062D\u0627\u0644\u062A \u0645\u062A\u0646 \u0627\u0632 \u0633\u0631\u0648\u0631 \xAB\u0628\u0627\u063A\u0686\u0647\xBB \u0646\u0645\u06CC\u200C\u06AF\u0630\u0631\u062F."
+    "sharedAi.ownKeyNote": "\u0628\u0627 \u06A9\u0644\u06CC\u062F API \u062E\u0648\u062F\u062A\u0627\u0646\u060C \u0645\u062A\u0646\u06CC \u06A9\u0647 \u0645\u06CC\u200C\u0641\u0631\u0633\u062A\u06CC\u062F \u0627\u0632 \u0645\u0631\u0648\u0631\u06AF\u0631 \u0634\u0645\u0627 \u0645\u0633\u062A\u0642\u06CC\u0645 \u0628\u0647 \u0633\u0631\u0648\u06CC\u0633\u06CC \u0645\u06CC\u200C\u0631\u0648\u062F \u06A9\u0647 \u0627\u06CC\u0646\u200C\u062C\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F \u0648 \u062A\u0627\u0628\u0639 \u0634\u0631\u0627\u06CC\u0637 \u0647\u0645\u0627\u0646 \u0633\u0631\u0648\u06CC\u0633 \u0627\u0633\u062A\u061B \u062F\u0631 \u0627\u06CC\u0646 \u062D\u0627\u0644\u062A \u0645\u062A\u0646 \u0627\u0632 \u0633\u0631\u0648\u0631 \xAB\u0628\u0627\u063A\u0686\u0647\xBB \u0646\u0645\u06CC\u200C\u06AF\u0630\u0631\u062F.",
+    // The web editor, after iA Writer (app/src/main.ts)
+    "view.menu": "\u0646\u0645\u0627\u06CC\u0634",
+    "view.focus": "\u062A\u0645\u0631\u06A9\u0632",
+    "view.focus.off": "\u062E\u0627\u0645\u0648\u0634",
+    "view.focus.sentence": "\u062C\u0645\u0644\u0647",
+    "view.focus.paragraph": "\u0628\u0646\u062F",
+    "view.focus.hint": "\u0628\u0631\u0627\u06CC \u0628\u06CC\u0631\u0648\u0646 \u0622\u0645\u062F\u0646 \u0627\u0632 \u062A\u0645\u0631\u06A9\u0632 Esc \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F",
+    "view.typewriter": "\u0645\u0627\u0634\u06CC\u0646 \u062A\u062D\u0631\u06CC\u0631",
+    "view.typewriter.hint": "\u0633\u0637\u0631\u06CC \u06A9\u0647 \u0645\u06CC\u200C\u0646\u0648\u06CC\u0633\u06CC\u062F \u062F\u0631 \u0645\u06CC\u0627\u0646\u0647\u0654 \u0635\u0641\u062D\u0647 \u0645\u06CC\u200C\u0645\u0627\u0646\u062F",
+    "view.showMarkdown": "\u0646\u0645\u0627\u06CC\u0634 \u0646\u0634\u0627\u0646\u0647\u200C\u0647\u0627\u06CC \u0645\u0627\u0631\u06A9\u200C\u062F\u0627\u0648\u0646",
+    "view.showMarkdown.hint": "\u0646\u0634\u0627\u0646\u0647\u200C\u0647\u0627\u06CC\u06CC \u0645\u062B\u0644 ## \u0648 ** \u06A9\u0645\u200C\u0631\u0646\u06AF \u06A9\u0646\u0627\u0631 \u0645\u062A\u0646 \u062F\u06CC\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F.",
+    "view.showAi": "\u0646\u0645\u0627\u06CC\u0634 \u0646\u0648\u0634\u062A\u0647\u0654 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC",
+    "view.showAi.hint": "\u0645\u062A\u0646\u0650 \u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC \u0648 \u062A\u0631\u062C\u0645\u0647 \u06A9\u0645\u200C\u0631\u0646\u06AF\u200C\u062A\u0631 \u062F\u06CC\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F \u062A\u0627 \u0648\u0642\u062A\u06CC \u062A\u063A\u06CC\u06CC\u0631\u0634 \u0646\u062F\u0627\u062F\u0647\u200C\u0627\u06CC\u062F.",
+    "settings.typewriterInFocus": "\u062F\u0631 \u062D\u0627\u0644\u062A \u062A\u0645\u0631\u06A9\u0632\u060C \u0645\u0627\u0634\u06CC\u0646 \u062A\u062D\u0631\u06CC\u0631 \u0647\u0645 \u0631\u0648\u0634\u0646 \u0634\u0648\u062F",
+    "stats.word": "{n} \u0648\u0627\u0698\u0647",
+    "stats.words": "{n} \u0648\u0627\u0698\u0647",
+    "stats.minutes": "{n} \u062F\u0642\u06CC\u0642\u0647 \u0645\u0637\u0627\u0644\u0639\u0647",
+    "stats.underMinute": "\u06A9\u0645\u062A\u0631 \u0627\u0632 \u06CC\u06A9 \u062F\u0642\u06CC\u0642\u0647",
+    "stats.own": "{n}\u066A \u0646\u0648\u0634\u062A\u0647\u0654 \u062E\u0648\u062F\u062A\u0627\u0646",
+    // Not «·»: beside Persian digits it reads as a zero («۰»).
+    "stats.separator": "\u060C ",
+    "file.openMarkdown": "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0641\u0627\u06CC\u0644 \u0645\u0627\u0631\u06A9\u200C\u062F\u0627\u0648\u0646"
   }
 );
 
@@ -1126,6 +1169,10 @@ var ICONS = {
   sparkle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7Z"/></svg>',
   trash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
   check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg>',
+  // The view menu: focus, typewriter, Markdown marks, AI text.
+  view: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  // Open a file as a new document.
+  open: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M12 17v-6m0 0-2.5 2.5M12 11l2.5 2.5"/></svg>',
   close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   // Drawn for right-to-left text: bullets and numbers sit on the right.
   list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h11M4 12h11M4 17.5h11"/><circle cx="19.5" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="19.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="19.5" cy="17.5" r="1.3" fill="currentColor" stroke="none"/></svg>',
