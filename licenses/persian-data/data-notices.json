@@ -1,0 +1,14 @@
+{
+  "version": "0.2.8",
+  "upstream_commit": "622328535865050c077ccb64cabb5fad77038bc4",
+  "languages": {
+    "fa": {
+      "pack": {
+        "file": "packs/fa.pack.gz",
+        "bytes": 338405,
+        "sha256": "d300c27db1677168f7b73f93c260743ef8b236d11f25aa7ec291503cd744d2ca"
+      }
+    }
+  },
+  "notices": []
+}
