@@ -854,7 +854,33 @@ var pages = defineMessages(
     "stats.underMinute": "under a minute",
     "stats.own": "{n}% your own",
     "stats.separator": " \xB7 ",
-    "file.openMarkdown": "Open a Markdown file"
+    "file.openMarkdown": "Open a Markdown file",
+    "view.aiInk": "AI ink",
+    "view.aiInk.spectrum": "Spectrum",
+    "view.aiInk.soft": "Soft",
+    "rewrite.showChanges": "Show changes",
+    "rewrite.changed": "{n}% new",
+    "preview.title": "PDF preview",
+    "preview.open": "PDF preview",
+    "preview.close": "Close the preview",
+    "preview.save": "Save PDF",
+    "preview.page": "Page",
+    "preview.pages": "{n} pages",
+    "preview.pageOf": "Page {n} of {total}",
+    "preview.size": "Paper",
+    "preview.margin": "Margins",
+    "preview.margin.narrow": "Narrow",
+    "preview.margin.normal": "Normal",
+    "preview.margin.wide": "Wide",
+    "preview.font": "Typeface",
+    "preview.font.same": "As in the editor",
+    "preview.textSize": "Size",
+    "preview.points": "{n} pt",
+    "preview.leading": "Line spacing",
+    "preview.justify": "Justified",
+    "preview.header": "Title atop pages",
+    "preview.numbers": "Page numbers",
+    "preview.saveHint": "In the print window, choose \xABSave as PDF\xBB."
   },
   {
     // Shared between pages
@@ -1099,7 +1125,33 @@ var pages = defineMessages(
     "stats.own": "{n}\u066A \u0646\u0648\u0634\u062A\u0647\u0654 \u062E\u0648\u062F\u062A\u0627\u0646",
     // Not «·»: beside Persian digits it reads as a zero («۰»).
     "stats.separator": "\u060C ",
-    "file.openMarkdown": "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0641\u0627\u06CC\u0644 \u0645\u0627\u0631\u06A9\u200C\u062F\u0627\u0648\u0646"
+    "file.openMarkdown": "\u0628\u0627\u0632 \u06A9\u0631\u062F\u0646 \u0641\u0627\u06CC\u0644 \u0645\u0627\u0631\u06A9\u200C\u062F\u0627\u0648\u0646",
+    "view.aiInk": "\u0631\u0646\u06AF \u0646\u0648\u0634\u062A\u0647\u0654 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC",
+    "view.aiInk.spectrum": "\u0637\u06CC\u0641",
+    "view.aiInk.soft": "\u06A9\u0645\u200C\u0631\u0646\u06AF",
+    "rewrite.showChanges": "\u0646\u0645\u0627\u06CC\u0634 \u062A\u063A\u06CC\u06CC\u0631\u0647\u0627",
+    "rewrite.changed": "{n}\u066A \u062A\u0627\u0632\u0647",
+    "preview.title": "\u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 PDF",
+    "preview.open": "\u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 PDF",
+    "preview.close": "\u0628\u0633\u062A\u0646 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634",
+    "preview.save": "\u0630\u062E\u06CC\u0631\u0647\u0654 PDF",
+    "preview.page": "\u0635\u0641\u062D\u0647",
+    "preview.pages": "{n} \u0635\u0641\u062D\u0647",
+    "preview.pageOf": "\u0635\u0641\u062D\u0647\u0654 {n} \u0627\u0632 {total}",
+    "preview.size": "\u06A9\u0627\u063A\u0630",
+    "preview.margin": "\u062D\u0627\u0634\u06CC\u0647",
+    "preview.margin.narrow": "\u0628\u0627\u0631\u06CC\u06A9",
+    "preview.margin.normal": "\u0645\u0639\u0645\u0648\u0644\u06CC",
+    "preview.margin.wide": "\u067E\u0647\u0646",
+    "preview.font": "\u0642\u0644\u0645",
+    "preview.font.same": "\u0647\u0645\u0627\u0646 \u0642\u0644\u0645 \u0648\u06CC\u0631\u0627\u06CC\u0634\u06AF\u0631",
+    "preview.textSize": "\u0627\u0646\u062F\u0627\u0632\u0647",
+    "preview.points": "{n} \u067E\u0648\u06CC\u0646\u062A",
+    "preview.leading": "\u0641\u0627\u0635\u0644\u0647\u0654 \u0633\u0637\u0631\u0647\u0627",
+    "preview.justify": "\u062A\u0631\u0627\u0632 \u062F\u0648\u0637\u0631\u0641\u0647",
+    "preview.header": "\u0639\u0646\u0648\u0627\u0646 \u0628\u0627\u0644\u0627\u06CC \u0635\u0641\u062D\u0647\u200C\u0647\u0627",
+    "preview.numbers": "\u0634\u0645\u0627\u0631\u0647\u0654 \u0635\u0641\u062D\u0647",
+    "preview.saveHint": "\u062F\u0631 \u067E\u0646\u062C\u0631\u0647\u0654 \u0686\u0627\u067E\u060C \xAB\u0630\u062E\u06CC\u0631\u0647 \u0628\u0647\u200C\u0635\u0648\u0631\u062A PDF\xBB \u0631\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F."
   }
 );
 
@@ -1173,6 +1225,8 @@ var ICONS = {
   view: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
   // Open a file as a new document.
   open: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M12 17v-6m0 0-2.5 2.5M12 11l2.5 2.5"/></svg>',
+  // The PDF preview: a page with its lines, and a second behind it.
+  page: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M16 3v4h4M9.5 11h7M9.5 14h7M9.5 17h4"/><path d="M6 6.5H5a2 2 0 0 0-2 2V20a2 2 0 0 0 2 2h9"/></svg>',
   close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   // Drawn for right-to-left text: bullets and numbers sit on the right.
   list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h11M4 12h11M4 17.5h11"/><circle cx="19.5" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="19.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="19.5" cy="17.5" r="1.3" fill="currentColor" stroke="none"/></svg>',

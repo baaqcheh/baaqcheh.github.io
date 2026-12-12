@@ -5,7 +5,7 @@ import {
   setUiLanguage,
   t,
   toast
-} from "./chunks/chunk-LYJ336EY.js";
+} from "./chunks/chunk-J3PN2ENE.js";
 import "./chunks/chunk-5J3HIRIZ.js";
 
 // node_modules/@tiptap/core/dist/rolldown-runtime-D7D4PA-g.js
@@ -15096,12 +15096,12 @@ function init$2(customSchemes = []) {
   };
 }
 function run$12(start2, str) {
-  let iterable = stringToArray(str.replace(/[A-Z]/g, (c) => c.toLowerCase())), charCount = iterable.length, tokens = [], cursor = 0, charCursor = 0;
+  let iterable = stringToArray(str.replace(/[A-Z]/g, (c) => c.toLowerCase())), charCount = iterable.length, tokens2 = [], cursor = 0, charCursor = 0;
   for (; charCursor < charCount; ) {
     let state = start2, nextState = null, tokenLength = 0, latestAccepting = null, sinceAccepts = -1, charsSinceAccepts = -1;
     for (; charCursor < charCount && (nextState = state.go(iterable[charCursor])); )
       state = nextState, state.accepts() ? (sinceAccepts = 0, charsSinceAccepts = 0, latestAccepting = state) : sinceAccepts >= 0 && (sinceAccepts += iterable[charCursor].length, charsSinceAccepts++), tokenLength += iterable[charCursor].length, cursor += iterable[charCursor].length, charCursor++;
-    cursor -= sinceAccepts, charCursor -= charsSinceAccepts, tokenLength -= sinceAccepts, tokens.push({
+    cursor -= sinceAccepts, charCursor -= charsSinceAccepts, tokenLength -= sinceAccepts, tokens2.push({
       t: latestAccepting.t,
       // token type/name
       v: str.slice(cursor - tokenLength, cursor),
@@ -15112,7 +15112,7 @@ function run$12(start2, str) {
       // end index (excluding)
     });
   }
-  return tokens;
+  return tokens2;
 }
 function stringToArray(str) {
   let result = [], len = str.length, index = 0;
@@ -15254,8 +15254,8 @@ Options.prototype = {
 function noop(val) {
   return val;
 }
-function MultiToken(value, tokens) {
-  this.t = "token", this.v = value, this.tk = tokens;
+function MultiToken(value, tokens2) {
+  this.t = "token", this.v = value, this.tk = tokens2;
 }
 MultiToken.prototype = {
   isLink: !1,
@@ -15363,8 +15363,8 @@ MultiToken.prototype = {
 };
 function createTokenClass(type, props) {
   class Token extends MultiToken {
-    constructor(value, tokens) {
-      super(value, tokens), this.t = type;
+    constructor(value, tokens2) {
+      super(value, tokens2), this.t = type;
     }
   }
   for (let p in props)
@@ -15393,8 +15393,8 @@ var Email = createTokenClass("email", {
    * @return {boolean}
    */
   hasProtocol() {
-    let tokens = this.tk;
-    return tokens.length >= 2 && tokens[0].t !== LOCALHOST && tokens[1].t === COLON;
+    let tokens2 = this.tk;
+    return tokens2.length >= 2 && tokens2[0].t !== LOCALHOST && tokens2[1].t === COLON;
   }
 });
 var makeState = (arg) => new State(arg);
@@ -15458,13 +15458,13 @@ function init$1({
     tokens: tk
   };
 }
-function run2(start2, input, tokens) {
-  let len = tokens.length, cursor = 0, multis = [], textTokens = [], dead = [];
+function run2(start2, input, tokens2) {
+  let len = tokens2.length, cursor = 0, multis = [], textTokens = [], dead = [];
   for (; cursor < len; ) {
     let state = start2, secondState = null, nextState = null, multiLength = 0, latestAccepting = null, sinceAccepts = -1, visited = [];
-    for (; cursor < len && !(secondState = state.go(tokens[cursor].t)); )
-      textTokens.push(tokens[cursor++]);
-    for (; cursor < len && (nextState = secondState || state.go(tokens[cursor].t)); )
+    for (; cursor < len && !(secondState = state.go(tokens2[cursor].t)); )
+      textTokens.push(tokens2[cursor++]);
+    for (; cursor < len && (nextState = secondState || state.go(tokens2[cursor].t)); )
       if (secondState = null, state = nextState, cursor++, multiLength++, state.accepts())
         sinceAccepts = 0, latestAccepting = state, visited = [];
       else if (sinceAccepts >= 0 && sinceAccepts++, visited.push(state), dead[cursor] && dead[cursor].has(state))
@@ -15472,18 +15472,18 @@ function run2(start2, input, tokens) {
     for (let k = 0, pos = cursor - visited.length + 1; k < visited.length; k++, pos++)
       (dead[pos] || (dead[pos] = /* @__PURE__ */ new Set())).add(visited[k]);
     if (sinceAccepts < 0)
-      cursor -= multiLength, cursor < len && (textTokens.push(tokens[cursor]), cursor++);
+      cursor -= multiLength, cursor < len && (textTokens.push(tokens2[cursor]), cursor++);
     else {
       textTokens.length > 0 && (multis.push(initMultiToken(Text, input, textTokens)), textTokens = []), cursor -= sinceAccepts, multiLength -= sinceAccepts;
-      let Multi = latestAccepting.t, subtokens = tokens.slice(cursor - multiLength, cursor);
+      let Multi = latestAccepting.t, subtokens = tokens2.slice(cursor - multiLength, cursor);
       multis.push(initMultiToken(Multi, input, subtokens));
     }
   }
   return textTokens.length > 0 && multis.push(initMultiToken(Text, input, textTokens)), multis;
 }
-function initMultiToken(Multi, input, tokens) {
-  let startIdx = tokens[0].s, endIdx = tokens[tokens.length - 1].e, value = input.slice(startIdx, endIdx);
-  return new Multi(value, tokens);
+function initMultiToken(Multi, input, tokens2) {
+  let startIdx = tokens2[0].s, endIdx = tokens2[tokens2.length - 1].e, value = input.slice(startIdx, endIdx);
+  return new Multi(value, tokens2);
 }
 var warn = typeof console < "u" && console && console.warn || (() => {
 }), warnAdvice = "until manual call of linkify.init(). Register all schemes and plugins before invoking linkify the first time.", INIT = {
@@ -15529,9 +15529,9 @@ function find(str, type = null, opts = null) {
       throw Error(`linkifyjs: Invalid link type ${type}; must be a string`);
     opts = type, type = null;
   }
-  let options = new Options(opts), tokens = tokenize(str), filtered = [];
-  for (let i = 0; i < tokens.length; i++) {
-    let token = tokens[i];
+  let options = new Options(opts), tokens2 = tokenize(str), filtered = [];
+  for (let i = 0; i < tokens2.length; i++) {
+    let token = tokens2[i];
     token.isLink && (!type || token.t === type) && options.check(token) && filtered.push(token.toFormattedObject(options));
   }
   return filtered;
@@ -15552,8 +15552,8 @@ function unlinkTrailingWhitespace(tr2, range, type) {
   let storedMarks = tr2.storedMarks;
   tr2.removeMark(whitespaceFrom, range.to, type), tr2.setStoredMarks(storedMarks), tr2.selection.empty && tr2.selection.from === range.to && tr2.removeStoredMark(type);
 }
-function isValidLinkStructure(tokens) {
-  return tokens.length === 1 ? tokens[0].isLink : tokens.length === 3 && tokens[1].isLink ? ["()", "[]"].includes(tokens[0].value + tokens[2].value) : !1;
+function isValidLinkStructure(tokens2) {
+  return tokens2.length === 1 ? tokens2[0].isLink : tokens2.length === 3 && tokens2[1].isLink ? ["()", "[]"].includes(tokens2[0].value + tokens2[2].value) : !1;
 }
 function autolink(options) {
   return new Plugin({
@@ -16491,8 +16491,8 @@ function buildNestedStructure(items, baseIndent, lexer) {
     let item = items[currentIndex];
     if (item.indent === baseIndent) {
       let { paragraphLines, blockLines } = splitItemContent(item.contentLines), mainText = paragraphLines.join(`
-`).trim(), tokens = [];
-      mainText && tokens.push({
+`).trim(), tokens2 = [];
+      mainText && tokens2.push({
         type: "paragraph",
         raw: mainText,
         tokens: lexer.inlineTokens(mainText)
@@ -16501,14 +16501,14 @@ function buildNestedStructure(items, baseIndent, lexer) {
 `).trim();
       if (additionalContent) {
         let blockTokens = lexer.blockTokens(additionalContent);
-        tokens.push(...blockTokens);
+        tokens2.push(...blockTokens);
       }
       let lookAheadIndex = currentIndex + 1, nestedItems = [];
       for (; lookAheadIndex < items.length && items[lookAheadIndex].indent > baseIndent; )
         nestedItems.push(items[lookAheadIndex]), lookAheadIndex += 1;
       if (nestedItems.length > 0) {
         let nestedListItems = buildNestedStructure(nestedItems, Math.min(...nestedItems.map((nestedItem) => nestedItem.indent)), lexer);
-        tokens.push({
+        tokens2.push({
           type: "list",
           ordered: !0,
           start: nestedItems[0].number,
@@ -16521,7 +16521,7 @@ function buildNestedStructure(items, baseIndent, lexer) {
       result.push({
         type: "list_item",
         raw: item.raw,
-        tokens
+        tokens: tokens2
       }), currentIndex = lookAheadIndex;
     } else currentIndex += 1;
   }
@@ -16898,7 +16898,7 @@ var OrderedList = Node2.create({
       let index = (_src$match = src.match(/^\s*[-+*]\s+\[([ xX])\]\s+/)) === null || _src$match === void 0 ? void 0 : _src$match.index;
       return index !== void 0 ? index : -1;
     },
-    tokenize(src, tokens, lexer) {
+    tokenize(src, tokens2, lexer) {
       let parseTaskListContent = (content) => {
         let nestedResult = parseIndentedBlocks(content, {
           itemPattern: /^(\s*)([-+*])\s+\[([ xX])\]\s+(.*)$/,
@@ -16990,10 +16990,10 @@ var EMPTY_PARAGRAPH_MARKDOWN = "&nbsp;", NBSP_CHAR = "\xA0", Paragraph = Node2.c
     ];
   },
   parseMarkdown: (token, helpers) => {
-    let tokens = token.tokens || [];
-    if (tokens.length === 1 && tokens[0].type === "image") return helpers.parseChildren([tokens[0]]);
-    let content = helpers.parseInline(tokens);
-    return tokens.length === 1 && tokens[0].type === "text" && (tokens[0].raw === EMPTY_PARAGRAPH_MARKDOWN || tokens[0].text === EMPTY_PARAGRAPH_MARKDOWN || tokens[0].raw === NBSP_CHAR || tokens[0].text === NBSP_CHAR) && content.length === 1 && content[0].type === "text" && (content[0].text === EMPTY_PARAGRAPH_MARKDOWN || content[0].text === NBSP_CHAR) ? helpers.createNode("paragraph", void 0, []) : helpers.createNode("paragraph", void 0, content);
+    let tokens2 = token.tokens || [];
+    if (tokens2.length === 1 && tokens2[0].type === "image") return helpers.parseChildren([tokens2[0]]);
+    let content = helpers.parseInline(tokens2);
+    return tokens2.length === 1 && tokens2[0].type === "text" && (tokens2[0].raw === EMPTY_PARAGRAPH_MARKDOWN || tokens2[0].text === EMPTY_PARAGRAPH_MARKDOWN || tokens2[0].raw === NBSP_CHAR || tokens2[0].text === NBSP_CHAR) && content.length === 1 && content[0].type === "text" && (content[0].text === EMPTY_PARAGRAPH_MARKDOWN || content[0].text === NBSP_CHAR) ? helpers.createNode("paragraph", void 0, []) : helpers.createNode("paragraph", void 0, content);
   },
   renderMarkdown: (node, h3, ctx) => {
     if (!node) return "";
@@ -17974,7 +17974,16 @@ function fontStack(id) {
 }
 
 // src/shared.ts
-var DEFAULT_SETTINGS = {
+var DEFAULT_PRINT = {
+  page: "A4",
+  margin: "normal",
+  font: "same",
+  size: 12,
+  leading: 1.9,
+  justify: !0,
+  header: !0,
+  numbers: !0
+}, DEFAULT_SETTINGS = {
   theme: "system",
   font: DEFAULT_FONT,
   customPrompts: [],
@@ -17998,9 +18007,11 @@ var DEFAULT_SETTINGS = {
   },
   showMarkdown: !0,
   showAi: !0,
+  aiInk: "spectrum",
   focusMode: "off",
   typewriter: !1,
-  typewriterInFocus: !0
+  typewriterInFocus: !0,
+  print: DEFAULT_PRINT
 }, extensionStorage = () => typeof chrome < "u" ? chrome.storage?.local : void 0;
 async function readStored() {
   let storage = extensionStorage();
@@ -18021,7 +18032,8 @@ async function getSettings() {
   return {
     ...DEFAULT_SETTINGS,
     ...settings2,
-    categories: { ...DEFAULT_SETTINGS.categories, ...settings2?.categories }
+    categories: { ...DEFAULT_SETTINGS.categories, ...settings2?.categories },
+    print: { ...DEFAULT_PRINT, ...settings2?.print }
   };
 }
 async function updateSettings(patch) {
@@ -20540,9 +20552,9 @@ function safeHref(href) {
   let scheme2 = /^([a-z][a-z0-9+.-]*):/i.exec(href.trim())?.[1];
   return !scheme2 || /^(https?|mailto|tel)$/i.test(scheme2);
 }
-function inline(tokens = [], marks = []) {
+function inline(tokens2 = [], marks = []) {
   let out = [], add = (type) => [...marks, { type }];
-  for (let token of tokens)
+  for (let token of tokens2)
     switch (token.type) {
       case "text":
       case "escape": {
@@ -20590,9 +20602,9 @@ function paragraph(content) {
 function rawParagraphs(raw) {
   return raw.trim().split(/\n{2,}/).filter(Boolean).map((part) => paragraph(text(part, [])));
 }
-function blocks(tokens) {
+function blocks(tokens2) {
   let out = [];
-  for (let token of tokens)
+  for (let token of tokens2)
     switch (token.type) {
       case "space":
       case "def":
@@ -20653,10 +20665,10 @@ function blocks(tokens) {
   return out;
 }
 function parseMarkdown(md) {
-  let tokens = y.lex(normalizeListNumbers(md.replace(/\r\n?/g, `
+  let tokens2 = y.lex(normalizeListNumbers(md.replace(/\r\n?/g, `
 `)), {
     gfm: !0
-  }), content = blocks(tokens);
+  }), content = blocks(tokens2);
   return {
     type: "doc",
     content: content.length ? content : [{ type: "paragraph" }]
@@ -20832,6 +20844,437 @@ function joinText(nodes) {
   return out;
 }
 
+// app/src/ai-ink.ts
+var HUE_START = 250, HUE_STEP = 4, ARRIVAL_MS = 1400, WORD_STEP_MS = 32, WORD_MS = 620, arrivals = 0, aiInkKey = new PluginKey("sarvAiInk"), SETTLED = "sarvAiSettled";
+function wordsOf(text2) {
+  let out = [];
+  for (let match of text2.matchAll(/\S+/gu))
+    out.push({ start: match.index, end: match.index + match[0].length });
+  return out;
+}
+function hueOf(index) {
+  return (HUE_START + index * HUE_STEP) % 360;
+}
+function stepFor(words) {
+  return words <= 1 ? 0 : Math.min(WORD_STEP_MS, (ARRIVAL_MS - WORD_MS) / (words - 1));
+}
+function isAi(node) {
+  return node.marks.some((mark) => mark.type.name === AI_MARK);
+}
+function inkDecorations(doc3, arrival) {
+  let decorations = [], index = 0, arriving = 0, step = arrival ? stepFor(arrival.words) : 0;
+  return doc3.descendants((node, pos) => {
+    if (!node.isText) return !0;
+    if (!isAi(node)) return !1;
+    for (let { start: start2, end } of wordsOf(node.text)) {
+      let from2 = pos + start2, to = pos + end, arrives = !!arrival && from2 >= arrival.from && to <= arrival.to, attrs = {
+        class: arrives ? "ai-word ai-arrive" : "ai-word",
+        style: `--h:${hueOf(index)}`
+      };
+      arrives && (attrs.style += `;--delay:${Math.round(arriving++ * step)}ms`), decorations.push(Decoration.inline(from2, to, attrs)), index++;
+    }
+    return !1;
+  }), DecorationSet.create(doc3, decorations);
+}
+function insertedRange(tr2) {
+  let from2 = 1 / 0, to = -1 / 0;
+  return tr2.mapping.maps.forEach((map2, index) => {
+    let rest = tr2.mapping.slice(index + 1);
+    map2.forEach((_oldFrom, _oldTo, newFrom, newTo) => {
+      newTo <= newFrom || (from2 = Math.min(from2, rest.map(newFrom, 1)), to = Math.max(to, rest.map(newTo, -1)));
+    });
+  }), to > from2 ? { from: from2, to } : null;
+}
+function countWords(doc3, from2, to) {
+  return wordsOf(doc3.textBetween(from2, to, " ", " ")).length;
+}
+var reducedMotion = () => typeof matchMedia == "function" && matchMedia("(prefers-reduced-motion: reduce)").matches, AiInk = Extension.create({
+  name: "aiInk",
+  addProseMirrorPlugins() {
+    return [
+      new Plugin({
+        key: aiInkKey,
+        state: {
+          init: (_, { doc: doc3 }) => ({
+            decorations: inkDecorations(doc3, null),
+            arrival: null
+          }),
+          apply(tr2, value, _old, state) {
+            let arrival = value.arrival;
+            if (tr2.getMeta(SETTLED)) arrival = null;
+            else if (arrival && tr2.docChanged) {
+              let from2 = tr2.mapping.map(arrival.from, 1), to = tr2.mapping.map(arrival.to, -1);
+              arrival = to > from2 ? { ...arrival, from: from2, to } : null;
+            }
+            if (tr2.getMeta(AI_META) && tr2.docChanged && !reducedMotion()) {
+              let range = insertedRange(tr2);
+              range && (arrival = {
+                ...range,
+                words: countWords(state.doc, range.from, range.to),
+                id: ++arrivals
+              });
+            }
+            return !tr2.docChanged && arrival === value.arrival ? value : {
+              decorations: inkDecorations(state.doc, arrival),
+              arrival
+            };
+          }
+        },
+        props: {
+          decorations: (state) => aiInkKey.getState(state)?.decorations
+        },
+        view(view) {
+          let timer, shown2 = null;
+          return {
+            update() {
+              let arrival = aiInkKey.getState(view.state)?.arrival ?? null, fresh = !!arrival && arrival.id !== shown2?.id;
+              if (shown2 = arrival, !arrival || !fresh) return;
+              let dom = view.domAtPos(arrival.from).node;
+              (dom.nodeType === 1 ? dom : dom.parentElement)?.scrollIntoView?.({
+                block: "nearest",
+                behavior: "smooth"
+              }), clearTimeout(timer), timer = setTimeout(
+                () => {
+                  aiInkKey.getState(view.state)?.arrival && view.dispatch(
+                    view.state.tr.setMeta(SETTLED, !0).setMeta("addToHistory", !1)
+                  );
+                },
+                stepFor(arrival.words) * Math.max(0, arrival.words - 1) + WORD_MS + 80
+              );
+            },
+            destroy() {
+              clearTimeout(timer);
+            }
+          };
+        }
+      })
+    ];
+  }
+});
+
+// app/src/preview.ts
+var MM = 96 / 25.4, PAGES = {
+  A4: [210, 297],
+  A5: [148, 210],
+  Letter: [215.9, 279.4]
+}, MARGINS = {
+  narrow: 14,
+  normal: 22,
+  wide: 30
+};
+function pageGeometry(settings2) {
+  let [w, h3] = PAGES[settings2.page], margin = MARGINS[settings2.margin] * MM, width = w * MM, height = h3 * MM;
+  return {
+    width,
+    height,
+    margin,
+    textWidth: width - 2 * margin,
+    textHeight: height - 2 * margin
+  };
+}
+function pageCount(scrollWidth, textWidth, gap) {
+  return Math.max(1, Math.round((scrollWidth + gap) / (textWidth + gap)));
+}
+var PERSIAN2 = "\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9", persianDigits2 = (n) => String(n).replace(/\d/g, (d) => PERSIAN2[+d]);
+function cssString(text2) {
+  return `"${text2.replace(/[\\"]/g, "\\$&").replace(/[\n\r\f]/g, " ")}"`;
+}
+function printVars(settings2, writeFont) {
+  return {
+    "--pv-font": settings2.font === "same" ? writeFont : fontStack(settings2.font),
+    "--pv-size": `${settings2.size}pt`,
+    "--pv-leading": String(settings2.leading),
+    "--pv-align": settings2.justify ? "justify" : "start"
+  };
+}
+var marginBoxes = () => "CSSMarginRule" in globalThis;
+function pageRules(settings2, title, font, boxes = !0) {
+  let [w, h3] = PAGES[settings2.page], margin = MARGINS[settings2.margin], box = (where, content) => `@${where}{content:${content};font-family:${font};font-size:9pt;color:#777}`;
+  return [
+    `@page{size:${w}mm ${h3}mm;margin:${margin}mm;`,
+    boxes && settings2.header && title ? box("top-center", cssString(title)) : "",
+    boxes && settings2.numbers ? box("bottom-center", "counter(page, persian)") : "",
+    "}",
+    "@page:first{@top-center{content:none}}"
+  ].join("");
+}
+function paperCopy(source) {
+  let copy2 = source.cloneNode(!0);
+  return copy2.removeAttribute("contenteditable"), copy2.removeAttribute("role"), copy2.removeAttribute("aria-label"), copy2.removeAttribute("tabindex"), copy2.className = "pv-doc", copy2.querySelectorAll(".md-mark, .ProseMirror-widget, [data-dictation]").forEach((node) => node.remove()), copy2.querySelectorAll("[data-md]").forEach((node) => {
+    node.removeAttribute("data-md");
+  }), copy2.querySelectorAll("[contenteditable]").forEach((node) => node.removeAttribute("contenteditable")), copy2.querySelectorAll("[data-issue]").forEach((node) => {
+    node.removeAttribute("data-issue"), node.classList.remove("sarv-issue", "is-active");
+  }), copy2;
+}
+function createPreview(host) {
+  let desk = el("div", { className: "pv-desk" }), count = el("span", { className: "pv-count", "aria-live": "polite" }), printButton = el(
+    "button",
+    { type: "button", className: "primary pv-print" },
+    t("preview.save")
+  );
+  printButton.onclick = () => printNow();
+  let tune = el(
+    "button",
+    {
+      type: "button",
+      className: "pv-tune",
+      "aria-expanded": "false"
+    },
+    t("preview.page")
+  ), form = el("div", { className: "pv-form", hidden: !0 });
+  tune.onclick = () => {
+    form.hidden = !form.hidden, tune.setAttribute("aria-expanded", String(!form.hidden)), form.hidden || renderForm();
+  };
+  let element = el(
+    "aside",
+    { className: "preview", "aria-label": t("preview.title"), hidden: !0 },
+    el(
+      "div",
+      { className: "pv-head" },
+      el(
+        "div",
+        { className: "pv-heading" },
+        el("strong", {}, t("preview.title")),
+        count
+      ),
+      tune,
+      printButton,
+      iconButton("close", t("preview.close"), () => host.onClose())
+    ),
+    form,
+    desk
+  ), save = (patch) => {
+    host.save(patch), renderForm(), render4();
+  };
+  function renderForm() {
+    let s = host.settings(), choice = (key4, label, options) => el(
+      "div",
+      { className: "pv-field" },
+      el("span", {}, label),
+      el(
+        "div",
+        { className: "segmented", role: "group", "aria-label": label },
+        ...options.map(([value, text2]) => {
+          let button = el(
+            "button",
+            { type: "button", "aria-pressed": String(s[key4] === value) },
+            text2
+          );
+          return button.onclick = () => save({ [key4]: value }), button;
+        })
+      )
+    ), range = (key4, label, min, max, step, show) => {
+      let input = el("input", {
+        type: "range",
+        min,
+        max,
+        step,
+        value: s[key4]
+      }), out = el("output", {}, show(s[key4]));
+      return input.oninput = () => {
+        out.textContent = show(+input.value), host.save({ [key4]: +input.value }), scheduleRender(60);
+      }, el(
+        "label",
+        { className: "pv-field" },
+        el("span", {}, label, " ", out),
+        input
+      );
+    }, faces = el(
+      "select",
+      { "aria-label": t("preview.font") },
+      el(
+        "option",
+        { value: "same", selected: s.font === "same" },
+        t("preview.font.same")
+      ),
+      ...FONTS.filter((font) => font.id !== "system").map(
+        (font) => el(
+          "option",
+          { value: font.id, selected: s.font === font.id },
+          t(`font.${font.id}`)
+        )
+      )
+    );
+    faces.onchange = () => save({ font: faces.value });
+    let check2 = (key4, label) => {
+      let box = el("input", { type: "checkbox", checked: s[key4] });
+      return box.onchange = () => save({ [key4]: box.checked }), el("label", { className: "pv-check" }, box, label);
+    }, controls = () => [...form.querySelectorAll("button, input, select")], focused = controls().indexOf(document.activeElement);
+    form.replaceChildren(
+      choice("page", t("preview.size"), [
+        ["A4", "A4"],
+        ["A5", "A5"],
+        ["Letter", "Letter"]
+      ]),
+      choice("margin", t("preview.margin"), [
+        ["narrow", t("preview.margin.narrow")],
+        ["normal", t("preview.margin.normal")],
+        ["wide", t("preview.margin.wide")]
+      ]),
+      el(
+        "label",
+        { className: "pv-field" },
+        el("span", {}, t("preview.font")),
+        faces
+      ),
+      el(
+        "div",
+        { className: "pv-pair" },
+        range(
+          "size",
+          t("preview.textSize"),
+          9,
+          16,
+          0.5,
+          (n) => t("preview.points", { n: persianDigits2(n).replace(".", "\u066B") })
+        ),
+        range(
+          "leading",
+          t("preview.leading"),
+          1.4,
+          2.4,
+          0.1,
+          (n) => persianDigits2(+n.toFixed(1)).replace(".", "\u066B")
+        )
+      ),
+      el(
+        "div",
+        { className: "pv-checks" },
+        check2("justify", t("preview.justify")),
+        marginBoxes() ? check2("header", t("preview.header")) : null,
+        marginBoxes() ? check2("numbers", t("preview.numbers")) : null
+      )
+    ), focused >= 0 && controls()[focused]?.focus({ preventScroll: !0 });
+  }
+  let fillers = /* @__PURE__ */ new Map(), seen = new IntersectionObserver(
+    (entries) => {
+      for (let entry of entries)
+        entry.isIntersecting && (fillers.get(entry.target)?.(), fillers.delete(entry.target), seen.unobserve(entry.target));
+    },
+    { root: desk, rootMargin: "1200px 0px" }
+  ), timer;
+  function scheduleRender(ms = 280) {
+    element.hidden || (clearTimeout(timer), timer = setTimeout(render4, ms));
+  }
+  function render4() {
+    clearTimeout(timer);
+    let source = host.source();
+    if (element.hidden || !source) return;
+    let s = host.settings(), g = pageGeometry(s), gap = 2 * g.margin, vars = printVars(s, host.writeFont()), flow = () => {
+      let node = el("div", { className: "pv-flow", dir: "rtl" });
+      node.style.width = `${g.textWidth}px`, node.style.height = `${g.textHeight}px`, node.style.columnWidth = `${g.textWidth}px`, node.style.columnGap = `${gap}px`;
+      for (let [name, value] of Object.entries(vars))
+        node.style.setProperty(name, value);
+      return node.append(paperCopy(source)), node;
+    }, measure = flow();
+    measure.classList.add("pv-measure"), document.body.append(measure);
+    let pages = pageCount(measure.scrollWidth, g.textWidth, gap);
+    measure.remove();
+    let room = Math.max(160, desk.clientWidth - 48), scale = Math.min(1, room / g.width), title = host.title(), boxes = marginBoxes(), scroll = desk.scrollTop;
+    seen.disconnect();
+    let fill = /* @__PURE__ */ new Map();
+    fillers = fill, desk.replaceChildren(
+      ...Array.from({ length: pages }, (_, index) => {
+        let text2 = el("div", { className: "pv-text" });
+        fill.set(text2, () => {
+          let page = flow();
+          page.style.transform = `translateX(${index * (g.textWidth + gap)}px)`, text2.append(page);
+        }), seen.observe(text2);
+        let sheet2 = el(
+          "div",
+          { className: "pv-sheet" },
+          text2,
+          boxes && s.header && title && index ? el("div", { className: "pv-running" }, title) : null,
+          boxes && s.numbers ? el("div", { className: "pv-number" }, persianDigits2(index + 1)) : null
+        );
+        sheet2.style.width = `${g.width}px`, sheet2.style.height = `${g.height}px`, sheet2.style.setProperty("--pv-margin", `${g.margin}px`);
+        for (let [name, value] of Object.entries(vars))
+          sheet2.style.setProperty(name, value);
+        return sheet2.style.transform = `scale(${scale})`, el(
+          "div",
+          {
+            className: "pv-slot",
+            "aria-label": t("preview.pageOf", {
+              n: persianDigits2(index + 1),
+              total: persianDigits2(pages)
+            }),
+            role: "img"
+          },
+          sheet2
+        );
+      })
+    ), desk.style.setProperty("--pv-w", `${g.width * scale}px`), desk.style.setProperty("--pv-h", `${g.height * scale}px`), desk.scrollTop = scroll, count.textContent = t("preview.pages", { n: persianDigits2(pages) });
+  }
+  function printNow() {
+    preparePrint(), setTimeout(() => print(), 30);
+  }
+  function preparePrint() {
+    let source = host.source();
+    if (!source) return;
+    let s = host.settings(), vars = printVars(s, host.writeFont()), root2 = document.getElementById("print-root");
+    root2 || (root2 = el("div", { id: "print-root", dir: "rtl" }), document.body.append(root2));
+    for (let [name, value] of Object.entries(vars))
+      root2.style.setProperty(name, value);
+    root2.replaceChildren(paperCopy(source));
+    let rules = document.getElementById("print-page");
+    rules || (rules = el("style", { id: "print-page" }), document.head.append(rules)), rules.textContent = `@media print{${pageRules(
+      s,
+      host.title(),
+      vars["--pv-font"],
+      marginBoxes()
+    )}}`;
+  }
+  return addEventListener("beforeprint", preparePrint), new ResizeObserver(() => scheduleRender(120)).observe(desk), {
+    element,
+    get open() {
+      return !element.hidden;
+    },
+    show() {
+      element.hidden = !1, render4(), printButton.focus({ preventScroll: !0 });
+    },
+    hide() {
+      element.hidden = !0, seen.disconnect(), fillers.clear(), desk.replaceChildren();
+    },
+    /** After the text changes. */
+    changed: () => scheduleRender(),
+    render: render4,
+    print: printNow
+  };
+}
+
+// app/src/word-diff.ts
+function tokens(text2) {
+  return text2.match(/\s*\S+\s*|\s+/gu) ?? [];
+}
+var bare = (token) => token.trim();
+function wordDiff(before, after) {
+  let a = tokens(before), b = tokens(after);
+  if (a.length > 1500 || b.length > 1500 || !a.length)
+    return after ? [{ kind: "added", text: after }] : [];
+  let rows = a.length + 1, cols = b.length + 1, table = new Uint16Array(rows * cols);
+  for (let i2 = a.length - 1; i2 >= 0; i2--)
+    for (let j3 = b.length - 1; j3 >= 0; j3--)
+      table[i2 * cols + j3] = bare(a[i2]) === bare(b[j3]) ? table[(i2 + 1) * cols + j3 + 1] + 1 : Math.max(table[(i2 + 1) * cols + j3], table[i2 * cols + j3 + 1]);
+  let parts = [], push = (kind, text2) => {
+    let last = parts[parts.length - 1];
+    last?.kind === kind ? last.text += text2 : parts.push({ kind, text: text2 });
+  }, i = 0, j2 = 0;
+  for (; i < a.length && j2 < b.length; )
+    bare(a[i]) === bare(b[j2]) ? (push("same", b[j2]), i++, j2++) : table[(i + 1) * cols + j2] >= table[i * cols + j2 + 1] ? push("removed", a[i++]) : push("added", b[j2++]);
+  for (; i < a.length; ) push("removed", a[i++]);
+  for (; j2 < b.length; ) push("added", b[j2++]);
+  return parts;
+}
+function changedShare(parts) {
+  let added = 0, all = 0;
+  for (let part of parts) {
+    if (part.kind === "removed") continue;
+    let words = part.text.trim() ? part.text.trim().split(/\s+/u).length : 0;
+    all += words, part.kind === "added" && (added += words);
+  }
+  return all ? added / all : 0;
+}
+
 // app/src/focus.ts
 var NEXT = {
   off: "sentence",
@@ -20979,7 +21422,7 @@ function scroller(dom) {
   }
   return document.scrollingElement ?? document.body;
 }
-function reducedMotion() {
+function reducedMotion2() {
   return matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 function typewriterDelta(caretTop, caretBottom, boxTop, boxHeight) {
@@ -21037,7 +21480,7 @@ var Scroller = class {
       return;
     }
     let page = box === document.scrollingElement, top = page ? 0 : box.getBoundingClientRect().top, height = page ? innerHeight : box.clientHeight, delta = typewriterDelta(caret.top, caret.bottom, top, height);
-    Math.abs(delta) < 2 || (box.scrollBy({ top: delta, behavior: reducedMotion() ? "auto" : "smooth" }), this.scrolledFor = view.state);
+    Math.abs(delta) < 2 || (box.scrollBy({ top: delta, behavior: reducedMotion2() ? "auto" : "smooth" }), this.scrolledFor = view.state);
   }
   update(view, previous) {
     this.view = view;
@@ -21130,7 +21573,7 @@ function applyLook() {
   ), document.documentElement.style.setProperty(
     "--write-font",
     fontStack(settings.font === DEFAULT_FONT ? "vazirmatn" : settings.font)
-  ), root.classList.toggle("show-ai", settings.showAi);
+  ), root.classList.toggle("show-ai", settings.showAi), root.classList.toggle("ai-spectrum", settings.aiInk === "spectrum");
 }
 async function start() {
   settings = await getSettings(), applyLook(), matchMedia("(prefers-color-scheme: dark)").addEventListener(
@@ -21157,6 +21600,31 @@ openFile.onchange = async () => {
   let file = openFile.files?.[0];
   openFile.value = "", file && await openTextFile(file);
 };
+var preview = createPreview({
+  source: () => editor?.view.dom ?? null,
+  title: () => editor ? titleOf(editor.getText({ blockSeparator: `
+` })) : "",
+  settings: () => settings.print,
+  save: (patch) => {
+    settings = { ...settings, print: { ...settings.print, ...patch } }, saveSetting({ print: settings.print });
+  },
+  writeFont: () => fontStack(settings.font === DEFAULT_FONT ? "vazirmatn" : settings.font),
+  onClose: () => togglePreview(!1)
+});
+isNative && preview.element.querySelector(".pv-print")?.remove();
+var previewButton = iconButton(
+  "page",
+  t("preview.open"),
+  () => togglePreview()
+);
+previewButton.setAttribute("aria-pressed", "false");
+function togglePreview(open = !preview.open) {
+  if (open && editor && focusModeOf(editor.state) !== "off" && editor.commands.setFocusMode("off"), root.classList.toggle("previewing", open), root.classList.remove("show-panel"), previewButton.setAttribute("aria-pressed", String(open)), open) preview.show();
+  else {
+    let inside = preview.element.contains(document.activeElement);
+    preview.hide(), inside && previewButton.focus({ preventScroll: !0 });
+  }
+}
 function showEditor() {
   let sidebar = el(
     "div",
@@ -21192,6 +21660,7 @@ function showEditor() {
       { className: "actions" },
       mic,
       viewButton,
+      previewButton,
       iconButton("sparkle", "\u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC \u0648 \u062A\u0631\u062C\u0645\u0647", () => openRewrite()),
       iconButton("download", "\u062E\u0631\u0648\u062C\u06CC", () => openExport()),
       iconButton("gear", "\u062A\u0646\u0638\u06CC\u0645\u0627\u062A", () => openSettings())
@@ -21216,6 +21685,7 @@ function showEditor() {
       viewMenu
     ),
     panel,
+    preview.element,
     sheet
   ), root.onclick = (event) => {
     event.target.closest(".sidebar a") && root.classList.remove("show-docs");
@@ -21279,6 +21749,7 @@ function renderViewMenu() {
     toggle(t("view.showAi"), t("view.showAi.hint"), settings.showAi, (on2) => {
       root.classList.toggle("show-ai", on2), saveSetting({ showAi: on2 });
     }),
+    inkChoice(),
     ...isNative ? [] : [
       el(
         "p",
@@ -21291,6 +21762,28 @@ function renderViewMenu() {
     ]
   );
 }
+function inkChoice() {
+  return el(
+    "div",
+    { className: "view-ink" },
+    el("span", {}, t("view.aiInk")),
+    el(
+      "div",
+      { className: "segmented", role: "group", "aria-label": t("view.aiInk") },
+      ...["spectrum", "soft"].map((ink) => {
+        let button = el(
+          "button",
+          { type: "button", "aria-pressed": String(settings.aiInk === ink) },
+          el("i", { className: `swatch swatch-${ink}`, "aria-hidden": "true" }),
+          t(`view.aiInk.${ink}`)
+        );
+        return button.onclick = () => {
+          root.classList.toggle("ai-spectrum", ink === "spectrum"), saveSetting({ aiInk: ink }), settings = { ...settings, aiInk: ink }, renderViewMenu(), viewMenu.querySelector('.view-ink [aria-pressed="true"]')?.focus();
+        }, button;
+      })
+    )
+  );
+}
 var saving = Promise.resolve();
 function saveSetting(patch) {
   return saving = saving.then(async () => {
@@ -21299,7 +21792,7 @@ function saveSetting(patch) {
 }
 var typewriterByFocus = !1;
 function onFocusChange(mode, previous) {
-  root.classList.toggle("focusing", mode !== "off"), root.classList.remove("show-docs", "show-panel"), settings.focusMode !== mode && saveSetting({ focusMode: mode }), viewMenu.hidden || renderViewMenu(), editor && (previous === "off" && settings.typewriterInFocus && !editor.storage.typewriter.scroller.enabled ? (typewriterByFocus = !0, editor.commands.setTypewriter(!0, !0)) : mode === "off" && typewriterByFocus && (typewriterByFocus = !1, editor.commands.setTypewriter(!1, !0)));
+  root.classList.toggle("focusing", mode !== "off"), mode !== "off" && preview.open && togglePreview(!1), root.classList.remove("show-docs", "show-panel"), settings.focusMode !== mode && saveSetting({ focusMode: mode }), viewMenu.hidden || renderViewMenu(), editor && (previous === "off" && settings.typewriterInFocus && !editor.storage.typewriter.scroller.enabled ? (typewriterByFocus = !0, editor.commands.setTypewriter(!0, !0)) : mode === "off" && typewriterByFocus && (typewriterByFocus = !1, editor.commands.setTypewriter(!1, !0)));
 }
 function renderStats() {
   if (!editor) return;
@@ -21437,6 +21930,7 @@ function mountEditor(surface) {
       BlockDirection,
       MarkdownMarks.configure({ show: settings.showMarkdown }),
       AiText,
+      AiInk,
       Issues,
       FixAsTyped,
       Focus2.configure({
@@ -21472,7 +21966,7 @@ function mountEditor(surface) {
       handlePaste: (view, event) => pasteMarkdown(view, event)
     },
     onUpdate: () => {
-      scheduleCheck(), scheduleSave(), root.classList.add("typing"), clearTimeout(typingTimer), typingTimer = setTimeout(() => {
+      scheduleCheck(), scheduleSave(), preview.changed(), root.classList.add("typing"), clearTimeout(typingTimer), typingTimer = setTimeout(() => {
         root.classList.remove("typing"), renderStats();
       }, 1200);
     },
@@ -21495,7 +21989,7 @@ function openDoc(id) {
       doc: createDocument(content, editor.schema),
       plugins: editor.state.plugins
     })
-  ), loadedId = id, dirty = !1, ignored.clear(), renderDocList(), docTitle.textContent = listDocs().find((doc3) => doc3.id === id)?.title || "\u0628\u06CC\u200C\u0639\u0646\u0648\u0627\u0646", root.classList.remove("show-docs"), renderStats(), runCheck();
+  ), loadedId = id, dirty = !1, ignored.clear(), renderDocList(), docTitle.textContent = listDocs().find((doc3) => doc3.id === id)?.title || "\u0628\u06CC\u200C\u0639\u0646\u0648\u0627\u0646", root.classList.remove("show-docs"), renderStats(), preview.changed(), runCheck();
 }
 var dirty = !1;
 function scheduleSave() {
@@ -21726,7 +22220,7 @@ function closeSheet() {
 }
 var sheetClosed;
 addEventListener("keydown", (event) => {
-  event.key !== "Escape" || !event.isTrusted || (sheet.hidden ? viewMenu.hidden ? !event.defaultPrevented && editor && focusModeOf(editor.state) !== "off" && editor.commands.setFocusMode("off") : (toggleViewMenu(!1), viewButton.focus()) : closeSheet());
+  event.key !== "Escape" || !event.isTrusted || (sheet.hidden ? viewMenu.hidden ? preview.open && !event.defaultPrevented && preview.element.contains(document.activeElement) ? togglePreview(!1) : !event.defaultPrevented && editor && focusModeOf(editor.state) !== "off" && editor.commands.setFocusMode("off") : (toggleViewMenu(!1), viewButton.focus()) : closeSheet());
 });
 var TONES = [
   "improve",
@@ -21760,7 +22254,7 @@ function textOf(doc3, from2, to) {
   );
 }
 function openRewrite() {
-  editor && import("./chunks/byok-KAKDGY56.js").then(openRewriteWithKey, () => toast(STALE));
+  editor && import("./chunks/byok-2ORWPLPI.js").then(openRewriteWithKey, () => toast(STALE));
 }
 var STALE = "\u0627\u06CC\u0646 \u0628\u062E\u0634 \u0628\u0627\u0632 \u0646\u0634\u062F\u061B \u0634\u0627\u06CC\u062F \xAB\u0633\u0631\u0648\xBB \u0628\u0647\u200C\u0631\u0648\u0632 \u0634\u062F\u0647 \u06CC\u0627 \u0627\u06CC\u0646\u062A\u0631\u0646\u062A \u0642\u0637\u0639 \u0627\u0633\u062A. \u0635\u0641\u062D\u0647 \u0631\u0627 \u062F\u0648\u0628\u0627\u0631\u0647 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F.";
 function openRewriteWithKey(byok) {
@@ -21836,18 +22330,56 @@ function rewriteSheet(send, by) {
     toast("\u0645\u062A\u0646\u06CC \u0631\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F \u06CC\u0627 \u0645\u06A9\u0627\u0646\u200C\u0646\u0645\u0627 \u0631\u0627 \u062F\u0631 \u06CC\u06A9 \u0628\u0646\u062F \u0628\u06AF\u0630\u0627\u0631\u06CC\u062F.");
     return;
   }
-  let controller, lastRequest, result = el("div", { className: "result", dir: "auto" }), actions = el("div", { className: "result-actions", hidden: !0 }), left = el("p", { className: "muted small" }), run3 = async (request) => {
+  let controller, lastRequest, reply = "", showChanges = !0, result = el("div", { className: "result", dir: "auto" }), changes = el("input", { type: "checkbox", checked: showChanges }), changed = el("span", { className: "muted small" }), changesRow = el(
+    "div",
+    { className: "result-tools", hidden: !0 },
+    el("label", { className: "pv-check" }, changes, t("rewrite.showChanges")),
+    changed
+  );
+  changes.onchange = () => {
+    showChanges = changes.checked, showReply(!1);
+  };
+  let showReply = (arrive) => {
+    let diff = lastRequest?.operation !== "translate", parts = diff ? wordDiff(range.text, reply) : [{ kind: "added", text: reply }];
+    changed.textContent = diff ? t("rewrite.changed", {
+      n: Math.round(changedShare(parts) * 100).toLocaleString("fa-IR")
+    }) : "";
+    let index = 0, spans = [], wordsOf2 = (text2, added) => (text2.match(/\s+|\S+/gu) ?? []).map((word) => {
+      if (!word.trim()) return word;
+      let span = el("span", {}, word);
+      return added && (span.className = "ai-word", span.style.setProperty("--h", String(hueOf(index++)))), spans.push(span), span;
+    }), nodes = [];
+    for (let part of parts)
+      if (part.kind === "removed") {
+        if (!(diff && showChanges)) continue;
+        let gone = el("del", { className: "diff-removed" }, part.text);
+        spans.push(gone), nodes.push(gone);
+      } else part.kind === "added" && diff ? nodes.push(
+        el("ins", { className: "diff-added" }, ...wordsOf2(part.text, !0))
+      ) : nodes.push(...wordsOf2(part.text, part.kind === "added"));
+    if (arrive && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let step = stepFor(spans.length);
+      spans.forEach((span, order) => {
+        span.classList.add("ai-arrive"), span.style.setProperty("--delay", `${Math.round(order * step)}ms`);
+      });
+    }
+    result.classList.toggle("with-changes", diff && showChanges), result.replaceChildren(...nodes), changesRow.hidden = !diff;
+  }, actions = el("div", { className: "result-actions", hidden: !0 }), left = el("p", { className: "muted small" }), run3 = async (request) => {
     controller?.abort();
     let current = controller = new AbortController();
-    lastRequest = request, actions.hidden = !0, result.className = "result busy", result.textContent = request.operation === "translate" ? t("rewrite.translating") : t("rewrite.rewriting");
+    lastRequest = request, actions.hidden = !0, changesRow.hidden = !0, result.className = "result busy", result.textContent = request.operation === "translate" ? t("rewrite.translating") : t("rewrite.rewriting");
     try {
-      let reply = await send(request, current.signal);
-      if (!reply || current !== controller) return;
-      result.className = "result", result.textContent = reply.text, actions.hidden = !1, left.textContent = reply.note;
+      let answer = await send(request, current.signal);
+      if (!answer || current !== controller) return;
+      result.className = "result", reply = answer.text, showChanges = request.operation !== "translate" && changedShare(wordDiff(range.text, reply)) <= 0.6, changes.checked = showChanges, showReply(!0), actions.hidden = !1, left.textContent = answer.note;
     } catch (error) {
       if (current !== controller) return;
-      result.className = "result error", result.textContent = error.message, left.textContent = "";
+      result.className = "result error", result.textContent = error.message, changesRow.hidden = !0, left.textContent = "";
     }
+  }, choose = (chip) => {
+    for (let other of chip.closest(".sheet").querySelectorAll(".chips .chip"))
+      other.setAttribute("aria-pressed", String(other === chip));
+    return !0;
   }, tones = el(
     "div",
     { className: "chips" },
@@ -21857,7 +22389,7 @@ function rewriteSheet(send, by) {
         { type: "button", className: "chip" },
         t(`rewrite.${style2}`)
       );
-      return chip.onclick = () => run3({
+      return chip.onclick = () => choose(chip) && run3({
         operation: "rewrite",
         text: range.text,
         style: style2,
@@ -21874,7 +22406,7 @@ function rewriteSheet(send, by) {
         { type: "button", className: "chip" },
         target === "en" ? "\u062A\u0631\u062C\u0645\u0647 \u0628\u0647 \u0627\u0646\u06AF\u0644\u06CC\u0633\u06CC" : "\u062A\u0631\u062C\u0645\u0647 \u0628\u0647 \u0641\u0627\u0631\u0633\u06CC"
       );
-      return chip.onclick = () => run3({
+      return chip.onclick = () => choose(chip) && run3({
         operation: "translate",
         text: range.text,
         targetLanguage: target
@@ -21891,7 +22423,7 @@ function rewriteSheet(send, by) {
       toast("\u0645\u062A\u0646 \u062F\u0631 \u0627\u06CC\u0646 \u0645\u06CC\u0627\u0646 \u062A\u063A\u06CC\u06CC\u0631 \u06A9\u0631\u062F. \u062F\u0648\u0628\u0627\u0631\u0647 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F.");
       return;
     }
-    let lines = (result.textContent ?? "").split(`
+    let lines = reply.split(`
 `), words = (line) => line ? [{ type: "text", text: line }] : [], $from = state.doc.resolve(range.from), oneBlock = $from.parent.isTextblock && $from.sameParent(state.doc.resolve(range.to));
     insertAi(
       editor,
@@ -21905,7 +22437,7 @@ function rewriteSheet(send, by) {
   let again = el("button", { type: "button" }, t("rewrite.anotherVersion"));
   again.onclick = () => lastRequest && run3(lastRequest);
   let copy2 = el("button", { type: "button" }, "\u0631\u0648\u0646\u0648\u0634\u062A");
-  copy2.onclick = () => void navigator.clipboard?.writeText(result.textContent ?? ""), actions.append(use, again, copy2), sheetClosed = () => controller?.abort(), openSheet(
+  copy2.onclick = () => void navigator.clipboard?.writeText(reply), actions.append(use, again, copy2), sheetClosed = () => controller?.abort(), openSheet(
     "\u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC \u0648 \u062A\u0631\u062C\u0645\u0647",
     el("blockquote", { className: "source", dir: "auto" }, range.text),
     el("h3", {}, "\u0644\u062D\u0646"),
@@ -21913,6 +22445,7 @@ function rewriteSheet(send, by) {
     el("h3", {}, "\u062A\u0631\u062C\u0645\u0647"),
     translate,
     result,
+    changesRow,
     actions,
     left
   );
@@ -22095,8 +22628,8 @@ function openExport() {
         async () => saveFile(await toDocx(json), fileName(title, "docx"))
       ),
       // The app views have no print dialog: PDF is made on the website.
-      isNative ? null : option("PDF", "\u0627\u0632 \u067E\u0646\u062C\u0631\u0647\u0654 \u0686\u0627\u067E\u060C \xAB\u0630\u062E\u06CC\u0631\u0647 \u0628\u0647\u200C\u0635\u0648\u0631\u062A PDF\xBB", () => {
-        closeSheet(), setTimeout(() => print(), 50);
+      isNative ? null : option("PDF", "\u0628\u0627 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u0635\u0641\u062D\u0647\u200C\u0647\u0627\u060C \u0642\u0644\u0645 \u0648 \u062D\u0627\u0634\u06CC\u0647", () => {
+        closeSheet(), togglePreview(!0);
       }),
       option(
         "Markdown (.md)",
@@ -22192,7 +22725,7 @@ async function openSettings(section) {
   {
     let byok;
     try {
-      byok = await import("./chunks/byok-KAKDGY56.js");
+      byok = await import("./chunks/byok-2ORWPLPI.js");
     } catch {
       toast(STALE);
       return;
