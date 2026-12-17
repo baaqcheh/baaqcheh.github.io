@@ -5,7 +5,7 @@ import {
   setUiLanguage,
   t,
   toast
-} from "./chunks/chunk-J3PN2ENE.js";
+} from "./chunks/chunk-FUOTJ2G2.js";
 import "./chunks/chunk-5J3HIRIZ.js";
 
 // node_modules/@tiptap/core/dist/rolldown-runtime-D7D4PA-g.js
@@ -21242,6 +21242,127 @@ function createPreview(host) {
   };
 }
 
+// app/src/selection-bar.ts
+var SETTLE_MS = 220, GAP = 10;
+function createSelectionBar(options) {
+  let toggles = [], element = el("div", {
+    className: "selection-bar",
+    role: "toolbar",
+    "aria-label": options.label,
+    hidden: !0
+  });
+  options.groups.forEach((group, index) => {
+    index && element.append(el("span", { className: "gap", "aria-hidden": "true" }));
+    for (let item of group) {
+      let node = el(
+        "button",
+        {
+          type: "button",
+          title: item.title,
+          "aria-label": item.title,
+          className: item.className ?? ""
+        },
+        item.content
+      );
+      node.onmousedown = (event) => event.preventDefault(), node.onclick = () => {
+        acting = !0;
+        try {
+          item.run();
+        } finally {
+          acting = !1;
+        }
+        item.active ? paint() : hide();
+      }, item.active && (node.setAttribute("aria-pressed", "false"), toggles.push({ node, active: item.active })), element.append(node);
+    }
+  });
+  let dragging = !1, acting = !1, timer, coarse = matchMedia("(pointer: coarse)");
+  function hide() {
+    clearTimeout(timer), !element.hidden && (element.hidden = !0, element.classList.remove("below"));
+  }
+  function paint() {
+    for (let { node, active } of toggles)
+      node.setAttribute("aria-pressed", String(active()));
+  }
+  function selectionBox() {
+    let editor2 = options.editor();
+    if (!editor2 || editor2.state.selection.empty) return null;
+    let { from: from2, to } = editor2.state.selection, view = editor2.view, dom = getSelection();
+    if (dom?.rangeCount && view.dom.contains(dom.anchorNode)) {
+      let rect = dom.getRangeAt(0).getBoundingClientRect();
+      if (rect.width || rect.height) return rect;
+    }
+    try {
+      let a = view.coordsAtPos(from2), b = view.coordsAtPos(to), left = Math.min(a.left, b.left), top = Math.min(a.top, b.top);
+      return new DOMRect(
+        left,
+        top,
+        Math.max(a.right, b.right) - left,
+        Math.max(a.bottom, b.bottom) - top
+      );
+    } catch {
+      return null;
+    }
+  }
+  function place() {
+    let box = selectionBox(), page = options.scroller.getBoundingClientRect();
+    if (!box || box.bottom < page.top || box.top > page.bottom) {
+      hide();
+      return;
+    }
+    let was = element.hidden;
+    element.hidden = !1, paint();
+    let frame = options.container.getBoundingClientRect(), { width, height } = element.getBoundingClientRect(), roomAbove = box.top - Math.max(page.top, frame.top) > height + GAP, below = coarse.matches || !roomAbove, top = below ? Math.min(box.bottom + GAP, page.bottom - height - GAP) : box.top - height - GAP, centre = box.left + box.width / 2, left = Math.min(
+      Math.max(centre - width / 2, frame.left + 8),
+      frame.right - width - 8
+    );
+    element.style.top = `${Math.round(top - frame.top)}px`, element.style.left = `${Math.round(left - frame.left)}px`, element.classList.toggle("below", below), was && (element.classList.remove("arrive"), element.offsetWidth, element.classList.add("arrive"));
+  }
+  function schedule(delay) {
+    clearTimeout(timer), timer = setTimeout(() => {
+      let editor2 = options.editor();
+      !editor2 || dragging || options.blocked() || editor2.state.selection.empty || !(editor2.view.hasFocus() || element.contains(document.activeElement)) ? hide() : place();
+    }, delay);
+  }
+  return addEventListener(
+    "pointerdown",
+    (event) => {
+      options.editor()?.view.dom.contains(event.target) && (dragging = !0, hide());
+    },
+    !0
+  ), addEventListener("pointerup", () => {
+    dragging && (dragging = !1, schedule(0));
+  }), addEventListener("pointercancel", () => {
+    dragging = !1;
+  }), options.scroller.addEventListener(
+    "scroll",
+    () => {
+      element.hidden || place();
+    },
+    { passive: !0 }
+  ), addEventListener("resize", () => {
+    element.hidden || place();
+  }), addEventListener("focusout", (event) => {
+    let editor2 = options.editor();
+    if (!editor2 || element.hidden) return;
+    let next = event.relatedTarget;
+    next && (element.contains(next) || editor2.view.dom.contains(next)) || (editor2.view.dom.contains(event.target) || element.contains(event.target)) && hide();
+  }), {
+    element,
+    update(docChanged) {
+      let editor2 = options.editor();
+      if (!editor2 || docChanged && !acting || editor2.state.selection.empty) {
+        hide();
+        return;
+      }
+      dragging || (element.hidden || paint(), schedule(SETTLE_MS));
+    },
+    hide,
+    get visible() {
+      return !element.hidden;
+    }
+  };
+}
+
 // app/src/word-diff.ts
 function tokens(text2) {
   return text2.match(/\s*\S+\s*|\s+/gu) ?? [];
@@ -21665,36 +21786,37 @@ function showEditor() {
       iconButton("download", "\u062E\u0631\u0648\u062C\u06CC", () => openExport()),
       iconButton("gear", "\u062A\u0646\u0638\u06CC\u0645\u0627\u062A", () => openSettings())
     )
-  ), toolbar = formatBar(), surface = el("div", { className: "surface" }), suggestionsToggle = el(
+  ), toolbar = formatBar(), surface = el("div", { className: "surface" }), page = el("div", { className: "page" }, surface), workspace = el("main", { className: "workspace" });
+  selectionBar = makeSelectionBar(workspace, page);
+  let suggestionsToggle = el(
     "button",
     { type: "button", className: "suggestions-toggle only-narrow" },
     "\u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u0647\u0627"
   );
   suggestionsToggle.onclick = () => root.classList.toggle("show-panel"), root.replaceChildren(
     sidebar,
-    el(
-      "main",
-      { className: "workspace" },
+    (workspace.append(
       header,
       toolbar,
-      el("div", { className: "page" }, surface),
+      page,
       // Before the toggle: the footer's background would cover it.
       writeFooter,
       suggestionsToggle,
       // Outside the top bar, which focus mode dims.
-      viewMenu
-    ),
+      viewMenu,
+      selectionBar.element
+    ), workspace),
     panel,
     preview.element,
     sheet
   ), root.onclick = (event) => {
     event.target.closest(".sidebar a") && root.classList.remove("show-docs");
   }, root.onmousemove = () => {
-    root.classList.contains("typing") && (root.classList.remove("typing"), renderStats());
+    root.classList.contains("typing") && (root.classList.remove("typing"), renderStats(), foldPanel());
   }, currentId = listDocs()[0]?.id ?? createDoc(), mountEditor(surface), settings.focusMode !== "off" && onFocusChange(settings.focusMode, "off"), openDoc(currentId);
 }
 function toggleViewMenu(open = viewMenu.hidden) {
-  viewMenu.hidden = !open, viewButton.setAttribute("aria-expanded", String(open)), open && (renderViewMenu(), viewMenu.querySelector("button, input")?.focus());
+  viewMenu.hidden = !open, open && selectionBar?.hide(), viewButton.setAttribute("aria-expanded", String(open)), open && (renderViewMenu(), viewMenu.querySelector("button, input")?.focus());
 }
 var outsideViewMenu = (target) => !viewMenu.contains(target) && !viewButton.contains(target);
 addEventListener("pointerdown", (event) => {
@@ -21750,6 +21872,20 @@ function renderViewMenu() {
       root.classList.toggle("show-ai", on2), saveSetting({ showAi: on2 });
     }),
     inkChoice(),
+    el("h3", {}, t("view.themeAndFont")),
+    themeChoice(!0),
+    fontPicker(!0),
+    (() => {
+      let all = el(
+        "button",
+        { type: "button", className: "view-all" },
+        drawnIcon("gear"),
+        t("settings.all")
+      );
+      return all.onclick = () => {
+        toggleViewMenu(!1), openSettings();
+      }, all;
+    })(),
     ...isNative ? [] : [
       el(
         "p",
@@ -21842,7 +21978,77 @@ function renderDocList() {
     })
   );
 }
-var formatButtons = [];
+var formatButtons = [], selectionBar = null, BAR_TONES = ["improve", "concise", "formal"];
+function makeSelectionBar(container, scroller2) {
+  let chain = () => editor.chain().focus(), is = (name, attrs) => () => editor?.isActive(name, attrs) ?? !1, drawn = (icon) => {
+    let span = el("span", { className: "drawn" });
+    return span.innerHTML = ICONS[icon], span;
+  };
+  return createSelectionBar({
+    editor: () => editor,
+    container,
+    scroller: scroller2,
+    blocked: () => !sheet.hidden || !viewMenu.hidden || !!recording || starting,
+    label: t("bar.label"),
+    groups: [
+      [
+        {
+          content: "\u0628",
+          title: "\u067E\u0631\u0631\u0646\u06AF",
+          run: () => chain().toggleBold().run(),
+          active: is("bold"),
+          className: "glyph bold"
+        },
+        {
+          content: "\u062E",
+          title: "\u06A9\u062C",
+          run: () => chain().toggleItalic().run(),
+          active: is("italic"),
+          className: "glyph italic"
+        },
+        {
+          content: "\u0639\u0646\u0648\u0627\u0646",
+          title: "\u0639\u0646\u0648\u0627\u0646",
+          run: () => chain().toggleHeading({ level: 2 }).run(),
+          active: is("heading", { level: 2 }),
+          className: "word"
+        },
+        {
+          content: drawn("quote"),
+          title: "\u0646\u0642\u0644\u200C\u0642\u0648\u0644",
+          run: () => chain().toggleBlockquote().run(),
+          active: is("blockquote"),
+          className: "flip"
+        }
+      ],
+      [
+        ...BAR_TONES.map((style2, index) => ({
+          content: index ? t(`bar.${style2}`) : el(
+            "span",
+            { className: "bar-ai" },
+            drawn("sparkle"),
+            t(`bar.${style2}`)
+          ),
+          title: t(`rewrite.${style2}`),
+          run: () => openRewrite({ style: style2 }),
+          className: "bar-tone"
+        })),
+        {
+          content: t("bar.translate"),
+          title: t("bar.translateTitle"),
+          run: () => openRewrite({ target: "auto" }),
+          className: "bar-tone"
+        },
+        {
+          content: drawn("more"),
+          title: t("bar.more"),
+          run: () => openRewrite(),
+          className: "bar-more"
+        }
+      ]
+    ]
+  });
+}
 function formatBar() {
   let button = (content, title, run3, active, className = "") => {
     let node = el(
@@ -21936,7 +22142,7 @@ function mountEditor(surface) {
       Focus2.configure({
         mode: settings.focusMode,
         // Escape closes an open sheet or the view menu first.
-        canLeave: () => sheet.hidden && viewMenu.hidden,
+        canLeave: () => sheet.hidden && viewMenu.hidden && !selectionBar?.visible,
         onChange: (mode, previous) => onFocusChange(mode, previous)
       }),
       Typewriter.configure({
@@ -21967,13 +22173,13 @@ function mountEditor(surface) {
     },
     onUpdate: () => {
       scheduleCheck(), scheduleSave(), preview.changed(), root.classList.add("typing"), clearTimeout(typingTimer), typingTimer = setTimeout(() => {
-        root.classList.remove("typing"), renderStats();
+        root.classList.remove("typing"), renderStats(), foldPanel();
       }, 1200);
     },
     onTransaction: ({ transaction }) => {
       pendingMapping && transaction.docChanged && pendingMapping.appendMapping(transaction.mapping);
       let { issues, active } = issueState(editor.state);
-      issues !== shownIssues ? renderPanel() : active !== shownActive && markActive(active), updateFormatButtons();
+      issues !== shownIssues ? renderPanel() : active !== shownActive && markActive(active), updateFormatButtons(), selectionBar?.update(transaction.docChanged);
     }
   });
 }
@@ -22067,7 +22273,7 @@ async function runCheck() {
     pendingMapping === mapping && (pendingMapping = null);
   }
 }
-var ignoreKey = (issue) => `${issue.ruleId}|${issue.original}`, filter = "all";
+var ignoreKey = (issue) => `${issue.ruleId}|${issue.original}`, filter = "all", CATEGORIES = ["correctness", "clarity", "delivery"];
 function setActive(key4, reveal = !1) {
   editor && (editor.view.dispatch(editor.state.tr.setMeta(issuesKey, { active: key4 })), key4 && reveal && (root.classList.add("show-panel"), panel.querySelector(`[data-key="${CSS.escape(key4)}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" })));
 }
@@ -22086,6 +22292,10 @@ function markActive(active) {
   for (let card of panel.querySelectorAll(".card"))
     card.classList.toggle("active", card.dataset.key === active);
 }
+var panelQuiet = !1;
+function foldPanel(quiet = panelQuiet) {
+  panelQuiet = quiet, root.classList.contains("typing") || root.classList.toggle("panel-quiet", quiet);
+}
 function renderPanel() {
   if (!editor) return;
   let { issues, active } = issueState(editor.state);
@@ -22095,10 +22305,12 @@ function renderPanel() {
     counts[issue.category] = (counts[issue.category] ?? 0) + 1;
   let words = editor.storage.characterCount?.words?.() ?? 0;
   status.textContent = issues.length ? `${issues.length.toLocaleString("fa-IR")} \u067E\u06CC\u0634\u0646\u0647\u0627\u062F` : words ? "\u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u06CC \u0646\u06CC\u0633\u062A" : "";
+  let kinds = CATEGORIES.filter((category) => counts[category]);
+  filter !== "all" && !counts[filter] && (filter = "all");
   let tabs = el(
     "div",
-    { className: "tabs", role: "tablist" },
-    ...["all", "correctness", "clarity", "engagement", "delivery"].map(
+    { className: "tabs", role: "tablist", hidden: kinds.length < 2 },
+    ...["all", ...kinds].map(
       (category) => {
         let tab = el(
           "button",
@@ -22180,7 +22392,16 @@ function renderPanel() {
     "\u0628\u0633\u062A\u0646",
     () => root.classList.remove("show-panel")
   );
-  close2.classList.add("only-narrow"), panel.replaceChildren(
+  close2.classList.add("only-narrow");
+  let quiet = !issues.length;
+  foldPanel(quiet);
+  let nothing = words ? "\u0645\u062A\u0646 \u0634\u0645\u0627 \u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u06CC \u0646\u062F\u0627\u0631\u062F." : "\u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u0647\u0627 \u0627\u06CC\u0646\u200C\u062C\u0627 \u0645\u06CC\u200C\u0622\u06CC\u0646\u062F.", strip = el("div", {
+    className: "panel-strip",
+    title: nothing,
+    "aria-label": nothing
+  });
+  strip.append(drawnIcon(words ? "check" : "sparkle")), panel.replaceChildren(
+    ...quiet ? [strip] : [],
     el("div", { className: "panel-head" }, el("h2", {}, "\u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u0647\u0627"), close2),
     tabs,
     cards.length ? el("div", { className: "cards" }, ...cards) : el(
@@ -22211,7 +22432,7 @@ function openSheet(title, ...content) {
     el("div", { className: "sheet-head" }, el("h2", {}, title), close2),
     ...content
   );
-  sheet.replaceChildren(box), sheet.hidden = !1, sheet.onclick = (event) => {
+  sheet.replaceChildren(box), sheet.hidden = !1, selectionBar?.hide(), sheet.onclick = (event) => {
     event.target === sheet && closeSheet();
   }, box.querySelector("button, select, input")?.focus();
 }
@@ -22220,7 +22441,7 @@ function closeSheet() {
 }
 var sheetClosed;
 addEventListener("keydown", (event) => {
-  event.key !== "Escape" || !event.isTrusted || (sheet.hidden ? viewMenu.hidden ? preview.open && !event.defaultPrevented && preview.element.contains(document.activeElement) ? togglePreview(!1) : !event.defaultPrevented && editor && focusModeOf(editor.state) !== "off" && editor.commands.setFocusMode("off") : (toggleViewMenu(!1), viewButton.focus()) : closeSheet());
+  event.key !== "Escape" || !event.isTrusted || (sheet.hidden ? selectionBar?.visible ? (selectionBar.hide(), editor?.commands.focus()) : viewMenu.hidden ? preview.open && !event.defaultPrevented && preview.element.contains(document.activeElement) ? togglePreview(!1) : !event.defaultPrevented && editor && focusModeOf(editor.state) !== "off" && editor.commands.setFocusMode("off") : (toggleViewMenu(!1), viewButton.focus()) : closeSheet());
 });
 var TONES = [
   "improve",
@@ -22253,11 +22474,14 @@ function textOf(doc3, from2, to) {
 ` : ""
   );
 }
-function openRewrite() {
-  editor && import("./chunks/byok-2ORWPLPI.js").then(openRewriteWithKey, () => toast(STALE));
+function openRewrite(preset) {
+  editor && import("./chunks/byok-7H56PPEQ.js").then(
+    (byok) => openRewriteWithKey(byok, preset),
+    () => toast(STALE)
+  );
 }
 var STALE = "\u0627\u06CC\u0646 \u0628\u062E\u0634 \u0628\u0627\u0632 \u0646\u0634\u062F\u061B \u0634\u0627\u06CC\u062F \xAB\u0633\u0631\u0648\xBB \u0628\u0647\u200C\u0631\u0648\u0632 \u0634\u062F\u0647 \u06CC\u0627 \u0627\u06CC\u0646\u062A\u0631\u0646\u062A \u0642\u0637\u0639 \u0627\u0633\u062A. \u0635\u0641\u062D\u0647 \u0631\u0627 \u062F\u0648\u0628\u0627\u0631\u0647 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F.";
-function openRewriteWithKey(byok) {
+function openRewriteWithKey(byok, preset) {
   if (!byok.ready(settings)) {
     let open = el(
       "button",
@@ -22276,7 +22500,7 @@ function openRewriteWithKey(byok) {
     return;
   }
   if (byok.usesShared(settings)) {
-    openRewriteShared(byok);
+    openRewriteShared(byok, preset);
     return;
   }
   let label = byok.providerLabel(settings);
@@ -22287,9 +22511,9 @@ function openRewriteWithKey(byok) {
       signal
     );
     return text2 === null ? null : { text: text2, note: `\u0628\u0627 ${label}\u060C \u0628\u0627 \u06A9\u0644\u06CC\u062F \u062E\u0648\u062F\u062A\u0627\u0646` };
-  }, label);
+  }, label, preset);
 }
-function openRewriteShared(byok) {
+function openRewriteShared(byok, preset) {
   let ownKey = el("button", { type: "button" }, t("sharedAi.useOwnKey"));
   if (ownKey.onclick = () => void openSettings("ai-settings"), !byok.sharedIntroSeen()) {
     let go = el(
@@ -22298,7 +22522,7 @@ function openRewriteShared(byok) {
       t("sharedAi.continue")
     );
     go.onclick = () => {
-      byok.markSharedIntroSeen(), closeSheet(), openRewriteShared(byok);
+      byok.markSharedIntroSeen(), closeSheet(), openRewriteShared(byok, preset);
     }, openSheet(
       t("sharedAi.introTitle"),
       el("p", { className: "note" }, t("sharedAi.optionHelp")),
@@ -22321,10 +22545,11 @@ function openRewriteShared(byok) {
       request,
       signal
     ),
-    "Claude (Sarv shared)"
+    "Claude (Sarv shared)",
+    preset
   );
 }
-function rewriteSheet(send, by) {
+function rewriteSheet(send, by, preset) {
   let range = selectedRange();
   if (!range.text.trim()) {
     toast("\u0645\u062A\u0646\u06CC \u0631\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F \u06CC\u0627 \u0645\u06A9\u0627\u0646\u200C\u0646\u0645\u0627 \u0631\u0627 \u062F\u0631 \u06CC\u06A9 \u0628\u0646\u062F \u0628\u06AF\u0630\u0627\u0631\u06CC\u062F.");
@@ -22380,7 +22605,7 @@ function rewriteSheet(send, by) {
     for (let other of chip.closest(".sheet").querySelectorAll(".chips .chip"))
       other.setAttribute("aria-pressed", String(other === chip));
     return !0;
-  }, tones = el(
+  }, chipFor = /* @__PURE__ */ new Map(), tones = el(
     "div",
     { className: "chips" },
     ...TONES.map((style2) => {
@@ -22395,7 +22620,7 @@ function rewriteSheet(send, by) {
         style: style2,
         register: settings.persianRegister,
         ...settings.englishInLatin ? { englishInLatin: !0 } : {}
-      }), chip;
+      }), chipFor.set(style2, chip), chip;
     })
   ), translate = el(
     "div",
@@ -22410,7 +22635,7 @@ function rewriteSheet(send, by) {
         operation: "translate",
         text: range.text,
         targetLanguage: target
-      }), chip;
+      }), chipFor.set(`to-${target}`, chip), chip;
     })
   ), use = el(
     "button",
@@ -22437,7 +22662,7 @@ function rewriteSheet(send, by) {
   let again = el("button", { type: "button" }, t("rewrite.anotherVersion"));
   again.onclick = () => lastRequest && run3(lastRequest);
   let copy2 = el("button", { type: "button" }, "\u0631\u0648\u0646\u0648\u0634\u062A");
-  copy2.onclick = () => void navigator.clipboard?.writeText(reply), actions.append(use, again, copy2), sheetClosed = () => controller?.abort(), openSheet(
+  if (copy2.onclick = () => void navigator.clipboard?.writeText(reply), actions.append(use, again, copy2), sheetClosed = () => controller?.abort(), openSheet(
     "\u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC \u0648 \u062A\u0631\u062C\u0645\u0647",
     el("blockquote", { className: "source", dir: "auto" }, range.text),
     el("h3", {}, "\u0644\u062D\u0646"),
@@ -22448,7 +22673,14 @@ function rewriteSheet(send, by) {
     changesRow,
     actions,
     left
-  );
+  ), preset) {
+    let key4 = "style" in preset ? preset.style : `to-${preset.target === "auto" ? translationTarget(range.text) : preset.target}`, chip = chipFor.get(key4);
+    chip?.click(), chip?.focus();
+  }
+}
+function translationTarget(text2) {
+  let persian2 = text2.match(/[\u0600-\u06FF]/gu)?.length ?? 0, latin = text2.match(/[A-Za-z]/g)?.length ?? 0;
+  return persian2 >= latin ? "en" : "fa";
 }
 var recording = null, starting = !1;
 async function dictate() {
@@ -22653,52 +22885,159 @@ function openExport() {
     )
   );
 }
-function select(label, value, options, change) {
-  let node = el(
-    "select",
-    {},
-    ...options.map(
-      ([key4, text2]) => el("option", { value: key4, selected: key4 === value }, text2)
-    )
+function segmented(label, value, options, change, bare2 = !1) {
+  let group = el("div", {
+    className: "segmented",
+    role: "group",
+    "aria-label": label
+  }), draw = (current) => group.replaceChildren(
+    ...options.map(([key4, text2, icon]) => {
+      let button = el(
+        "button",
+        { type: "button", "aria-pressed": String(key4 === current) },
+        ...icon ? [drawnIcon(icon)] : [],
+        text2
+      );
+      return button.onclick = () => {
+        key4 !== current && (draw(key4), group.querySelector('[aria-pressed="true"]')?.focus(), change(key4));
+      }, button;
+    })
   );
-  return node.onchange = () => change(node.value), el("label", { className: "field" }, el("span", {}, label), node);
+  return draw(value), bare2 ? group : el(
+    "div",
+    { className: "field" },
+    el("span", {}, label),
+    group
+  );
+}
+function drawnIcon(icon) {
+  let span = el("span", { className: "drawn", "aria-hidden": "true" });
+  return span.innerHTML = ICONS[icon], span;
+}
+function settingToggle(label, checked, change, hint) {
+  let box = el("input", { type: "checkbox", checked, role: "switch" });
+  return box.onchange = () => change(box.checked), el(
+    "label",
+    { className: "view-toggle" },
+    box,
+    el("span", {}, el("span", {}, label), hint ? el("small", {}, hint) : null)
+  );
+}
+async function applySetting(patch, recheck = !1) {
+  settings = { ...settings, ...patch }, applyLook(), await saveSetting(patch), applyLook(), recheck && runCheck();
+}
+function fontPicker(compact = !1) {
+  let list = el("div", {
+    className: compact ? "font-list compact" : "font-list",
+    role: "group",
+    "aria-label": t("settings.font")
+  }), draw = () => list.replaceChildren(
+    ...FONTS.map((font) => {
+      let button = el(
+        "button",
+        {
+          type: "button",
+          className: "font-choice",
+          "aria-pressed": String(settings.font === font.id)
+        },
+        el(
+          "span",
+          { className: "font-name", style: `font-family:${fontStack(font.id)}` },
+          t(`font.${font.id}`)
+        ),
+        compact ? null : el("small", {}, t(`font.${font.id}Note`))
+      );
+      return compact && (button.title = t(`font.${font.id}Note`)), button.onclick = () => {
+        applySetting({ font: font.id }), draw(), list.querySelector('[aria-pressed="true"]')?.focus();
+      }, button;
+    })
+  );
+  return draw(), compact ? list : el(
+    "div",
+    { className: "field" },
+    el("span", {}, t("settings.font")),
+    list
+  );
+}
+function themeChoice(compact = !1) {
+  return segmented(
+    t("settings.theme"),
+    settings.theme,
+    [
+      [
+        "system",
+        t(compact ? "settings.theme.auto" : "settings.theme.system"),
+        "device"
+      ],
+      ["light", t("settings.theme.light"), "sun"],
+      ["dark", t("settings.theme.dark"), "moon"]
+    ],
+    (theme) => void applySetting({ theme }),
+    compact
+  );
 }
 async function openSettings(section) {
-  let save = async (patch) => {
-    settings = await updateSettings(patch), applyLook(), runCheck();
-  }, categories = el(
+  let categories = el(
     "div",
-    { className: "checks" },
-    ...["correctness", "clarity", "engagement", "delivery"].map(
+    {
+      className: "chips",
+      role: "group",
+      "aria-label": t("settings.categories")
+    },
+    ...CATEGORIES.map(
       (category) => {
-        let box = el("input", {
-          type: "checkbox",
-          checked: settings.categories[category]
-        });
-        return box.onchange = () => save({
-          categories: { ...settings.categories, [category]: box.checked }
-        }), el("label", {}, box, t(`category.${category}`));
+        let chip = el(
+          "button",
+          {
+            type: "button",
+            className: "chip",
+            "aria-pressed": String(settings.categories[category])
+          },
+          t(`category.${category}`)
+        );
+        return chip.onclick = () => {
+          let on2 = chip.getAttribute("aria-pressed") !== "true";
+          chip.setAttribute("aria-pressed", String(on2)), applySetting(
+            { categories: { ...settings.categories, [category]: on2 } },
+            !0
+          );
+        }, chip;
       }
     )
-  ), dictionary = el(
-    "div",
-    { className: "words" },
+  ), dictionary = el("div", { className: "words" }), drawDictionary = () => dictionary.replaceChildren(
     ...settings.dictionary.length ? settings.dictionary.map((word) => {
-      let remove = iconButton("close", `\u0628\u0631\u062F\u0627\u0634\u062A\u0646 ${word}`, async () => {
-        await save({
-          dictionary: settings.dictionary.filter((item) => item !== word)
-        }), openSettings();
-      });
+      let remove = iconButton(
+        "close",
+        `\u0628\u0631\u062F\u0627\u0634\u062A\u0646 ${word}`,
+        async () => {
+          await applySetting(
+            {
+              dictionary: settings.dictionary.filter(
+                (item) => item !== word
+              )
+            },
+            !0
+          ), drawDictionary(), dictionary.querySelector("button")?.focus();
+        }
+      );
       return el("span", { className: "word" }, word, remove);
-    }) : [el("p", { className: "muted small" }, "\u0647\u0646\u0648\u0632 \u0648\u0627\u0698\u0647\u200C\u0627\u06CC \u0646\u06CC\u0641\u0632\u0648\u062F\u0647\u200C\u0627\u06CC\u062F.")]
-  ), speechState = el("p", { className: "muted small" }, "\u2026"), speechButton = el("button", { type: "button" });
-  speech.status().then((state) => {
+    }) : [
+      el(
+        "p",
+        { className: "muted small" },
+        "\u0647\u0646\u0648\u0632 \u0648\u0627\u0698\u0647\u200C\u0627\u06CC \u0646\u06CC\u0641\u0632\u0648\u062F\u0647\u200C\u0627\u06CC\u062F."
+      )
+    ]
+  );
+  drawDictionary();
+  let speechState = el("p", { className: "muted small" }, "\u2026"), speechButton = el("button", { type: "button" }), drawSpeech = () => void speech.status().then((state) => {
     speechState.textContent = state.ready ? "\u0645\u062F\u0644 \u06AF\u0641\u062A\u0627\u0631 \u0631\u0648\u06CC \u0627\u06CC\u0646 \u062F\u0633\u062A\u06AF\u0627\u0647 \u0627\u0633\u062A." : "\u0645\u062F\u0644 \u06AF\u0641\u062A\u0627\u0631 \u062F\u0627\u0646\u0644\u0648\u062F \u0646\u0634\u062F\u0647 \u0627\u0633\u062A.", speechButton.textContent = state.ready ? "\u067E\u0627\u06A9 \u06A9\u0631\u062F\u0646 \u0645\u062F\u0644 (\u06F2\u06F3\u06F0 \u0645\u06AF\u0627\u0628\u0627\u06CC\u062A)" : "\u062F\u0627\u0646\u0644\u0648\u062F \u0645\u062F\u0644", speechButton.onclick = async () => {
-      state.ready ? (await speech.remove(), openSettings()) : offerModel();
+      state.ready ? (await speech.remove(), drawSpeech()) : offerModel();
     };
   }).catch(() => {
     speechState.textContent = "\u0646\u0648\u0634\u062A\u0646 \u0628\u0627 \u0635\u062F\u0627 \u062F\u0631 \u0627\u06CC\u0646 \u0645\u0631\u0648\u0631\u06AF\u0631 \u06A9\u0627\u0631 \u0646\u0645\u06CC\u200C\u06A9\u0646\u062F.", speechButton.hidden = !0;
   });
+  drawSpeech();
   let backup = el("button", { type: "button" }, "\u067E\u0634\u062A\u06CC\u0628\u0627\u0646 \u0627\u0632 \u0647\u0645\u0647\u0654 \u0646\u0648\u0634\u062A\u0647\u200C\u0647\u0627");
   backup.onclick = () => saveFile(
     new Blob([JSON.stringify(exportAll())], { type: "application/json" }),
@@ -22725,7 +23064,7 @@ async function openSettings(section) {
   {
     let byok;
     try {
-      byok = await import("./chunks/byok-2ORWPLPI.js");
+      byok = await import("./chunks/byok-7H56PPEQ.js");
     } catch {
       toast(STALE);
       return;
@@ -22733,96 +23072,87 @@ async function openSettings(section) {
     account = byok.aiSettings(
       settings,
       async (patch) => {
-        settings = await updateSettings(patch);
+        await saveSetting(patch);
       },
       () => void openSettings("ai-settings")
     );
   }
-  openSheet(
-    "\u062A\u0646\u0638\u06CC\u0645\u0627\u062A",
-    el("h3", {}, "\u0646\u0645\u0627\u06CC\u0634"),
-    select(
-      "\u0642\u0644\u0645",
-      settings.font,
-      FONTS.map(
-        (font) => [
-          font.id,
-          `${t(`font.${font.id}`)} \xB7 ${t(`font.${font.id}Note`)}`
-        ]
-      ),
-      (font) => save({ font })
-    ),
-    select(
-      "\u067E\u0648\u0633\u062A\u0647",
-      settings.theme,
-      [
-        ["system", "\u0645\u0627\u0646\u0646\u062F \u062F\u0633\u062A\u06AF\u0627\u0647"],
-        ["light", "\u0631\u0648\u0634\u0646"],
-        ["dark", "\u062A\u06CC\u0631\u0647"]
-      ],
-      (theme) => save({ theme })
-    ),
-    (() => {
-      let box = el("input", {
-        type: "checkbox",
-        checked: settings.typewriterInFocus
-      });
-      return box.onchange = () => save({ typewriterInFocus: box.checked }), el(
-        "label",
-        { className: "checks" },
-        box,
-        t("settings.typewriterInFocus")
+  let sections = [
+    ["look-settings", t("settings.look")],
+    ["check-settings", t("settings.check")],
+    ["ai-settings", t("settings.ai")],
+    ["voice-settings", t("settings.voice")],
+    ["docs-settings", t("settings.docs")]
+  ], tabs = el("nav", {
+    className: "settings-nav",
+    "aria-label": t("settings.nav")
+  }), markTab = (id) => {
+    for (let tab of tabs.querySelectorAll("button"))
+      tab.setAttribute(
+        "aria-current",
+        String(tab.dataset.section === id)
       );
-    })(),
-    el("h3", {}, "\u0628\u0631\u0631\u0633\u06CC \u0645\u062A\u0646"),
-    select(
-      "\u0633\u0628\u06A9 \u0646\u0648\u0634\u062A\u0646",
+  };
+  tabs.append(
+    ...sections.map(([id, label]) => {
+      let tab = el("button", { type: "button", className: "chip" }, label);
+      return tab.dataset.section = id, tab.onclick = () => {
+        markTab(id), document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "smooth" });
+      }, tab;
+    })
+  ), openSheet(
+    "\u062A\u0646\u0638\u06CC\u0645\u0627\u062A",
+    tabs,
+    el("h3", { id: "look-settings" }, t("settings.look")),
+    fontPicker(),
+    themeChoice(),
+    settingToggle(
+      t("settings.typewriterInFocus"),
+      settings.typewriterInFocus,
+      (on2) => void applySetting({ typewriterInFocus: on2 })
+    ),
+    el("h3", { id: "check-settings" }, t("settings.check")),
+    segmented(
+      t("settings.register"),
       settings.persianRegister,
       [
-        ["auto", "\u062E\u0648\u062F\u06A9\u0627\u0631\u060C \u0627\u0632 \u0631\u0648\u06CC \u0645\u062A\u0646"],
-        ["formal", "\u0631\u0633\u0645\u06CC (\u06A9\u062A\u0627\u0628\u06CC)"],
-        ["casual", "\u0645\u062D\u0627\u0648\u0631\u0647 (\u0634\u06A9\u0633\u062A\u0647)"]
+        ["auto", t("settings.register.auto")],
+        ["formal", t("settings.register.formal")],
+        ["casual", t("settings.register.casual")]
       ],
-      (persianRegister) => save({ persianRegister })
+      (persianRegister) => void applySetting({ persianRegister }, !0)
     ),
-    (() => {
-      let box = el("input", {
-        type: "checkbox",
-        checked: settings.fixAsYouType
-      });
-      return box.onchange = () => save({ fixAsYouType: box.checked }), el(
-        "label",
-        { className: "checks" },
-        box,
-        "\u062F\u0631\u0633\u062A \u06A9\u0631\u062F\u0646 \u063A\u0644\u0637\u200C\u0647\u0627\u06CC \u062A\u0627\u06CC\u067E\u06CC \u0647\u0646\u06AF\u0627\u0645 \u0646\u0648\u0634\u062A\u0646 (\u0647\u0631 \u0627\u0635\u0644\u0627\u062D \u0631\u0627 \u0645\u06CC\u200C\u0634\u0648\u062F \u0628\u0631\u06AF\u0631\u062F\u0627\u0646\u062F)"
-      );
-    })(),
-    (() => {
-      let box = el("input", {
-        type: "checkbox",
-        checked: settings.englishInLatin
-      });
-      return box.onchange = () => save({ englishInLatin: box.checked }), el(
-        "label",
-        { className: "checks" },
-        box,
-        "\u0648\u0627\u0698\u0647\u200C\u0647\u0627\u06CC \u0627\u0646\u06AF\u0644\u06CC\u0633\u06CC\u0650 \u062C\u0627\u0646\u06CC\u0641\u062A\u0627\u062F\u0647 \u0628\u0627 \u062D\u0631\u0648\u0641 \u0627\u0646\u06AF\u0644\u06CC\u0633\u06CC (\u0631\u06CC\u06A9\u0627\u0645\u0646\u062F \u2190 recommend)"
-      );
-    })(),
-    categories,
+    settingToggle(
+      "\u062F\u0631\u0633\u062A \u06A9\u0631\u062F\u0646 \u063A\u0644\u0637\u200C\u0647\u0627\u06CC \u062A\u0627\u06CC\u067E\u06CC \u0647\u0646\u06AF\u0627\u0645 \u0646\u0648\u0634\u062A\u0646",
+      settings.fixAsYouType,
+      (on2) => void applySetting({ fixAsYouType: on2 }, !0),
+      "\u0647\u0631 \u0627\u0635\u0644\u0627\u062D \u0631\u0627 \u0645\u06CC\u200C\u0634\u0648\u062F \u0628\u0631\u06AF\u0631\u062F\u0627\u0646\u062F."
+    ),
+    settingToggle(
+      "\u0648\u0627\u0698\u0647\u200C\u0647\u0627\u06CC \u0627\u0646\u06AF\u0644\u06CC\u0633\u06CC\u0650 \u062C\u0627\u0646\u06CC\u0641\u062A\u0627\u062F\u0647 \u0628\u0627 \u062D\u0631\u0648\u0641 \u0627\u0646\u06AF\u0644\u06CC\u0633\u06CC",
+      settings.englishInLatin,
+      (on2) => void applySetting({ englishInLatin: on2 }, !0),
+      "\u0631\u06CC\u06A9\u0627\u0645\u0646\u062F \u2190 recommend"
+    ),
+    el(
+      "div",
+      { className: "field" },
+      el("span", {}, t("settings.categories")),
+      categories
+    ),
     el("h3", {}, "\u0648\u0627\u0698\u0647\u200C\u0646\u0627\u0645\u0647\u0654 \u0634\u0645\u0627"),
     dictionary,
-    el("h3", {}, "\u0646\u0648\u0634\u062A\u0646 \u0628\u0627 \u0635\u062F\u0627"),
+    ...account,
+    el("h3", { id: "voice-settings" }, "\u0646\u0648\u0634\u062A\u0646 \u0628\u0627 \u0635\u062F\u0627"),
     speechState,
-    speechButton,
-    el("h3", {}, "\u0646\u0648\u0634\u062A\u0647\u200C\u0647\u0627"),
+    el("div", { className: "row" }, speechButton),
+    el("h3", { id: "docs-settings" }, "\u0646\u0648\u0634\u062A\u0647\u200C\u0647\u0627"),
     el(
       "p",
       { className: "muted small" },
       "\u0646\u0648\u0634\u062A\u0647\u200C\u0647\u0627 \u0641\u0642\u0637 \u062F\u0631 \u0647\u0645\u06CC\u0646 \u0645\u0631\u0648\u0631\u06AF\u0631 \u0630\u062E\u06CC\u0631\u0647 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F \u0648 \u0628\u0647 \u0647\u06CC\u0686\u200C\u062C\u0627 \u0641\u0631\u0633\u062A\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u0646\u062F. \u067E\u0627\u06A9 \u06A9\u0631\u062F\u0646 \u062F\u0627\u062F\u0647\u200C\u0647\u0627\u06CC \u0627\u06CC\u0646 \u0633\u0627\u06CC\u062A \u062F\u0631 \u0645\u0631\u0648\u0631\u06AF\u0631 \u0622\u0646\u200C\u0647\u0627 \u0631\u0627 \u0647\u0645 \u067E\u0627\u06A9 \u0645\u06CC\u200C\u06A9\u0646\u062F\u061B \u06AF\u0627\u0647\u06CC \u067E\u0634\u062A\u06CC\u0628\u0627\u0646 \u0628\u06AF\u06CC\u0631\u06CC\u062F."
     ),
     el("div", { className: "row" }, backup, restoreButton, restore),
-    ...account,
     el(
       "p",
       { className: "muted small about" },
@@ -22841,7 +23171,14 @@ async function openSettings(section) {
         "\u06A9\u062A\u0627\u0628\u062E\u0627\u0646\u0647\u200C\u0647\u0627"
       )
     )
-  ), section && document.getElementById(section)?.scrollIntoView({ block: "start" });
+  );
+  let box = sheet.querySelector(".sheet"), headings = sections.map(([id]) => document.getElementById(id)).filter((node) => !!node), follow = () => {
+    let top = box.getBoundingClientRect().top + 120, current = sections[0][0];
+    for (let heading of headings)
+      heading.getBoundingClientRect().top <= top && (current = heading.id);
+    box.scrollTop + box.clientHeight >= box.scrollHeight - 4 && (current = headings.at(-1)?.id ?? current), markTab(current);
+  };
+  box.addEventListener("scroll", follow, { passive: !0 }), section && document.getElementById(section)?.scrollIntoView({ block: "start" }), follow();
 }
 async function openTextFile(file) {
   try {

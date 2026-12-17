@@ -10139,6 +10139,8 @@ ${u}`, c = n.createShaderModule({ code: d, label: t.name });
     ["اونو", "آن را"],
     ["یه", "یک"],
     ["خونه", "خانه"],
+    ["گرون", "گران"],
+    ["ارزون", "ارزان"],
     ["دیگه", "دیگر"],
     ["آره", "بله"],
     ["بهش", "به او"],
@@ -10578,10 +10580,24 @@ ${u}`, c = n.createShaderModule({ code: d, label: t.name });
       return entry;
   }
   function detectPersianRegister(text, extraCasual = 0) {
-    let casual = extraCasual, formal = 0;
-    for (let { offset, original } of tokens(text))
-      colloquialEntry(original) || new RegExp("\\p{L}\\u0650$", "u").test(original) && /^[ \t]*(?:[.!?؟…]|\n|$)/.test(text.slice(offset + original.length)) ? casual += 2 : formalMarkers.has(original.replace(new RegExp("\\p{M}", "gu"), "")) && formal++;
-    return casual > formal ? "casual" : "formal";
+    let casualVotes = 0, formalVotes = 0, casual = 0, formal = 0;
+    for (let sentence of sentences(text)) {
+      let score = sentenceScore(
+        sentence,
+        typeof extraCasual == "function" ? extraCasual(sentence) : 0
+      );
+      casual += score.casual, formal += score.formal, score.casual > score.formal ? casualVotes++ : (score.formal || score.words >= 4) && formalVotes++;
+    }
+    return typeof extraCasual == "number" && (casualVotes += extraCasual, casual += extraCasual * 2), casualVotes !== formalVotes ? casualVotes > formalVotes ? "casual" : "formal" : casual > formal ? "casual" : "formal";
+  }
+  function sentences(text) {
+    return text.match(/[^.!?؟…\n]+(?:[.!?؟…]+|\n|$)/gu) ?? [];
+  }
+  function sentenceScore(sentence, extraCasual) {
+    let casual = extraCasual * 2, formal = 0;
+    for (let { offset, original } of tokens(sentence))
+      colloquialEntry(original) || new RegExp("\\p{L}\\u0650$", "u").test(original) && /^[ \t]*(?:[.!?؟…]|\n|$)/.test(sentence.slice(offset + original.length)) ? casual += 2 : formalMarkers.has(original.replace(new RegExp("\\p{M}", "gu"), "")) && formal++;
+    return { casual, formal, words: tokens(sentence).length };
   }
   function persianRegisterIssues(text, options = {}, detected) {
     let mode = options.persianRegister ?? "auto", register = mode === "auto" ? detected ?? detectPersianRegister(text) : mode, dictionary = new Set(
@@ -10864,6 +10880,21 @@ ${u}`, c = n.createShaderModule({ code: d, label: t.name });
         "حروف عربی",
         "spelling"
       );
+    let LATIN_MARK = { ",": "،", ";": "؛" };
+    for (let match of prose.matchAll(
+      new RegExp(`(?<=${PERSIAN}) *([,;،؛]) *(?=${PERSIAN})`, "gu")
+    )) {
+      let mark = match[1], persianMark = LATIN_MARK[mark] ?? mark, replacement = `${persianMark} `;
+      match[0] !== replacement && add(
+        "fa-comma",
+        match.index,
+        match[0],
+        replacement,
+        LATIN_MARK[mark] ? `در متن فارسی «${persianMark}» به کار می‌رود؛ پیش از آن فاصله نمی‌آید و پس از آن می‌آید.` : `پیش از «${persianMark}» فاصله نمی‌آید و پس از آن می‌آید.`,
+        LATIN_MARK[mark] ? "ویرگول فارسی" : "فاصله با ویرگول",
+        "grammar"
+      );
+    }
     return issues.sort((a, b) => a.offset - b.offset);
   }
   function persianIssues(text, matches, options = {}, extra = [], detected) {
@@ -12223,7 +12254,7 @@ ${u}`, c = n.createShaderModule({ code: d, label: t.name });
           throw new Error("Invalid grammar result.");
         let matches = ltByteMatches(input, result.matches), mode = options.persianRegister ?? "auto", register = mode !== "auto" ? mode : detectPersianRegister(
           text,
-          speller ? colloquialWordCount(text, speller) : 0
+          speller ? (sentence) => colloquialWordCount(sentence, speller) : 0
         ), checked = persianIssues(
           text,
           matches,
