@@ -23,16 +23,23 @@
 }
 
 :root {
-  --paper: #f7efdc;
-  --ink: #1f3527;
-  --ink-soft: #485b4b;
-  --leaf: #1d6a3d;
-  --leaf-deep: #18452f;
-  --cream: #f7efdc;
-  --cream-soft: #dfe7cf;
-  --sun: #f3a42c;
-  --sun-soft: #f7b84f;
-  --rule: rgb(31 53 39 / 0.14);
+  /* One ink blue on white, and one warm thing: the red نقطه. The same
+     colours as Sarv (src/theme.ts there). */
+  color-scheme: light dark;
+  --page: #ffffff;
+  --ink: #0d1033;
+  --ink-soft: #4b4f72;
+  --accent: #1a27c9;
+  --accent-deep: #111a94;
+  --on-accent: #ffffff;
+  --band: #f5f6fd;
+  --rule: #dcdff0;
+  --nuqta: #f0522b;
+  /* The printed garden. */
+  --print-ink: #1a27c9;
+  --print-paper: #ffffff;
+  --still: url("garden-day.png");
+  --still-tall: url("garden-day-tall.png");
 
   --display: "Baaqcheh Dastkhat", "Baaqcheh Parastoo", sans-serif;
   --ui: "Baaqcheh Dastkhat", system-ui, sans-serif;
@@ -52,7 +59,23 @@
   --step-dt: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem);
   --space-section: clamp(4.5rem, 3rem + 6vw, 8rem);
 
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #080a1e;
+    --ink: #eceeff;
+    --ink-soft: #b3b7d6;
+    --accent: #a3acff;
+    --accent-deep: #c5cbff;
+    --on-accent: #0a0d33;
+    --band: #0f1230;
+    --rule: #232748;
+    --nuqta: #ff6b45;
+    --print-ink: #080a1e;
+    --print-paper: #e9ecff;
+    --still: url("garden-night.png");
+    --still-tall: url("garden-night-tall.png");
+  }
 }
 /* English pages: Latin in Parastoo throughout; Persian words keep Dastkhat. */
 :root:lang(en) {
@@ -72,7 +95,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
-  scrollbar-color: rgb(31 53 39 / 0.35) var(--paper);
+  scrollbar-color: var(--accent) var(--page);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -81,7 +104,7 @@ html {
 }
 body {
   margin: 0;
-  background: var(--paper) var(--grain);
+  background: var(--page);
   color: var(--ink);
   font: 400 var(--step-body) / 2 var(--text);
   -webkit-font-smoothing: antialiased;
@@ -91,8 +114,8 @@ body:lang(en) {
   line-height: 1.6;
 }
 ::selection {
-  background: var(--sun);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 a {
   color: inherit;
@@ -103,7 +126,7 @@ a:hover {
   text-decoration-thickness: 2.5px;
 }
 :focus-visible {
-  outline: 3px solid var(--sun);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -131,7 +154,7 @@ dt {
   inset-inline-start: 1rem;
   top: -4rem;
   background: var(--ink);
-  color: var(--cream);
+  color: var(--page);
   font-family: var(--ui);
   padding: 0.5rem 1rem;
   border-radius: 8px;
@@ -151,16 +174,22 @@ dt {
   gap: clamp(1.25rem, 3vw, 2.5rem);
   min-height: 3.75rem;
   padding-inline: var(--edge);
-  background: var(--paper) var(--grain);
+  background: var(--page);
   border-bottom: 1.5px solid var(--rule);
   font-family: var(--ui);
 }
 .mark {
-  font: 850 1.75rem/1 var(--display);
-  color: var(--leaf);
+  color: var(--accent);
   text-decoration: none;
-  /* Dastkhat's tall ascent sits the word high; nudge it onto the nav's centre. */
-  padding-block: 0.1rem 0.3rem;
+}
+/* The name, drawn (from Dastkhat) so its five dots can be red. */
+.word {
+  height: 2.5rem;
+  width: auto;
+}
+.dot,
+.seed {
+  fill: var(--nuqta);
 }
 .nav nav {
   display: flex;
@@ -169,8 +198,7 @@ dt {
   font-size: 0.9375rem;
   font-weight: 500;
 }
-.nav nav a,
-.lang {
+.nav nav a {
   white-space: nowrap;
   color: var(--ink-soft);
   text-decoration: none;
@@ -183,20 +211,102 @@ dt {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
 }
+/* The language switch: «ب» and "i" share one red dot. Under the ب the page is
+   Persian, over the i it is English; reach for it and the dot swings across.
+   (Letters drawn from Dastkhat; the swing's path runs between them.) */
 .lang {
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1;
-  border: 1.5px solid rgb(31 53 39 / 0.25);
-  border-radius: 999px;
-  padding: 0.5rem 0.95rem 0.55rem;
+  --on-fa: translate(1900px, 440px);
+  --on-en: translate(252px, -1426px);
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  /* The letters, not their margin, meet the page's edge. */
+  margin-inline-end: calc((2.041rem - 2.75rem) / 2);
 }
-.lang:hover {
-  color: var(--ink);
-  border-color: var(--ink);
+.lang svg {
+  height: 1.875rem;
+  width: auto;
+  overflow: visible;
+}
+.lang path {
+  fill: color-mix(in srgb, var(--ink) 54%, var(--page));
+  transition: fill 0.25s;
+}
+/* The language of the page is in ink; the other waits, undotted. */
+.lang[hreflang="en"]:not(:hover, :focus-visible) .fa,
+.lang[hreflang="fa"]:not(:hover, :focus-visible) .en {
+  fill: var(--ink);
+}
+.lang[hreflang="en"]:is(:hover, :focus-visible) .en,
+.lang[hreflang="fa"]:is(:hover, :focus-visible) .fa {
+  fill: var(--accent);
+}
+.lang .hop .dot {
+  fill: var(--nuqta);
+}
+.lang[hreflang="en"] .hop,
+.lang[hreflang="fa"]:is(:hover, :focus-visible) .hop {
+  transform: var(--on-fa);
+  animation: to-fa 0.6s linear;
+}
+.lang[hreflang="fa"] .hop,
+.lang[hreflang="en"]:is(:hover, :focus-visible) .hop {
+  transform: var(--on-en);
+  animation: to-en 0.6s linear;
+}
+.lang .hop .dot {
+  animation: land 0.6s;
+}
+.lang:is(:hover, :focus-visible) .hop .dot {
+  animation: land-over 0.6s;
+}
+@keyframes to-en {
+  0% { transform: translate(1900px, 440px); }
+  5.6% { transform: translate(1755px, 506px); }
+  11.1% { transform: translate(1549px, 600px); }
+  16.7% { transform: translate(1277px, 672px); }
+  22.3% { transform: translate(974px, 563px); }
+  27.9% { transform: translate(754px, 283px); }
+  33.4% { transform: translate(704px, -95px); }
+  39% { transform: translate(704px, -489px); }
+  44.6% { transform: translate(674px, -883px); }
+  50.1% { transform: translate(630px, -1263px); }
+  55.7% { transform: translate(554px, -1616px); }
+  61.3% { transform: translate(419px, -1913px); }
+  66.9% { transform: translate(265px, -1811px); }
+  72.4% { transform: translate(250px, -1585px); }
+  78%, to { transform: translate(252px, -1426px); }
+}
+@keyframes to-fa {
+  0% { transform: translate(252px, -1426px); }
+  5.6% { transform: translate(250px, -1585px); }
+  11.1% { transform: translate(265px, -1811px); }
+  16.7% { transform: translate(419px, -1913px); }
+  22.3% { transform: translate(554px, -1616px); }
+  27.9% { transform: translate(630px, -1263px); }
+  33.4% { transform: translate(674px, -883px); }
+  39% { transform: translate(704px, -489px); }
+  44.6% { transform: translate(704px, -95px); }
+  50.1% { transform: translate(754px, 283px); }
+  55.7% { transform: translate(974px, 563px); }
+  61.3% { transform: translate(1277px, 672px); }
+  66.9% { transform: translate(1549px, 600px); }
+  72.4% { transform: translate(1755px, 506px); }
+  78%, to { transform: translate(1900px, 440px); }
+}
+@keyframes land {
+  76% { transform: none; }
+  86% { transform: scale(1.3, 0.65); }
+}
+/* The same under a second name, so that it starts over each way. */
+@keyframes land-over {
+  76% { transform: none; }
+  86% { transform: scale(1.3, 0.65); }
 }
 
-/* Buttons and links. The button's corners are uneven on purpose: cut paper. */
+/* Buttons and links. */
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -210,36 +320,22 @@ dt {
   font-size: 1.0625rem;
   line-height: 1.5;
   text-decoration: none;
-  color: var(--cream);
-  background: var(--leaf);
-  padding: 0.7rem 1.65rem 0.75rem;
-  border-radius: 14px 18px 12px 20px;
-  box-shadow: 0 2px 0 rgb(24 69 47 / 0.3), 0 10px 20px -10px rgb(24 69 47 / 0.6);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s, box-shadow 0.3s;
+  color: var(--on-accent);
+  background: var(--accent);
+  padding: 0.75rem 1.75rem 0.8rem;
+  border-radius: 4px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s;
 }
 .btn:hover {
-  background: var(--leaf-deep);
-  transform: translateY(-2px) rotate(-0.6deg);
-  box-shadow: 0 3px 0 rgb(24 69 47 / 0.3), 0 14px 24px -10px rgb(24 69 47 / 0.6);
+  background: var(--accent-deep);
+  transform: translateY(-2px);
 }
 .btn:active {
   transform: translateY(0);
 }
-.btn.on-dark {
-  background: var(--sun);
-  color: var(--ink);
-  box-shadow: 0 2px 0 rgb(0 0 0 / 0.2), 0 10px 20px -10px rgb(0 0 0 / 0.5);
-}
-.btn.on-dark:hover {
-  background: var(--sun-soft);
-}
 .link {
   font-weight: 600;
   font-size: 1.0625rem;
-  color: var(--ink);
-}
-.link.on-dark {
-  color: var(--cream);
 }
 @media (prefers-reduced-motion: reduce) {
   .btn,
@@ -252,52 +348,106 @@ dt {
 /* Hero: the whole first view is the garden, the name written over the sky. */
 .hero {
   position: relative;
-  min-height: clamp(38rem, calc(100svh - 3.75rem), 62rem);
+  min-height: clamp(36rem, calc(100svh - 3.75rem), 72rem);
   overflow: hidden;
   isolation: isolate;
-}
-.scene,
-.scene img,
-.scene canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  background: var(--print-ink);
+  color: var(--print-paper);
 }
 .scene {
+  position: absolute;
+  inset: 0;
   z-index: -1;
+  background: var(--still) left bottom / cover;
+  image-rendering: pixelated;
 }
-/* The canvas waits, invisible, until the garden script marks the hero ready;
-   then it fades in over the drawn poster, which fades away beneath it. */
-.scene canvas {
-  opacity: 0;
-}
-.scene img {
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.hero[data-garden="ready"] .scene canvas {
-  opacity: 1;
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.hero[data-garden="ready"] .scene img {
-  opacity: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .scene img,
-  .hero[data-garden="ready"] .scene canvas {
-    transition: none;
+/* The script is about to draw the same garden: no still picture first, unless
+   it says it can't. */
+@media (scripting: enabled) {
+  .hero:not([data-garden="still"]) .scene {
+    background: none;
   }
 }
+.scene canvas {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.hero[data-garden="still"] canvas {
+  visibility: hidden;
+}
 .hero-copy {
-  position: relative;
   margin-inline: var(--edge);
-  padding-top: clamp(2.5rem, 7vh, 5.5rem);
+  padding-top: clamp(1.75rem, 6vh, 4.5rem);
+}
+.hero .btn {
+  background: var(--print-paper);
+  color: var(--print-ink);
+}
+.hero :focus-visible {
+  outline-color: var(--print-paper);
 }
 h1 {
   margin: 0;
   font: 850 var(--step-h1) / 1.05 var(--display);
-  color: var(--leaf);
+  color: var(--accent);
   letter-spacing: 0;
+}
+.hero h1 {
+  color: inherit;
+}
+.name {
+  display: block;
+}
+.name .word {
+  height: auto;
+  width: clamp(17rem, 31vw, 30rem);
+  /* The dots fall from above the word, so they may leave its box. */
+  overflow: visible;
+}
+/* The name as text, for screen readers, search and find-in-page. */
+.hush {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The five dots drop into the name in reading order: ب, غ, then چ's three. */
+.fall .dot {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fall 0.85s calc(0.25s + var(--n) * 0.2s) both;
+}
+@keyframes fall {
+  0% {
+    transform: translateY(-3400px) scale(0.8, 1.35);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.75);
+  }
+  46% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  58% {
+    transform: scale(1.3, 0.68);
+    animation-timing-function: ease-out;
+  }
+  76% {
+    transform: translateY(-90px) scale(0.95, 1.07);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .hop,
+  .sway,
+  .seed {
+    animation: none !important;
+  }
 }
 .lede {
   max-width: 34rem;
@@ -305,32 +455,17 @@ h1 {
   margin: 0.75rem 0 2rem;
   font-size: var(--step-lede);
   line-height: 1.75;
-  color: var(--ink);
 }
 :lang(en) .lede {
   line-height: 1.45;
 }
-/* Keep the hero lede clear of the tall cypress at mid widths (768 on /en/). */
-@media (min-width: 761px) {
-  .hero .lede {
-    max-width: min(34rem, 55vw);
-  }
+.hero .lede {
+  max-width: min(26rem, 90%);
 }
 
-/* The garden section: a deep green sheet torn along its top edge. */
+/* The garden section: the page the print runs out into. */
 .garden {
-  position: relative;
-  background: var(--leaf-deep) var(--grain);
-  color: var(--cream);
   padding: var(--space-section) 0 clamp(3.5rem, 2.5rem + 4vw, 6rem);
-}
-.tear {
-  position: absolute;
-  top: -1.8rem;
-  left: 0;
-  width: 100%;
-  height: 2rem;
-  fill: var(--leaf-deep);
 }
 h2 {
   font: 850 var(--step-h2) / 1.25 var(--display);
@@ -346,26 +481,45 @@ h2 {
 .tree-art {
   width: 100%;
   height: auto;
-  margin-top: -5rem;
+}
+.sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from {
+    transform: skewX(-1.1deg);
+  }
+  to {
+    transform: skewX(1.6deg);
+  }
 }
 h3 {
   font: 850 var(--step-h3) / 1.1 var(--display);
   margin: 0;
-  color: var(--cream);
+  color: var(--accent);
+}
+h3 a {
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-decoration-thickness: 2px;
+}
+h3 a:hover {
+  text-decoration-color: currentColor;
+}
+.tree-link .dot {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tree-link:hover .dot,
+.tree:has(h3 a:hover) .tree-link .dot {
+  transform: translateY(-46px);
 }
 .tree-what {
   margin: 0.35rem 0 1.25rem;
   font: 700 1.25rem/1.5 var(--ui);
-  color: var(--sun);
 }
 .tree-body > p:not(.tree-what) {
   margin: 0 0 2rem;
-  color: var(--cream-soft);
-  /* Light text on dark: a touch more air between lines. */
-  line-height: 2.05;
-}
-:lang(en) .tree-body > p:not(.tree-what) {
-  line-height: 1.7;
 }
 .seeds {
   display: flex;
@@ -373,8 +527,7 @@ h3 {
   gap: 1.25rem;
   margin-top: clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
   padding-top: 2rem;
-  border-top: 1.5px dashed rgb(247 239 220 / 0.25);
-  color: var(--cream-soft);
+  border-top: 1px solid var(--rule);
 }
 .seeds p {
   margin: 0;
@@ -383,20 +536,22 @@ h3 {
 .seeds strong {
   font-family: var(--ui);
   font-weight: 700;
-  color: var(--cream);
+  color: var(--accent);
 }
 .sprout {
   width: 4rem;
   height: 4rem;
   flex: none;
+  color: var(--accent);
 }
 
-/* Ways: three short rules, written on paper. */
+/* Ways: three short rules. */
 .ways {
+  background: var(--band);
   padding: var(--space-section) 0;
 }
 .ways h2 {
-  color: var(--leaf);
+  color: var(--accent);
 }
 .ways dl {
   display: grid;
@@ -410,12 +565,8 @@ h3 {
   }
 }
 .ways dt {
-  display: inline;
   font: 850 var(--step-dt) / 1.4 var(--display);
   color: var(--ink);
-  background: linear-gradient(transparent 60%, rgb(243 164 44 / 0.45) 60%, rgb(243 164 44 / 0.45) 90%, transparent 90%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 .ways dd {
   margin: 0.75rem 0 0;
@@ -425,8 +576,9 @@ h3 {
 
 /* Footer */
 .foot {
-  background: var(--ink);
-  color: var(--cream-soft);
+  background: var(--print-ink);
+  color: var(--print-paper);
+  border-top: 1px solid var(--rule);
   padding: 2.25rem 0 2.5rem;
   font: 500 0.9375rem/1.6 var(--ui);
 }
@@ -438,38 +590,25 @@ h3 {
   gap: 1rem 2rem;
 }
 .mark.small {
-  font-size: 1.5rem;
-  color: var(--cream);
+  color: inherit;
 }
 .foot nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.75rem;
 }
-.foot a {
-  color: var(--cream-soft);
-}
-.foot a:hover {
-  color: var(--cream);
-}
 
 /* English home: the Persian name stays the mark, with a Latin line under it. */
-/* The «چ» dots hang low, so the Persian line gets its own taller box. */
-h1 [lang="fa"] {
-  display: block;
-  line-height: 1.3;
-}
 h1 .latin {
   display: block;
-  margin-top: 0;
+  width: fit-content;
+  margin-top: 0.5rem;
   font: 700 var(--step-lede) / 1.3 var(--text);
-  color: var(--ink-soft);
 }
 h3 [lang="fa"] {
   font-family: "Baaqcheh Dastkhat", sans-serif;
   font-weight: 850;
   font-size: 0.8em;
-  color: var(--sun);
   margin-inline-start: 0.3em;
 }
 :lang(en) h2,
@@ -512,7 +651,7 @@ h3 [lang="fa"] {
   padding-top: 0;
 }
 .credits h2 {
-  color: var(--leaf);
+  color: var(--accent);
   margin-bottom: 1.5rem;
 }
 .credits .wrap > p {
@@ -538,7 +677,7 @@ h3 [lang="fa"] {
 }
 .credit-list h3 [lang="fa"] {
   font-size: 0.9em;
-  color: var(--leaf);
+  color: var(--accent);
 }
 .credit-list p {
   margin: 0;
@@ -549,7 +688,7 @@ h3 [lang="fa"] {
   margin-top: 0.5rem;
   margin-inline-end: 1.1rem;
   font: 500 0.875rem/1.6 var(--ui);
-  color: var(--leaf);
+  color: var(--accent);
 }
 .credits .wrap > .note {
   max-width: var(--measure);
@@ -558,23 +697,24 @@ h3 [lang="fa"] {
   color: var(--ink-soft);
 }
 
-/* Narrow screens: the garden goes under the words instead of behind them. */
+/* Narrow screens: words above, garden below, one sky behind both. */
 @media (max-width: 760px) {
   .hero {
-    min-height: 0;
-    display: flex;
-    flex-direction: column-reverse;
+    min-height: max(42rem, calc(100svh - 3.75rem));
   }
   .scene {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    height: auto;
-    margin-top: -2rem;
+    background-image: var(--still-tall);
   }
   .hero-copy {
-    padding-top: 2.25rem;
+    padding-top: 2rem;
   }
   .nav .wide {
+    display: none;
+  }
+}
+/* The narrowest phones keep one link beside the name and the language. */
+@media (max-width: 380px) {
+  .nav nav a + a {
     display: none;
   }
 }
@@ -582,9 +722,8 @@ h3 [lang="fa"] {
   .tree {
     grid-template-columns: 1fr;
   }
-  .tree-art {
+  .tree-link {
     order: -1;
     width: 8.5rem;
-    margin: 0 0 1.25rem;
   }
 }
