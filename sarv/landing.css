@@ -1,17 +1,20 @@
-/* Sarv's landing and privacy pages. No script runs here, so the colour
-   tokens are copied from src/theme.ts (themeStyles) instead of injected. */
+/* Sarv's landing and privacy pages. The colour tokens are copied from
+   src/theme.ts (themeStyles); the only script here draws the garden. */
 :root {
   color-scheme: light dark;
-  --bg: #fdfbf7;
-  --fg: #17201c;
-  --muted: #5c655f;
-  --line: #e7e2d8;
-  --subtle: #f5f1e8;
-  --hover: #eee8dc;
-  --accent: #17634f;
-  --on-accent: #ffffff;
-  --accent-dark: #0e4a3b;
-  --focus: #2b8c71;
+  --bg: #ffffff;
+  --fg: #0d1033;
+  --muted: #5b5f80;
+  --line: #dcdff0;
+  --accent: #1a27c9;
+  --accent-dark: #111a94;
+  --focus: #4a57f0;
+  --nuqta: #f0522b;
+  /* The garden: ink, paper, and whether the stars are out. */
+  --ink: #1a27c9;
+  --paper: #ffffff;
+  --night: 0;
+  --still: url("scene-day.png");
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --fast: 140ms;
   --font: "Sarv Estedad", Vazirmatn, "Segoe UI", Tahoma, "Geeza Pro",
@@ -19,16 +22,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111715;
-    --fg: #eaeee9;
-    --muted: #a3ada8;
-    --line: #29332f;
-    --subtle: #19211e;
-    --hover: #222d29;
-    --accent: #62cfac;
-    --on-accent: #06251c;
-    --accent-dark: #8fe0c5;
-    --focus: #62cfac;
+    --bg: #080a1e;
+    --fg: #eceeff;
+    --muted: #9da1c4;
+    --line: #232748;
+    --accent: #a3acff;
+    --accent-dark: #c5cbff;
+    --focus: #a3acff;
+    --nuqta: #ff6b45;
+    --ink: #070a20;
+    --paper: #e9ecff;
+    --night: 1;
+    --still: url("scene-night.png");
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -79,97 +84,177 @@ a:hover {
   border-radius: 6px;
 }
 
-/* The mark and the name */
+/* The mark and the name (privacy page) */
 .brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   margin: 0 0 28px;
   color: inherit;
   text-decoration: none;
 }
 .brand img {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
+  width: 36px;
+  height: 36px;
   flex: none;
 }
 .brand .name {
-  margin: 0;
-  font-size: 44px;
+  font-size: 24px;
   font-weight: 800;
   line-height: 1;
 }
-.brand.wordmark img {
-  width: 112px;
-  height: 137px;
-  border-radius: 26px;
-}
-.brand.small img {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-}
-.brand.small .name {
-  font-size: 24px;
-}
 
-/* Landing */
+/* The garden */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 580px;
+  overflow: hidden;
+  background: var(--ink) var(--still) center bottom / cover;
+  color: var(--paper);
+  image-rendering: pixelated;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+/* With scripts the garden opens in the dark and the sun rises on it, so the
+   still picture must not flash first. .still: no WebGL after all. */
+@media (scripting: enabled) {
+  :root:not(.still) .hero {
+    background-image: none;
+  }
+}
+.still .scene {
+  display: none;
+}
+/* The sky ends at the horizon, so the sun rises and sets behind it. */
+.sky {
+  position: absolute;
+  inset: 0 0 27%;
+  overflow: hidden;
+}
+.sun {
+  --size: clamp(26px, 4.6vh, 44px);
+  position: absolute;
+  left: calc(50% - var(--size) / 2);
+  bottom: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  /* Where it rests: 8.5% of the hero above the horizon. */
+  transform: translateY(max(-8.5svh, -100vh));
+}
+.sun path {
+  fill: var(--nuqta);
+  stroke: var(--ink);
+  stroke-width: 7;
+}
+/* Up to the garden Sarv grows in. */
+.garden-link {
+  position: absolute;
+  z-index: 1;
+  top: max(10px, env(safe-area-inset-top));
+  inset-inline-start: max(12px, env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  /* A plate of plain sky: on wide screens a tree stands behind it. */
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 19px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.garden-link:hover {
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: var(--nuqta);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4em;
+}
+.hero-copy {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: max(clamp(28px, 8vh, 84px), env(safe-area-inset-top)) 20px 0;
+  text-align: center;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(84px, 17vh, 168px);
+  font-weight: 900;
+  line-height: 1.05;
+}
 .lede {
-  margin: 0 0 12px;
-  font-size: 22px;
+  margin: 6px 0 24px;
+  max-width: 24em;
+  font-size: clamp(17px, 2.6vh, 23px);
   line-height: 1.7;
-  font-weight: 600;
-}
-.features {
-  margin: 0 0 32px;
-  padding: 0;
-  list-style: none;
-  color: var(--fg);
-}
-.features li {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-}
-.features li:last-child {
-  border-bottom: 0;
+  font-weight: 500;
+  text-wrap: balance;
 }
 .start {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 10px 30px;
-  border-radius: 12px;
-  background: var(--accent);
-  color: var(--on-accent);
+  min-height: 54px;
+  padding: 10px 32px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
-  transition:
-    background var(--fast) var(--ease),
-    transform var(--fast) var(--ease);
+  transition: transform var(--fast) var(--ease);
 }
 .start:hover {
-  background: var(--accent-dark);
-  color: var(--on-accent);
+  color: var(--ink);
+  transform: translateY(-2px);
 }
 .start:active {
   transform: scale(0.98);
 }
+.hero :focus-visible {
+  outline-color: var(--paper);
+}
+
+/* What it does */
+.features {
+  margin: 0;
+  padding: clamp(24px, 6vh, 64px) 0 0;
+  list-style: none;
+}
+.features li {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(19px, 2.4vw, 25px);
+  font-weight: 700;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.features li:last-child {
+  border-bottom: 0;
+}
 .privacy {
-  margin-top: 44px;
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--subtle);
+  margin-top: 40px;
 }
 .privacy h2 {
-  margin: 0 0 6px;
-  font-size: 19px;
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 800;
 }
 .privacy p {
   margin: 0;
+}
+::selection {
+  background: var(--accent);
+  color: var(--bg);
 }
 
 /* Privacy page */
@@ -223,16 +308,6 @@ footer a {
   }
   .page {
     padding-top: max(28px, env(safe-area-inset-top));
-  }
-  .brand .name {
-    font-size: 38px;
-  }
-  .lede {
-    font-size: 20px;
-  }
-  .start {
-    display: flex;
-    width: 100%;
   }
   h1 {
     font-size: 27px;

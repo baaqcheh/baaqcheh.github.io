@@ -1,11 +1,15 @@
 import {
   ICONS,
+  annotate,
+  ask,
   el,
   iconButton,
+  isOn,
   setUiLanguage,
   t,
+  threeDots,
   toast
-} from "./chunks/chunk-FUOTJ2G2.js";
+} from "./chunks/chunk-IR62SGYS.js";
 import "./chunks/chunk-5J3HIRIZ.js";
 
 // node_modules/@tiptap/core/dist/rolldown-runtime-D7D4PA-g.js
@@ -18043,8 +18047,8 @@ async function updateSettings(patch) {
 
 // src/theme.ts
 var themeStyles = `
-:root,:host{color-scheme:light;--bg:#fdfbf7;--fg:#17201c;--muted:#68716c;--line:#e7e2d8;--subtle:#f5f1e8;--hover:#eee8dc;--tint:#e3f1ea;--accent:#17634f;--on-accent:#fff;--saffron:#f2ae2e;--shadow:0 22px 50px -18px #12382c33,0 2px 8px #12382c0f;--green:var(--accent);--green-dark:#0e4a3b;--focus:#2b8c71;--font:"Sarv Estedad",Vazirmatn,"Segoe UI",Tahoma,"Geeza Pro",sans-serif;--ease:cubic-bezier(.22,1,.36,1);--spring:linear(0,.06,.24 6%,.67 14%,.93 22%,1.04 30%,1.06 36%,1.03 46%,1 60%,.995 75%,1);--fast:140ms;--mid:260ms;--slow:460ms}
-:root[data-theme=dark],:host([data-theme=dark]){color-scheme:dark;--bg:#111715;--fg:#eaeee9;--muted:#98a29d;--line:#29332f;--subtle:#19211e;--hover:#222d29;--tint:#15302a;--accent:#62cfac;--on-accent:#06251c;--saffron:#f5bd4f;--shadow:0 22px 50px -18px #000a,0 2px 8px #0006;--green-dark:#8fe0c5;--focus:#62cfac}
+:root,:host{color-scheme:light;--bg:#ffffff;--fg:#0d1033;--muted:#5b5f80;--line:#dcdff0;--subtle:#f5f6fd;--hover:#e9ebf9;--tint:#e4e7ff;--accent:#1a27c9;--on-accent:#fff;--nuqta:#f0522b;--shadow:0 22px 50px -18px #0d103333,0 2px 8px #0d10330f;--green:var(--accent);--accent-dark:#111a94;--focus:#4a57f0;--font:"Sarv Estedad",Vazirmatn,"Segoe UI",Tahoma,"Geeza Pro",sans-serif;--ease:cubic-bezier(.22,1,.36,1);--spring:linear(0,.06,.24 6%,.67 14%,.93 22%,1.04 30%,1.06 36%,1.03 46%,1 60%,.995 75%,1);--fast:140ms;--mid:260ms;--slow:460ms}
+:root[data-theme=dark],:host([data-theme=dark]){color-scheme:dark;--bg:#080a1e;--fg:#eceeff;--muted:#9da1c4;--line:#232748;--subtle:#0f1230;--hover:#1a1e44;--tint:#1c2258;--accent:#a3acff;--on-accent:#0a0d33;--nuqta:#ff6b45;--shadow:0 22px 50px -18px #000a,0 2px 8px #0006;--accent-dark:#c5cbff;--focus:#a3acff}
 @media(prefers-reduced-motion:reduce){:root,:host{--fast:1ms;--mid:1ms;--slow:1ms;--spring:linear(0,1)}}
 `;
 function resolvedTheme(theme) {
@@ -18143,7 +18147,7 @@ function textMap(doc3) {
 }
 
 // app/src/issues.ts
-var issuesKey = new PluginKey("sarv-issues");
+var issuesKey = new PluginKey("sarv-issues"), jevClass = (issue) => issue.jev !== void 0 && issue.jev < 0.2 ? " jev-unlikely" : "";
 function decorate(doc3, issues, active) {
   return DecorationSet.create(
     doc3,
@@ -18152,7 +18156,7 @@ function decorate(doc3, issues, active) {
         issue.from,
         issue.to,
         {
-          class: `sarv-issue sarv-${issue.category}${issue.key === active ? " is-active" : ""}`,
+          class: `sarv-issue sarv-${issue.category}${issue.key === active ? " is-active" : ""}${jevClass(issue)}`,
           "data-issue": issue.key
         },
         { key: issue.key }
@@ -18636,7 +18640,7 @@ async function getWorker2() {
     pending2.get(data.id)?.(data), pending2.delete(data.id);
   }, worker2;
 }
-async function ask(message, transfer = [], timeout) {
+async function ask2(message, transfer = [], timeout) {
   let target = await getWorker2();
   return new Promise((resolve, reject) => {
     let id = ++nextId2, timer = timeout === void 0 ? void 0 : setTimeout(() => {
@@ -18648,19 +18652,19 @@ async function ask(message, transfer = [], timeout) {
   });
 }
 var speech = {
-  status: () => ask({ type: "status" }),
+  status: () => ask2({ type: "status" }),
   download(progress) {
-    return onProgress = progress, ask({ type: "download" }).finally(() => onProgress = void 0);
+    return onProgress = progress, ask2({ type: "download" }).finally(() => onProgress = void 0);
   },
-  remove: () => ask({ type: "delete" }),
-  transcribe: (audio, englishInLatin = !1) => ask({ type: "transcribe", audio, englishInLatin }, [
+  remove: () => ask2({ type: "delete" }),
+  transcribe: (audio, englishInLatin = !1) => ask2({ type: "transcribe", audio, englishInLatin }, [
     audio.buffer
   ]),
   /** Transcribes while the person speaks: `push` each piece of audio as it
    * is recorded; `partial` hears the text so far about once a second. */
   async live(englishInLatin, partial) {
     let stream = ++nextStream, target = await getWorker2();
-    partials.set(stream, partial), await ask({ type: "stream-start", stream, englishInLatin }, [], 3e3).catch(
+    partials.set(stream, partial), await ask2({ type: "stream-start", stream, englishInLatin }, [], 3e3).catch(
       (error) => {
         throw partials.delete(stream), error;
       }
@@ -18673,7 +18677,7 @@ var speech = {
       async stop() {
         open = !1;
         try {
-          let { text: text2 } = await ask({ type: "stream-stop", stream });
+          let { text: text2 } = await ask2({ type: "stream-stop", stream });
           return text2;
         } finally {
           partials.delete(stream);
@@ -21680,6 +21684,7 @@ function readingMinutes(words, wpm = 200) {
 }
 
 // app/src/main.ts
+var HAS_HOME = !0;
 setUiLanguage("fa");
 document.documentElement.lang = "fa";
 document.documentElement.dir = "rtl";
@@ -21753,8 +21758,13 @@ function showEditor() {
     el(
       "div",
       { className: "sidebar-head" },
-      el("img", { src: "brand/logo.svg", alt: "", className: "brand" }),
-      el("strong", {}, "\u0633\u0631\u0648"),
+      // On the website the name leads to Sarv's page. The apps have none.
+      el(
+        HAS_HOME ? "a" : "span",
+        { className: "home", ...HAS_HOME && { href: "./" } },
+        el("img", { src: "brand/logo.svg", alt: "", className: "brand" }),
+        el("strong", {}, "\u0633\u0631\u0648")
+      ),
       iconButton("open", t("file.openMarkdown"), () => openFile.click()),
       iconButton("plus", "\u0646\u0648\u0634\u062A\u0647\u0654 \u062A\u0627\u0632\u0647", () => openDoc(createDoc()), "icon"),
       openFile
@@ -21928,7 +21938,7 @@ function saveSetting(patch) {
 }
 var typewriterByFocus = !1;
 function onFocusChange(mode, previous) {
-  root.classList.toggle("focusing", mode !== "off"), mode !== "off" && preview.open && togglePreview(!1), root.classList.remove("show-docs", "show-panel"), settings.focusMode !== mode && saveSetting({ focusMode: mode }), viewMenu.hidden || renderViewMenu(), editor && (previous === "off" && settings.typewriterInFocus && !editor.storage.typewriter.scroller.enabled ? (typewriterByFocus = !0, editor.commands.setTypewriter(!0, !0)) : mode === "off" && typewriterByFocus && (typewriterByFocus = !1, editor.commands.setTypewriter(!1, !0)));
+  root.classList.toggle("focusing", mode !== "off"), mode !== "off" && preview.open && togglePreview(!1), root.classList.remove("show-docs", "show-panel"), mode === "off" && moveNuqta(), settings.focusMode !== mode && saveSetting({ focusMode: mode }), viewMenu.hidden || renderViewMenu(), editor && (previous === "off" && settings.typewriterInFocus && !editor.storage.typewriter.scroller.enabled ? (typewriterByFocus = !0, editor.commands.setTypewriter(!0, !0)) : mode === "off" && typewriterByFocus && (typewriterByFocus = !1, editor.commands.setTypewriter(!1, !0)));
 }
 function renderStats() {
   if (!editor) return;
@@ -21954,6 +21964,23 @@ function renderStats() {
     )
   );
 }
+var nuqta = el("span", { className: "doc-nuqta", "aria-hidden": "true" }), nuqtaAt;
+function moveNuqta() {
+  let link = docList.querySelector("a.current");
+  if (nuqta.hidden = !link, !link) return;
+  let item = link.parentElement, to = item.offsetTop + 15, from2 = nuqtaAt;
+  if (nuqtaAt = item.offsetHeight ? to : void 0, nuqta.style.transform = `translateY(${to}px)`, from2 === void 0 || from2 === to || !item.offsetHeight || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let middle = (from2 + to) / 2;
+  nuqta.animate(
+    [
+      { transform: `translateY(${from2}px)` },
+      { transform: `translateY(${middle}px) scale(0.6, 1.9)`, offset: 0.35 },
+      { transform: `translateY(${to}px) scale(1.25, 0.8)`, offset: 0.75 },
+      { transform: `translateY(${to}px)` }
+    ],
+    { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" }
+  );
+}
 function renderDocList() {
   let docs = listDocs();
   docList.replaceChildren(
@@ -21975,8 +22002,9 @@ function renderDocList() {
         confirm(`\xAB${doc3.title || "\u0628\u06CC\u200C\u0639\u0646\u0648\u0627\u0646"}\xBB \u067E\u0627\u06A9 \u0634\u0648\u062F\u061F \u0628\u0631\u06AF\u0631\u062F\u0627\u0646\u062F\u0646\u06CC \u0646\u06CC\u0633\u062A.`) && (doc3.id === loadedId && (loadedId = ""), deleteDoc(doc3.id), doc3.id === currentId ? openDoc(listDocs()[0]?.id ?? createDoc()) : renderDocList());
       });
       return el("div", { className: "doc-item" }, link, remove);
-    })
-  );
+    }),
+    nuqta
+  ), moveNuqta();
 }
 var formatButtons = [], selectionBar = null, BAR_TONES = ["improve", "concise", "formal"];
 function makeSelectionBar(container, scroller2) {
@@ -22225,6 +22253,7 @@ addEventListener("storage", (event) => {
   ) : openDoc(loadedId)));
 });
 var pendingTries = 10;
+addEventListener("sarv:jev", () => void runCheck());
 function scheduleCheck() {
   clearTimeout(checkTimer), pendingTries = 10, checkTimer = setTimeout(() => void runCheck(), 700);
 }
@@ -22252,7 +22281,19 @@ async function runCheck() {
     if (run3 !== checkRun || !editor) return;
     let located = locate(doc3, found2, mapping, editor.state.doc).filter(
       (issue) => !ignored.has(ignoreKey(issue))
-    ), fixed = settings.fixAsYouType && editor.isFocused && !editor.view.composing ? fixTransaction(editor.state, located) : null;
+    );
+    if (isOn("cards")) {
+      let caret = editor.state.selection.from, { issues: scored, missing } = annotate(
+        located,
+        map2.text,
+        caret,
+        caret <= doc3.content.size ? map2.toOffset(caret) : -1
+      );
+      located = scored, missing.length && ask(missing).then((changed) => {
+        changed && run3 === checkRun && runCheck();
+      });
+    }
+    let fixed = settings.fixAsYouType && editor.isFocused && !editor.view.composing ? fixTransaction(editor.state, located) : null;
     if (fixed) {
       editor.view.dispatch(fixed), editor.view.dispatch(closeHistory(editor.state.tr));
       return;
@@ -22275,7 +22316,11 @@ async function runCheck() {
 }
 var ignoreKey = (issue) => `${issue.ruleId}|${issue.original}`, filter = "all", CATEGORIES = ["correctness", "clarity", "delivery"];
 function setActive(key4, reveal = !1) {
-  editor && (editor.view.dispatch(editor.state.tr.setMeta(issuesKey, { active: key4 })), key4 && reveal && (root.classList.add("show-panel"), panel.querySelector(`[data-key="${CSS.escape(key4)}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" })));
+  if (editor && (editor.view.dispatch(editor.state.tr.setMeta(issuesKey, { active: key4 })), key4 && reveal)) {
+    root.classList.add("show-panel");
+    let card = panel.querySelector(`[data-key="${CSS.escape(key4)}"]`), fold = card?.closest("details");
+    fold && !fold.open && (fold.open = !0, jevFoldOpen = !0), card?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
 }
 function apply2(issue, replacement) {
   if (!editor) return;
@@ -22371,7 +22416,12 @@ function renderPanel() {
         tabIndex: 0,
         "data-key": issue.key
       },
-      el("p", { className: "card-title" }, issue.shortMessage || issue.message),
+      el(
+        "p",
+        { className: "card-title" },
+        issue.shortMessage || issue.message,
+        jevBadge(issue)
+      ),
       issue.shortMessage && issue.message !== issue.shortMessage ? el("p", { className: "card-detail" }, issue.message) : null,
       el(
         "div",
@@ -22382,7 +22432,7 @@ function renderPanel() {
       ),
       el("div", { className: "card-actions" }, ignore, learn)
     );
-    return card.onmouseenter = () => {
+    return issue.jev !== void 0 && issue.jev < 0.2 && (card.dataset.jev = "unlikely"), card.onmouseenter = () => {
       issueState(editor.state).active !== issue.key && setActive(issue.key);
     }, card.onclick = () => {
       editor.commands.setTextSelection({ from: issue.from, to: issue.to }), editor.commands.scrollIntoView();
@@ -22395,23 +22445,27 @@ function renderPanel() {
   close2.classList.add("only-narrow");
   let quiet = !issues.length;
   foldPanel(quiet);
-  let nothing = words ? "\u0645\u062A\u0646 \u0634\u0645\u0627 \u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u06CC \u0646\u062F\u0627\u0631\u062F." : "\u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u0647\u0627 \u0627\u06CC\u0646\u200C\u062C\u0627 \u0645\u06CC\u200C\u0622\u06CC\u0646\u062F.", strip = el("div", {
+  let nothing = words ? "\u0645\u062A\u0646 \u0634\u0645\u0627 \u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u06CC \u0646\u062F\u0627\u0631\u062F." : "\u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u0647\u0627 \u0627\u06CC\u0646\u200C\u062C\u0627 \u0645\u06CC\u200C\u0622\u06CC\u0646\u062F.", hadCards = !!panel.querySelector(".card"), fullStop = () => el("span", {
+    className: `empty-mark${hadCards ? " land" : ""}`,
+    "aria-hidden": "true"
+  }), strip = el("div", {
     className: "panel-strip",
     title: nothing,
     "aria-label": nothing
   });
-  strip.append(drawnIcon(words ? "check" : "sparkle")), panel.replaceChildren(
+  strip.append(words ? fullStop() : drawnIcon("sparkle")), panel.replaceChildren(
     ...quiet ? [strip] : [],
     el("div", { className: "panel-head" }, el("h2", {}, "\u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u0647\u0627"), close2),
     tabs,
-    cards.length ? el("div", { className: "cards" }, ...cards) : el(
+    cards.length ? el(
+      "div",
+      { className: "cards" },
+      ...cards.filter((card) => card.dataset.jev !== "unlikely"),
+      jevFolded(cards.filter((card) => card.dataset.jev === "unlikely"))
+    ) : el(
       "div",
       { className: "empty" },
-      el("img", {
-        src: "brand/logo.svg",
-        alt: "",
-        className: "empty-mark"
-      }),
+      fullStop(),
       el(
         "p",
         {},
@@ -22420,6 +22474,33 @@ function renderPanel() {
     )
   );
 }
+function jevBadge(issue) {
+  if (issue.jev === void 0) return null;
+  let likely = issue.jev >= 0.8, unlikely = issue.jev < 0.2;
+  return !likely && !unlikely ? null : el(
+    "span",
+    {
+      className: `jev-badge ${likely ? "likely" : "unlikely"}`,
+      title: `Jev: ${Math.round(issue.jev * 100).toLocaleString("fa-IR")}\u066A`
+    },
+    likely ? "\u0628\u0647\u200C\u0627\u062D\u062A\u0645\u0627\u0644 \u0632\u06CC\u0627\u062F \u062F\u0631\u0633\u062A" : "\u0634\u0627\u06CC\u062F \u0644\u0627\u0632\u0645 \u0646\u0628\u0627\u0634\u062F"
+  );
+}
+function jevFolded(cards) {
+  if (!cards.length) return null;
+  let box = el(
+    "details",
+    { className: "jev-less", open: jevFoldOpen },
+    el(
+      "summary",
+      {},
+      `${cards.length.toLocaleString("fa-IR")} \u067E\u06CC\u0634\u0646\u0647\u0627\u062F \u06A9\u0645\u200C\u0627\u0637\u0645\u06CC\u0646\u0627\u0646 (\u0628\u0647 \u0646\u0638\u0631 Jev)`
+    ),
+    el("div", { className: "jev-less-cards" }, ...cards)
+  );
+  return box.ontoggle = () => jevFoldOpen = box.open, box;
+}
+var jevFoldOpen = !1;
 function openSheet(title, ...content) {
   let close2 = iconButton("close", "\u0628\u0633\u062A\u0646", closeSheet), box = el(
     "section",
@@ -22475,7 +22556,7 @@ function textOf(doc3, from2, to) {
   );
 }
 function openRewrite(preset) {
-  editor && import("./chunks/byok-7H56PPEQ.js").then(
+  editor && import("./chunks/byok-UUZTJ2ON.js").then(
     (byok) => openRewriteWithKey(byok, preset),
     () => toast(STALE)
   );
@@ -22589,14 +22670,21 @@ function rewriteSheet(send, by, preset) {
       });
     }
     result.classList.toggle("with-changes", diff && showChanges), result.replaceChildren(...nodes), changesRow.hidden = !diff;
+  }, meaningNote = el("p", { className: "jev-meaning", hidden: !0 }), showMeaning = (score) => {
+    if (meaningNote.hidden = score === void 0, score === void 0) return;
+    let doubt = score < 0.5;
+    meaningNote.classList.toggle("doubt", doubt), meaningNote.textContent = doubt ? "Jev: \u0634\u0627\u06CC\u062F \u0645\u0639\u0646\u0627 \u062C\u0627\u06CC\u06CC \u0639\u0648\u0636 \u0634\u062F\u0647 \u0628\u0627\u0634\u062F (\u0646\u0627\u0645\u06CC\u060C \u0639\u062F\u062F\u06CC\u060C \u0646\u0641\u06CC \u06CC\u0627 \u0648\u0627\u0698\u0647\u200C\u0627\u06CC). \u067E\u06CC\u0634 \u0627\u0632 \u06AF\u0630\u0627\u0634\u062A\u0646\u060C \u06CC\u06A9 \u0628\u0627\u0631 \u0628\u0627 \u0645\u062A\u0646 \u062E\u0648\u062F\u062A\u0627\u0646 \u0645\u0642\u0627\u06CC\u0633\u0647 \u06A9\u0646\u06CC\u062F." : "Jev: \u0628\u0647 \u0646\u0638\u0631 \u0645\u0639\u0646\u0627 \u0647\u0645\u0627\u0646 \u0645\u0627\u0646\u062F\u0647 \u0627\u0633\u062A.", meaningNote.title = `${Math.round(score * 100).toLocaleString("fa-IR")}\u066A`;
   }, actions = el("div", { className: "result-actions", hidden: !0 }), left = el("p", { className: "muted small" }), run3 = async (request) => {
     controller?.abort();
     let current = controller = new AbortController();
-    lastRequest = request, actions.hidden = !0, changesRow.hidden = !0, result.className = "result busy", result.textContent = request.operation === "translate" ? t("rewrite.translating") : t("rewrite.rewriting");
+    lastRequest = request, actions.hidden = !0, changesRow.hidden = !0, meaningNote.hidden = !0, result.className = "result busy", result.replaceChildren(
+      threeDots(),
+      request.operation === "translate" ? t("rewrite.translating") : t("rewrite.rewriting")
+    );
     try {
       let answer = await send(request, current.signal);
       if (!answer || current !== controller) return;
-      result.className = "result", reply = answer.text, showChanges = request.operation !== "translate" && changedShare(wordDiff(range.text, reply)) <= 0.6, changes.checked = showChanges, showReply(!0), actions.hidden = !1, left.textContent = answer.note;
+      result.className = "result", reply = answer.text, showChanges = request.operation !== "translate" && changedShare(wordDiff(range.text, reply)) <= 0.6, changes.checked = showChanges, showReply(!0), actions.hidden = !1, left.textContent = answer.note, showMeaning(answer.meaning);
     } catch (error) {
       if (current !== controller) return;
       result.className = "result error", result.textContent = error.message, changesRow.hidden = !0, left.textContent = "";
@@ -22671,6 +22759,7 @@ function rewriteSheet(send, by, preset) {
     translate,
     result,
     changesRow,
+    meaningNote,
     actions,
     left
   ), preset) {
@@ -23064,7 +23153,7 @@ async function openSettings(section) {
   {
     let byok;
     try {
-      byok = await import("./chunks/byok-7H56PPEQ.js");
+      byok = await import("./chunks/byok-UUZTJ2ON.js");
     } catch {
       toast(STALE);
       return;
@@ -23156,7 +23245,12 @@ async function openSettings(section) {
     el(
       "p",
       { className: "muted small about" },
-      "\xAB\u0633\u0631\u0648\xBB \u0646\u0631\u0645\u200C\u0627\u0641\u0632\u0627\u0631 \u0622\u0632\u0627\u062F \u0627\u0633\u062A (GPL-3.0). ",
+      ...HAS_HOME ? [
+        el("a", { href: "./" }, "\u0633\u0631\u0648"),
+        " \u06CC\u06A9\u06CC \u0627\u0632 \u062F\u0631\u062E\u062A\u200C\u0647\u0627\u06CC ",
+        el("a", { href: "../" }, "\u0628\u0627\u063A\u0686\u0647"),
+        " \u0648 \u0646\u0631\u0645\u200C\u0627\u0641\u0632\u0627\u0631 \u0622\u0632\u0627\u062F \u0627\u0633\u062A (GPL-3.0). "
+      ] : ["\xAB\u0633\u0631\u0648\xBB \u0646\u0631\u0645\u200C\u0627\u0641\u0632\u0627\u0631 \u0622\u0632\u0627\u062F \u0627\u0633\u062A (GPL-3.0). "],
       el("a", { href: "source.txt", target: "_blank" }, "\u06A9\u062F \u0645\u0646\u0628\u0639"),
       " \xB7 ",
       el(

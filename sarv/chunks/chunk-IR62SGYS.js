@@ -3,40 +3,40 @@ var OLD = /^vira([.-])/, OLD_INDEX = "vira.docs", INDEX = "sarv.docs", DOC = /^v
 function renamedKey(key) {
   return key.replace(OLD, "sarv$1");
 }
-function index(storage, key) {
+function index(storage2, key) {
   try {
-    let list = JSON.parse(storage.getItem(key) ?? "[]");
+    let list = JSON.parse(storage2.getItem(key) ?? "[]");
     return Array.isArray(list) ? list : [];
   } catch {
     return [];
   }
 }
-function migrateLegacyStorage(storage) {
+function migrateLegacyStorage(storage2) {
   try {
-    if (storage ??= globalThis.localStorage, !storage) return;
+    if (storage2 ??= globalThis.localStorage, !storage2) return;
     let keys = [];
-    for (let i = 0; i < storage.length; i++) {
-      let key = storage.key(i);
+    for (let i = 0; i < storage2.length; i++) {
+      let key = storage2.key(i);
       key && OLD.test(key) && keys.push(key);
     }
     if (!keys.length) return;
-    let oldDocs = new Map(index(storage, OLD_INDEX).map((e) => [e.id, e])), docs = new Map(index(storage, INDEX).map((e) => [e.id, e])), listed = !1;
+    let oldDocs = new Map(index(storage2, OLD_INDEX).map((e) => [e.id, e])), docs = new Map(index(storage2, INDEX).map((e) => [e.id, e])), listed = !1;
     for (let key of keys) {
       if (key === OLD_INDEX) continue;
-      let value = storage.getItem(key), target = renamedKey(key), existing = storage.getItem(target), id = DOC.exec(key)?.[1];
+      let value = storage2.getItem(key), target = renamedKey(key), existing = storage2.getItem(target), id = DOC.exec(key)?.[1];
       if (value !== null) {
-        if (existing === null || existing === value ? existing === null && storage.setItem(target, value) : id !== void 0 && ((oldDocs.get(id)?.updated ?? 0) <= (docs.get(id)?.updated ?? 0) || storage.setItem(target, value)), id !== void 0) {
+        if (existing === null || existing === value ? existing === null && storage2.setItem(target, value) : id !== void 0 && ((oldDocs.get(id)?.updated ?? 0) <= (docs.get(id)?.updated ?? 0) || storage2.setItem(target, value)), id !== void 0) {
           let entry = oldDocs.get(id), current2 = docs.get(id);
           entry && (entry.updated ?? 0) > (current2?.updated ?? 0) ? docs.set(id, entry) : current2 || docs.set(id, entry ?? { id, title: "", updated: 0 }), listed = !0;
         }
-        storage.removeItem(key);
+        storage2.removeItem(key);
       }
     }
-    let oldIndex = storage.getItem(OLD_INDEX) !== null;
+    let oldIndex = storage2.getItem(OLD_INDEX) !== null;
     if (oldIndex)
       for (let [id, entry] of oldDocs)
-        !docs.has(id) && storage.getItem(`sarv.doc.${id}`) !== null && docs.set(id, entry);
-    (oldIndex || listed) && storage.setItem(INDEX, JSON.stringify([...docs.values()])), storage.removeItem(OLD_INDEX);
+        !docs.has(id) && storage2.getItem(`sarv.doc.${id}`) !== null && docs.set(id, entry);
+    (oldIndex || listed) && storage2.setItem(INDEX, JSON.stringify([...docs.values()])), storage2.removeItem(OLD_INDEX);
   } catch {
   }
 }
@@ -1221,9 +1221,9 @@ function cacheStorage() {
 }
 function cached() {
   try {
-    let storage = cacheStorage();
-    storage && migrateLegacyStorage(storage);
-    let value = storage?.getItem(CACHE_KEY);
+    let storage2 = cacheStorage();
+    storage2 && migrateLegacyStorage(storage2);
+    let value = storage2?.getItem(CACHE_KEY);
     return value === "en" || value === "fa" ? value : void 0;
   } catch {
     return;
@@ -1254,6 +1254,112 @@ function formatNumber(value) {
   return value.toLocaleString(current === "fa" ? "fa-IR" : "en-US");
 }
 
+// app/src/jev.ts
+var URL_BASE = "https://sarv-shared-ai.timeis.workers.dev", KEY = (part) => `sarv.jev.${part}`;
+var WORD_RULES = /* @__PURE__ */ new Set([
+  "fa-spelling",
+  "fa-wrong-word",
+  "fa-joined-word",
+  "lt-ZWNJ_Connection",
+  "lt-FA_SIMPLE_REPLACE"
+]), MAX_SENTENCE = 400, PER_REQUEST = 8, ROUNDS = 2;
+function storage() {
+  try {
+    return localStorage;
+  } catch {
+    return null;
+  }
+}
+function available() {
+  return !!URL_BASE && !0 && !1;
+}
+function isOn(part) {
+  return part === "fix" && !isOn("cards") ? !1 : available() && storage()?.getItem(KEY(part)) === "1";
+}
+function setOn(part, on) {
+  on ? storage()?.setItem(KEY(part), "1") : storage()?.removeItem(KEY(part));
+}
+function sentenceBounds(text, offset, length) {
+  let ends = /[.!?؟\n]/, start = offset;
+  for (; start > 0 && !ends.test(text[start - 1]); ) start--;
+  let end = offset + length;
+  for (; end < text.length && !ends.test(text[end]); ) end++;
+  if (end < text.length && text[end] !== `
+` && end++, end - start > MAX_SENTENCE) {
+    let room = Math.max(MAX_SENTENCE - length, 0);
+    start = Math.max(start, offset - Math.floor(room / 2)), end = Math.min(end, start + MAX_SENTENCE), start = Math.max(Math.min(start, offset), end - MAX_SENTENCE);
+  }
+  let sentence = text.slice(start, end).trim();
+  return { sentence, start, end, open: !/[.!?؟]$/.test(sentence) };
+}
+function eligible(issue) {
+  let fix = issue.replacements[0];
+  return WORD_RULES.has(issue.ruleId) && !issue.autoFix && fix !== void 0 && fix !== issue.original && issue.original.length <= 64 && fix.length <= 64;
+}
+var keyOf = (item) => `${item.sentence}\0${item.original}\0${item.fix}`, cache = /* @__PURE__ */ new Map(), asking = /* @__PURE__ */ new Set(), pausedUntil = 0;
+function annotate(issues, text, caret, caretOffset = -1) {
+  let missing = [], fixAsTyped = isOn("fix"), scored = issues.map((issue) => {
+    if (!eligible(issue)) return issue;
+    let bounds = sentenceBounds(text, issue.offset, issue.length), item = {
+      sentence: bounds.sentence,
+      original: issue.original,
+      fix: issue.replacements[0]
+    };
+    if (!item.sentence.includes(item.original)) return issue;
+    let key = keyOf(item), score = cache.get(key);
+    if (score === void 0) {
+      let typing = bounds.open && caretOffset >= bounds.start && caretOffset <= bounds.end;
+      return !asking.has(key) && !typing && missing.push({ ...item, distance: Math.abs(issue.from - caret) }), issue;
+    }
+    return score === null ? issue : {
+      ...issue,
+      jev: score,
+      ...fixAsTyped && score >= 0.8 ? { autoFix: !0 } : {}
+    };
+  });
+  missing.sort((a, b) => a.distance - b.distance);
+  let seen = /* @__PURE__ */ new Set(), unique = missing.filter((item) => {
+    let key = keyOf(item);
+    return seen.has(key) ? !1 : (seen.add(key), !0);
+  });
+  return {
+    issues: scored,
+    missing: unique.map(({ sentence, original, fix }) => ({ sentence, original, fix }))
+  };
+}
+async function ask(missing) {
+  if (!available() || !missing.length || Date.now() < pausedUntil) return !1;
+  let batches = [];
+  for (let i = 0; i < missing.length && batches.length < ROUNDS; i += PER_REQUEST)
+    batches.push(missing.slice(i, i + PER_REQUEST));
+  for (let item of batches.flat()) asking.add(keyOf(item));
+  return (await Promise.all(
+    batches.map(async (batch) => {
+      try {
+        let response = await fetch(`${URL_BASE}/v1/judge`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fixes: batch }),
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+          signal: AbortSignal.timeout(15e3)
+        }), data = await response.json().catch(() => ({})), scores = Array.isArray(data?.scores) ? data.scores : [];
+        return !response.ok || scores.length !== batch.length ? (pausedUntil = Date.now() + (response.status === 429 ? 60 * 6e4 : 5 * 6e4), !1) : (batch.forEach((item, i) => {
+          let score = scores[i];
+          cache.set(
+            keyOf(item),
+            typeof score == "number" && score >= 0 && score <= 1 ? score : null
+          );
+        }), !0);
+      } catch {
+        return pausedUntil = Date.now() + 6e4, !1;
+      } finally {
+        for (let item of batch) asking.delete(keyOf(item));
+      }
+    })
+  )).some(Boolean);
+}
+
 // app/src/dom.ts
 function el(tag, props = {}, ...children) {
   let node = document.createElement(tag);
@@ -1262,6 +1368,13 @@ function el(tag, props = {}, ...children) {
   for (let child of children)
     child != null && child !== !1 && node.append(child);
   return node;
+}
+function threeDots() {
+  return el(
+    "span",
+    { className: "three-dots", "aria-hidden": "true" },
+    ...[0, 1, 2].map((n) => el("i", { style: `--n:${n}` }))
+  );
 }
 var ICONS = {
   mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
@@ -1307,7 +1420,13 @@ function toast(message, ms = 3600) {
 export {
   setUiLanguage,
   t,
+  available,
+  isOn,
+  setOn,
+  annotate,
+  ask,
   el,
+  threeDots,
   ICONS,
   iconButton,
   toast

@@ -9158,7 +9158,17 @@ ${u}`, c = n.createShaderModule({ code: d, label: t.name });
   Object.defineProperty(be.versions, "web", { value: _a, enumerable: !0 });
 
   // src/speech-features.ts
-  var LOG_GUARD = 5960464477539063e-23, WINDOW_SAMPLES = 2004 * 160, window2 = new Float32Array(512);
+  var LOG_GUARD = 5960464477539063e-23, WINDOW_SAMPLES = 2004 * 160, EDGE_SILENCE = 16e3;
+  function padded(piece) {
+    let pad = Math.max(
+      0,
+      Math.min(EDGE_SILENCE, Math.floor((WINDOW_SAMPLES - piece.length) / 2))
+    );
+    if (!pad) return piece;
+    let out = new Float32Array(piece.length + 2 * pad);
+    return out.set(piece, pad), out;
+  }
+  var window2 = new Float32Array(512);
   for (let i = 0; i < 400; i++)
     window2[112 / 2 + i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / 399);
   var cos = new Float32Array(512 / 2), sin = new Float32Array(512 / 2);
@@ -9187,15 +9197,15 @@ ${u}`, c = n.createShaderModule({ code: d, label: t.name });
     let n = Math.min(audio.length, WINDOW_SAMPLES), emphasized = new Float32Array(n);
     for (let i = 0; i < n; i++)
       emphasized[i] = i ? audio[i] - 0.97 * audio[i - 1] : audio[0];
-    let pad = 512 / 2, padded = new Float32Array(n + 2 * pad);
-    padded.set(emphasized, pad);
+    let pad = 512 / 2, padded2 = new Float32Array(n + 2 * pad);
+    padded2.set(emphasized, pad);
     for (let i = 0; i < pad; i++)
-      padded[pad - 1 - i] = emphasized[Math.min(i + 1, n - 1)] ?? 0, padded[pad + n + i] = emphasized[Math.max(n - 2 - i, 0)] ?? 0;
+      padded2[pad - 1 - i] = emphasized[Math.min(i + 1, n - 1)] ?? 0, padded2[pad + n + i] = emphasized[Math.max(n - 2 - i, 0)] ?? 0;
     let frames = Math.max(1, Math.min(2005, Math.floor(n / 160) + 1)), features = new Float32Array(80 * 2005), frame = new Float32Array(512), power = new Float32Array(257);
     for (let t = 0; t < frames; t++) {
       let start = t * 160;
       for (let i = 0; i < 512; i++)
-        frame[i] = (padded[start + i] ?? 0) * window2[i];
+        frame[i] = (padded2[start + i] ?? 0) * window2[i];
       powerSpectrum(frame, power);
       for (let m = 0; m < 80; m++) {
         let sum = 0, row = m * 257;
@@ -9560,7 +9570,7 @@ ${u}`, c = n.createShaderModule({ code: d, label: t.name });
     });
   }
   async function hear(piece) {
-    let model = await getSession(), { filters, tokens, blank } = await loadSidecars(), { features, frames } = logMel(piece, filters), result = await model.run({
+    let model = await getSession(), { filters, tokens, blank } = await loadSidecars(), { features, frames } = logMel(padded(piece), filters), result = await model.run({
       processed_signal: new He("float16", toHalf(features), [
         1,
         80,

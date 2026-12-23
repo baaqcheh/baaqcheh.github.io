@@ -9,8 +9,8 @@
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#fdfbf7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111715" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#1a27c9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#070a20" media="(prefers-color-scheme: dark)" />
     <!-- Kept out of search engines for now: the name may still change.
          Remove this line when the name and address are final. -->
     <meta name="robots" content="noindex, nofollow" />
@@ -23,14 +23,22 @@
     <link rel="apple-touch-icon" href="brand/icon.png" />
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="landing.css" />
+    <script type="module" src="scene.js"></script>
   </head>
   <body>
+    <header class="hero">
+      <canvas class="scene" aria-hidden="true"></canvas>
+      <div class="sky" aria-hidden="true">
+        <svg class="sun" viewBox="0 0 100 100"><path d="M50 6 94 50 50 94 6 50Z" /></svg>
+      </div>
+      <a class="garden-link" href="../">باغچه</a>
+      <div class="hero-copy">
+        <h1>سرو</h1>
+        <p class="lede">دستیار نوشتن فارسی، در مرورگر خودتان.</p>
+        <a class="start" href="write.html">شروع نوشتن</a>
+      </div>
+    </header>
     <main class="page">
-      <h1 class="brand wordmark">
-        <img src="brand/wordmark.svg" alt="سرو" width="112" height="137" />
-      </h1>
-
-      <p class="lede">دستیار نوشتن فارسی، در مرورگر خودتان.</p>
       <ul class="features">
         <li>بررسی املا و دستور زبان، و درست کردن غلط‌های تایپی قطعی هم‌زمان با نوشتن</li>
         <li>پیشنهاد کسرهٔ اضافه و تنوین</li>
@@ -39,8 +47,6 @@
         <li>بازنویسی و ترجمه با هوش مصنوعی، با کلید خودتان</li>
       </ul>
 
-      <a class="start" href="write.html">شروع نوشتن</a>
-
       <section class="privacy" aria-labelledby="privacy-title">
         <h2 id="privacy-title">نوشته‌های شما پیش خودتان می‌ماند</h2>
         <p>
@@ -48,7 +54,7 @@
           روی دستگاه خودتان انجام می‌شود؛ مدل گفتار یک بار از Hugging Face
           بارگیری می‌شود. درخواست‌های هوش مصنوعی با کلید خودتان مستقیم از
           مرورگرتان به سرویسی می‌رود که خودتان انتخاب می‌کنید؛ اگر بدون کلید
-          از Claude مشترک «سرو» استفاده کنید، متن انتخاب‌شده از سرور «باغچه» به
+          از Claude مشترک «سرو» استفاده کنید، متن انتخاب‌شده از سرور <a href="../">باغچه</a> به
           Anthropic می‌رود و سرور «باغچه» آن را نگه نمی‌دارد. «سرو» حساب کاربری ندارد،
           نوشته‌ها را روی سروری نگه نمی‌دارد و کدش هیچ ردیابی‌ای ندارد.
           <a href="privacy.html">بیشتر بخوانید</a>

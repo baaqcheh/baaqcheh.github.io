@@ -12394,7 +12394,7 @@ ${u}`, c = n.createShaderModule({ code: d, label: t.name });
   }
   async function loadPack(language) {
     let response = await fetch(packs[language]);
-    if (!response.ok) throw new Error("Missing packaged grammar assets.");
+    if (response.status === 404 && (response = await fetch(packs[language].replace(/\.gz$/, ""))), !response.ok) throw new Error("Missing packaged grammar assets.");
     let compressed = await response.arrayBuffer(), bytes = new Uint8Array(compressed);
     return bytes[0] === 31 && bytes[1] === 139 ? new Uint8Array(
       await new Response(

@@ -6,9 +6,11 @@
   font-size: 15px;
   font-synthesis: none;
   -webkit-text-size-adjust: 100%;
-  --radius: 14px;
+  --radius: 8px;
   --sidebar: 248px;
   --panel: 340px;
+  /* The نقطه: a square stroke of the reed pen, stood on its corner. */
+  --rhombus: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   /* One height for the three headers (documents, text, suggestions), so
      their lines meet across the window. */
   --head: 60px;
@@ -44,7 +46,7 @@ button {
   cursor: pointer;
   border: 1px solid var(--line);
   background: var(--bg);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 8px 14px;
   min-height: 38px;
   transition:
@@ -69,8 +71,8 @@ button.primary {
   font-weight: 600;
 }
 button.primary:hover {
-  background: var(--green-dark);
-  border-color: var(--green-dark);
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
 }
 button.link {
   border: 0;
@@ -146,7 +148,6 @@ p {
   overflow: auto;
   height: 100%;
   background:
-    radial-gradient(60rem 40rem at 110% -10%, var(--tint), transparent 60%),
     var(--bg);
 }
 .login-form {
@@ -206,14 +207,38 @@ p {
 .sidebar-head .brand {
   width: 32px;
   height: 32px;
-  border-radius: 9px;
+  flex: none;
+}
+.sidebar-head .home {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-inline-end: auto;
+  color: inherit;
+  text-decoration: none;
+}
+.sidebar-head a.home:hover {
+  color: var(--accent);
 }
 .sidebar-head strong {
-  flex: 1;
   font-size: 20px;
   font-weight: 800;
 }
+/* The dot beside the open document; it travels when another one opens
+   (moveNuqta in main.ts). */
+.doc-nuqta {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 18px;
+  width: 11px;
+  height: 11px;
+  background: var(--nuqta);
+  clip-path: var(--rhombus);
+  pointer-events: none;
+}
 .doc-list {
+  position: relative;
   overflow: auto;
   padding: 10px 8px calc(12px + var(--bottom));
   display: grid;
@@ -233,7 +258,8 @@ p {
   flex: 1;
   min-width: 0;
   display: grid;
-  padding: 9px 10px;
+  padding-block: 9px;
+  padding-inline: 30px 10px;
   color: var(--fg);
   text-decoration: none;
 }
@@ -662,7 +688,7 @@ p {
   text-decoration-color: #d93025;
 }
 .sarv-clarity {
-  text-decoration-color: #1a73e8;
+  text-decoration-color: #0a7ea4;
 }
 .sarv-engagement {
   text-decoration-color: #188038;
@@ -671,7 +697,7 @@ p {
   text-decoration-color: #9334e6;
 }
 .sarv-issue.is-active {
-  background: color-mix(in srgb, var(--saffron) 28%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 /* AI authorship (authorship.ts), after iA Writer: AI text in a softer
@@ -915,7 +941,7 @@ p {
   gap: 22px;
 }
 :root[data-theme="dark"] .pv-desk {
-  background: #0b100e;
+  background: #04061a;
 }
 .pv-slot {
   position: relative;
@@ -1130,7 +1156,6 @@ p {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 12px 14px;
-  border-inline-start: 4px solid var(--line);
   cursor: pointer;
   display: grid;
   gap: 8px;
@@ -1139,23 +1164,74 @@ p {
     border-color var(--mid) var(--ease);
 }
 .card.sarv-correctness {
-  border-inline-start-color: #d93025;
+  --mark: #d93025;
 }
 .card.sarv-clarity {
-  border-inline-start-color: #1a73e8;
+  --mark: #0a7ea4;
 }
 .card.sarv-engagement {
-  border-inline-start-color: #188038;
+  --mark: #188038;
 }
 .card.sarv-delivery {
-  border-inline-start-color: #9334e6;
+  --mark: #9334e6;
 }
 .card.active {
   box-shadow: var(--shadow);
 }
+/* The same stroke that underlines the word in the text. */
+.card-title::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 2.5px;
+  margin-inline-end: 8px;
+  vertical-align: 0.3em;
+  background: var(--mark, var(--line));
+}
 .card-title {
   font-weight: 600;
   font-size: 14px;
+}
+
+/* Jev's second opinion (jev.ts, experimental). A quiet word on the card,
+   never a colour of its own beyond the muted ink and the checker's green. */
+.jev-badge {
+  display: inline-block;
+  margin-inline-start: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.jev-badge.likely {
+  color: #188038;
+}
+.jev-less-cards {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+.jev-less > summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 4px 2px;
+}
+.jev-less .card {
+  opacity: 0.75;
+}
+.sarv-issue.jev-unlikely {
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+}
+.jev-meaning {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+.jev-meaning.doubt {
+  color: var(--fg);
+  font-weight: 600;
 }
 .card-detail {
   color: var(--muted);
@@ -1184,7 +1260,7 @@ p {
   font-weight: 600;
 }
 .replacement:hover {
-  background: var(--green-dark);
+  background: var(--accent-dark);
 }
 .card-actions {
   display: flex;
@@ -1206,11 +1282,28 @@ p {
   margin: 0;
 }
 .empty-mark {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  opacity: 0.55;
-  filter: saturate(0.7);
+  width: 22px;
+  height: 22px;
+  margin-bottom: 6px;
+  background: var(--nuqta);
+  clip-path: var(--rhombus);
+}
+/* The last suggestion is gone: the full stop lands. */
+.empty-mark.land {
+  animation: nuqta-land 620ms var(--ease);
+}
+@keyframes nuqta-land {
+  0% {
+    transform: translateY(-46px) scale(0.7, 1.3);
+    opacity: 0;
+  }
+  45% {
+    transform: none;
+    opacity: 1;
+  }
+  60% {
+    transform: scale(1.22, 0.8);
+  }
 }
 
 /* Nothing to suggest: beside the page, the panel folds to a strip with
@@ -1235,6 +1328,11 @@ p {
     align-content: start;
     padding-top: calc((var(--head) - 32px) / 2);
     animation: fade var(--slow) var(--ease);
+  }
+  .panel-strip .empty-mark {
+    width: 14px;
+    height: 14px;
+    margin: 9px 0;
   }
   .panel-strip .drawn {
     display: grid;
@@ -1441,7 +1539,40 @@ p {
 }
 .result.busy {
   color: var(--muted);
-  animation: pulse 1.6s var(--ease) infinite;
+}
+/* Working: three dots set down one by one, the way «چ» gets its own. */
+.three-dots {
+  display: inline-flex;
+  gap: 4px;
+  margin-inline-end: 10px;
+}
+.three-dots i {
+  width: 9px;
+  height: 9px;
+  background: var(--nuqta);
+  clip-path: var(--rhombus);
+  animation: three-dots 1.35s var(--ease) infinite both;
+  animation-delay: calc(var(--n) * 180ms);
+}
+@keyframes three-dots {
+  0% {
+    transform: translateY(-7px) scale(0.6);
+    opacity: 0;
+  }
+  28%,
+  70% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .three-dots i,
+  .empty-mark.land {
+    animation: none;
+  }
 }
 /* What the rewrite changed: new words in AI's ink, underlined faintly;
    words it took out struck through, quieter. */
@@ -1559,14 +1690,19 @@ progress {
   animation: rise var(--slow) var(--spring);
 }
 .dictation .dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ef5350;
+  width: 14px;
+  height: 14px;
+  background: var(--nuqta);
+  clip-path: var(--rhombus);
   animation: pulse 1.4s ease-in-out infinite;
 }
-.dictation.busy .dot {
-  background: var(--saffron);
+:root[data-theme="dark"] .dictation .dot {
+  /* On the pale pill, the darker of the two reds. */
+  background: #f0522b;
+}
+.dictation.busy .dot,
+:root[data-theme="dark"] .dictation.busy .dot {
+  background: currentColor;
 }
 .meter {
   display: flex;
