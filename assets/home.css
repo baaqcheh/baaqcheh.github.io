@@ -358,8 +358,8 @@ dt {
   position: absolute;
   inset: 0;
   z-index: -1;
+  overflow: clip; /* dots are whole, so the last ones may pass the edge */
   background: var(--still) left bottom / cover;
-  image-rendering: pixelated;
 }
 /* The script is about to draw the same garden: no still picture first, unless
    it says it can't. */
@@ -710,6 +710,23 @@ h3 [lang="fa"] {
   }
   .nav .wide {
     display: none;
+  }
+}
+/* A phone held sideways: smaller words, so the garden fits under them. */
+@media (min-width: 640px) and (max-height: 480px) {
+  .hero {
+    min-height: max(19rem, calc(100svh - 3.75rem));
+  }
+  .hero-copy {
+    padding-top: 1rem;
+  }
+  .name .word {
+    width: 11rem;
+  }
+  .hero .lede {
+    margin: 0.25rem 0 0.75rem;
+    font-size: 1rem;
+    line-height: 1.6;
   }
 }
 /* The narrowest phones keep one link beside the name and the language. */
