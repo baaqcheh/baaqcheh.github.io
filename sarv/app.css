@@ -2051,3 +2051,120 @@ progress {
     display: block;
   }
 }
+
+/* ---------- Writing from a prompt, and the AI check ---------- */
+
+.compose-prompt {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  font: inherit;
+  line-height: 1.8;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.compose-prompt:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.compose-examples {
+  margin-top: 8px;
+}
+.compose-examples .chip {
+  font-size: 13px;
+}
+.compose-result {
+  white-space: normal;
+  max-height: 46vh;
+  overflow: auto;
+}
+.compose-result p {
+  margin: 0 0 0.7em;
+  white-space: pre-wrap;
+}
+.compose-result p:last-child {
+  margin-bottom: 0;
+}
+/* A card from the AI check: says so, beside its title. */
+.ai-badge {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+/* The AI check is reading: its button breathes. */
+#app.ai-checking .topbar button[aria-label="بررسی دقیق با هوش مصنوعی"] svg {
+  animation: ai-checking 1.1s var(--ease) infinite alternate;
+}
+@keyframes ai-checking {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app.ai-checking .topbar button[aria-label="بررسی دقیق با هوش مصنوعی"] svg {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+.ai-check-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-inline-start: auto;
+  margin-inline-end: 6px;
+  padding: 4px 10px;
+  min-height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ai-check-link svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ai-check-link:hover {
+  background: var(--subtle);
+}
+#app.ai-checking .ai-check-link svg {
+  animation: ai-checking 1.1s var(--ease) infinite alternate;
+}
+@media (max-width: 760px) {
+  .topbar .wide-only {
+    display: none;
+  }
+  /* One more button than before: a little narrower, so the title keeps
+   * its room (36 px still meets the 24 px minimum target). */
+  .topbar .actions button.icon {
+    width: 36px;
+  }
+  .topbar .actions {
+    gap: 0;
+  }
+}
+#app.ai-checking [aria-disabled="true"] {
+  cursor: progress;
+}

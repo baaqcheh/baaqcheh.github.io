@@ -9,7 +9,7 @@ import {
   t,
   threeDots,
   toast
-} from "./chunks/chunk-IR62SGYS.js";
+} from "./chunks/chunk-ICTU5SCU.js";
 import "./chunks/chunk-5J3HIRIZ.js";
 
 // node_modules/@tiptap/core/dist/rolldown-runtime-D7D4PA-g.js
@@ -18137,6 +18137,18 @@ function textMap(doc3) {
       let from2 = start2.pos + (offset - start2.offset), to = end.pos + (offset + length - end.offset);
       return doc3.resolve(from2).parent !== doc3.resolve(to).parent ? null : { from: from2, to };
     },
+    nearOffset(pos) {
+      for (let segment of segments)
+        if (segment.pos + segment.length >= pos)
+          return segment.offset + Math.max(pos - segment.pos, 0);
+      return text2.length;
+    },
+    nearPos(offset, end) {
+      for (let segment of segments)
+        if (segment.offset + segment.length >= offset)
+          return segment.pos + Math.max(offset - segment.offset, 0);
+      return end;
+    },
     toOffset(pos) {
       for (let segment of segments)
         if (pos >= segment.pos && pos <= segment.pos + segment.length)
@@ -21792,6 +21804,16 @@ function showEditor() {
       mic,
       viewButton,
       previewButton,
+      iconButton("pen", "\u0646\u0648\u0634\u062A\u0646 \u0628\u0627 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC", () => openCompose()),
+      // On phones it is in the suggestions sheet instead (renderPanel).
+      Object.assign(
+        iconButton(
+          "review",
+          "\u0628\u0631\u0631\u0633\u06CC \u062F\u0642\u06CC\u0642 \u0628\u0627 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC",
+          () => aiCheck()
+        ),
+        { className: "icon wide-only" }
+      ),
       iconButton("sparkle", "\u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC \u0648 \u062A\u0631\u062C\u0645\u0647", () => openRewrite()),
       iconButton("download", "\u062E\u0631\u0648\u062C\u06CC", () => openExport()),
       iconButton("gear", "\u062A\u0646\u0638\u06CC\u0645\u0627\u062A", () => openSettings())
@@ -22205,7 +22227,8 @@ function mountEditor(surface) {
       }, 1200);
     },
     onTransaction: ({ transaction }) => {
-      pendingMapping && transaction.docChanged && pendingMapping.appendMapping(transaction.mapping);
+      if (pendingMapping && transaction.docChanged && pendingMapping.appendMapping(transaction.mapping), transaction.docChanged)
+        for (let mapping of aiMappings) mapping.appendMapping(transaction.mapping);
       let { issues, active } = issueState(editor.state);
       issues !== shownIssues ? renderPanel() : active !== shownActive && markActive(active), updateFormatButtons(), selectionBar?.update(transaction.docChanged);
     }
@@ -22223,7 +22246,7 @@ function openDoc(id) {
       doc: createDocument(content, editor.schema),
       plugins: editor.state.plugins
     })
-  ), loadedId = id, dirty = !1, ignored.clear(), renderDocList(), docTitle.textContent = listDocs().find((doc3) => doc3.id === id)?.title || "\u0628\u06CC\u200C\u0639\u0646\u0648\u0627\u0646", root.classList.remove("show-docs"), renderStats(), preview.changed(), runCheck();
+  ), loadedId = id, dirty = !1, aiCheckController?.abort(), ignored.clear(), renderDocList(), docTitle.textContent = listDocs().find((doc3) => doc3.id === id)?.title || "\u0628\u06CC\u200C\u0639\u0646\u0648\u0627\u0646", root.classList.remove("show-docs"), renderStats(), preview.changed(), runCheck();
 }
 var dirty = !1;
 function scheduleSave() {
@@ -22304,7 +22327,9 @@ async function runCheck() {
           ...located,
           ...fixCards(editor.state, located).filter(
             (card) => !ignored.has(ignoreKey(card))
-          )
+          ),
+          // The AI check's cards stay until their words change.
+          ...aiCards(editor.state)
         ].sort((a, b) => a.from - b.from)
       })
     ), pending3 && pendingTries-- > 0 && (clearTimeout(checkTimer), checkTimer = setTimeout(() => void runCheck(), 1e3));
@@ -22314,7 +22339,7 @@ async function runCheck() {
     pendingMapping === mapping && (pendingMapping = null);
   }
 }
-var ignoreKey = (issue) => `${issue.ruleId}|${issue.original}`, filter = "all", CATEGORIES = ["correctness", "clarity", "delivery"];
+var AI_RULE = "ai-review", ignoreKey = (issue) => issue.ruleId === AI_RULE ? `${issue.ruleId}|${issue.original}|${issue.replacements[0] ?? ""}` : `${issue.ruleId}|${issue.original}`, filter = "all", CATEGORIES = ["correctness", "clarity", "delivery"];
 function setActive(key4, reveal = !1) {
   if (editor && (editor.view.dispatch(editor.state.tr.setMeta(issuesKey, { active: key4 })), key4 && reveal)) {
     root.classList.add("show-panel");
@@ -22420,7 +22445,8 @@ function renderPanel() {
         "p",
         { className: "card-title" },
         issue.shortMessage || issue.message,
-        jevBadge(issue)
+        jevBadge(issue),
+        issue.ruleId === AI_RULE ? el("span", { className: "ai-badge" }, "\u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC") : null
       ),
       issue.shortMessage && issue.message !== issue.shortMessage ? el("p", { className: "card-detail" }, issue.message) : null,
       el(
@@ -22455,7 +22481,13 @@ function renderPanel() {
   });
   strip.append(words ? fullStop() : drawnIcon("sparkle")), panel.replaceChildren(
     ...quiet ? [strip] : [],
-    el("div", { className: "panel-head" }, el("h2", {}, "\u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u0647\u0627"), close2),
+    el(
+      "div",
+      { className: "panel-head" },
+      el("h2", {}, "\u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u0647\u0627"),
+      aiCheckLink(),
+      close2
+    ),
     tabs,
     cards.length ? el(
       "div",
@@ -22473,6 +22505,19 @@ function renderPanel() {
       )
     )
   );
+}
+function aiCheckLink() {
+  let button = el(
+    "button",
+    {
+      type: "button",
+      className: "ai-check-link",
+      title: "\u062E\u0637\u0627\u0647\u0627\u06CC \u062F\u0633\u062A\u0648\u0631\u06CC \u0648 \u0645\u0639\u0646\u0627\u06CC\u06CC\u200C\u0627\u06CC \u06A9\u0647 \u0628\u0631\u0631\u0633\u06CC \u0645\u0639\u0645\u0648\u0644\u06CC \u0646\u0645\u06CC\u200C\u0628\u06CC\u0646\u062F (\u0645\u062A\u0646 \u0628\u0647 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC \u0641\u0631\u0633\u062A\u0627\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F)"
+    },
+    drawnIcon("review"),
+    "\u0628\u0631\u0631\u0633\u06CC \u0628\u0627 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC"
+  );
+  return button.onclick = () => aiCheck(), button;
 }
 function jevBadge(issue) {
   if (issue.jev === void 0) return null;
@@ -22556,7 +22601,7 @@ function textOf(doc3, from2, to) {
   );
 }
 function openRewrite(preset) {
-  editor && import("./chunks/byok-UUZTJ2ON.js").then(
+  editor && import("./chunks/byok-LHDKHGWU.js").then(
     (byok) => openRewriteWithKey(byok, preset),
     () => toast(STALE)
   );
@@ -22770,6 +22815,328 @@ function rewriteSheet(send, by, preset) {
 function translationTarget(text2) {
   let persian2 = text2.match(/[\u0600-\u06FF]/gu)?.length ?? 0, latin = text2.match(/[A-Za-z]/g)?.length ?? 0;
   return persian2 >= latin ? "en" : "fa";
+}
+var aiMappings = /* @__PURE__ */ new Set(), AI_CHECK_MAX = 6e3;
+function aiCards(state) {
+  return issueState(state).issues.filter((issue) => issue.ruleId === AI_RULE);
+}
+var AI_KIND_TITLE = {
+  grammar: "\u062F\u0633\u062A\u0648\u0631 \u0632\u0628\u0627\u0646",
+  word: "\u0648\u0627\u0698\u0647\u0654 \u0646\u0627\u062F\u0631\u0633\u062A",
+  meaning: "\u0645\u0639\u0646\u0627",
+  punctuation: "\u0646\u0634\u0627\u0646\u0647\u200C\u06AF\u0630\u0627\u0631\u06CC"
+};
+function withAi(title, then, settled) {
+  if (!editor) return settled?.();
+  import("./chunks/byok-LHDKHGWU.js").then(
+    (byok) => {
+      if (settled?.(), !byok.ready(settings)) {
+        let open = el(
+          "button",
+          { type: "button", className: "primary" },
+          "\u062A\u0646\u0638\u06CC\u0645 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC"
+        );
+        open.onclick = () => void openSettings("ai-settings"), openSheet(
+          title,
+          el(
+            "p",
+            { className: "note" },
+            byok.hasKey(settings) ? `\u0628\u0631\u0627\u06CC ${byok.providerLabel(settings)} \u06CC\u06A9 \u0645\u062F\u0644 \u0647\u0645 \u0644\u0627\u0632\u0645 \u0627\u0633\u062A: \u062F\u0631 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A \xAB\u0641\u0647\u0631\u0633\u062A \u0645\u062F\u0644\u200C\u0647\u0627\xBB \u0631\u0627 \u0628\u0632\u0646\u06CC\u062F \u0648 \u06CC\u06A9\u06CC \u0631\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F.` : "\u0627\u06CC\u0646 \u06A9\u0627\u0631 \u0628\u0627 \u06A9\u0644\u06CC\u062F API \u062E\u0648\u062F\u062A\u0627\u0646 \u0627\u0646\u062C\u0627\u0645 \u0645\u06CC\u200C\u0634\u0648\u062F: \u0645\u062A\u0646 \u0627\u0632 \u0645\u0631\u0648\u0631\u06AF\u0631 \u0634\u0645\u0627 \u0645\u0633\u062A\u0642\u06CC\u0645 \u0628\u0647 \u0633\u0631\u0648\u06CC\u0633 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC\u200C\u0627\u06CC \u0645\u06CC\u200C\u0631\u0648\u062F \u06A9\u0647 \u0627\u0646\u062A\u062E\u0627\u0628 \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F. \u06CC\u06A9 \u0633\u0631\u0648\u06CC\u0633 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F \u0648 \u06A9\u0644\u06CC\u062F\u0634 \u0631\u0627 \u0628\u06AF\u0630\u0627\u0631\u06CC\u062F." + (byok.SHARED_URL ? ` ${t("sharedAi.orTurnOn")}` : "")
+          ),
+          el("div", { className: "row" }, open)
+        );
+        return;
+      }
+      if (byok.usesShared(settings)) {
+        let ownKey = el("button", { type: "button" }, t("sharedAi.useOwnKey"));
+        if (ownKey.onclick = () => void openSettings("ai-settings"), !byok.sharedIntroSeen()) {
+          let go = el(
+            "button",
+            { type: "button", className: "primary" },
+            t("sharedAi.continue")
+          );
+          go.onclick = () => {
+            byok.markSharedIntroSeen(), closeSheet(), then(byok);
+          }, openSheet(
+            t("sharedAi.introTitle"),
+            el("p", { className: "note" }, t("sharedAi.optionHelp")),
+            el("div", { className: "row" }, go, ownKey)
+          );
+          return;
+        }
+        let usedUp = byok.sharedUsedUp();
+        if (usedUp) {
+          openSheet(
+            title,
+            el("p", { className: "note" }, usedUp),
+            el("div", { className: "row" }, ownKey)
+          );
+          return;
+        }
+      }
+      then(byok);
+    },
+    () => {
+      settled?.(), toast(STALE);
+    }
+  );
+}
+function aiBy(byok) {
+  return byok.usesShared(settings) ? "Claude (Sarv shared)" : byok.providerLabel(settings);
+}
+function openCompose(prompt = "") {
+  withAi("\u0646\u0648\u0634\u062A\u0646 \u0628\u0627 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC", (byok) => {
+    let short = byok.usesShared(settings) ? byok.sharedShortFor(byok.COMPOSE_COST) : "";
+    if (short) {
+      let ownKey = el("button", { type: "button" }, t("sharedAi.useOwnKey"));
+      ownKey.onclick = () => void openSettings("ai-settings"), openSheet(
+        "\u0646\u0648\u0634\u062A\u0646 \u0628\u0627 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC",
+        el("p", { className: "note" }, short),
+        el("div", { className: "row" }, ownKey)
+      );
+      return;
+    }
+    composeSheet(byok, prompt);
+  });
+}
+var COMPOSE_EXAMPLES = [
+  "\u0627\u06CC\u0645\u06CC\u0644\u06CC \u0645\u0624\u062F\u0628\u0627\u0646\u0647 \u0628\u0647 \u0627\u0633\u062A\u0627\u062F\u0645 \u0628\u0631\u0627\u06CC \u062A\u0645\u062F\u06CC\u062F \u0645\u0647\u0644\u062A \u062A\u062D\u0648\u06CC\u0644 \u067E\u0631\u0648\u0698\u0647",
+  "\u067E\u0633\u062A\u06CC \u06A9\u0648\u062A\u0627\u0647 \u0628\u0631\u0627\u06CC \u0627\u06CC\u0646\u0633\u062A\u0627\u06AF\u0631\u0627\u0645 \u062F\u0631\u0628\u0627\u0631\u0647\u0654 \u0628\u0627\u0632\u06AF\u0634\u0627\u06CC\u06CC \u06A9\u062A\u0627\u0628\u200C\u0641\u0631\u0648\u0634\u06CC\u200C\u0645\u0627\u0646",
+  "\u0646\u0627\u0645\u0647\u200C\u0627\u06CC \u0627\u062F\u0627\u0631\u06CC \u0628\u0631\u0627\u06CC \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u062F\u0648 \u0631\u0648\u0632 \u0645\u0631\u062E\u0635\u06CC",
+  "\u062C\u0633\u062A\u0627\u0631\u06CC \u06A9\u0648\u062A\u0627\u0647 \u062F\u0631\u0628\u0627\u0631\u0647\u0654 \u0627\u0647\u0645\u06CC\u062A \u06A9\u062A\u0627\u0628\u200C\u062E\u0648\u0627\u0646\u06CC \u0628\u0631\u0627\u06CC \u06A9\u0648\u062F\u06A9\u0627\u0646"
+];
+function composeSheet(byok, initial) {
+  let { state } = editor, selection = state.selection.empty ? "" : textOf(state.doc, state.selection.from, state.selection.to), docText = textMap(state.doc).text, shared = byok.usesShared(settings), prompt = el("textarea", {
+    className: "compose-prompt",
+    rows: 3,
+    maxLength: 600,
+    dir: "auto",
+    placeholder: `\u0686\u0647 \u0628\u0646\u0648\u06CC\u0633\u0645\u061F \u0645\u062B\u0644\u0627\u064B: ${COMPOSE_EXAMPLES[0]}`,
+    "aria-label": "\u0686\u0647 \u0628\u0646\u0648\u06CC\u0633\u0645\u061F"
+  });
+  prompt.value = initial;
+  let examples = el(
+    "div",
+    { className: "chips compose-examples" },
+    ...COMPOSE_EXAMPLES.slice(1).map((example) => {
+      let chip = el("button", { type: "button", className: "chip" }, example);
+      return chip.onclick = () => {
+        prompt.value = example, prompt.focus();
+      }, chip;
+    })
+  ), length = "medium", lengths = el(
+    "div",
+    { className: "chips", role: "group", "aria-label": "\u0627\u0646\u062F\u0627\u0632\u0647" },
+    ...[
+      ["short", "\u06A9\u0648\u062A\u0627\u0647"],
+      ["medium", "\u0645\u062A\u0648\u0633\u0637"],
+      ["long", "\u0628\u0644\u0646\u062F"]
+    ].map(([value, label]) => {
+      let chip = el(
+        "button",
+        {
+          type: "button",
+          className: "chip",
+          "aria-pressed": String(value === length)
+        },
+        label
+      );
+      return chip.onclick = () => {
+        length = value;
+        for (let other of lengths.querySelectorAll(".chip"))
+          other.setAttribute("aria-pressed", String(other === chip));
+      }, chip;
+    })
+  ), source = selection.trim() ? { label: "\u0627\u0632 \u0645\u062A\u0646 \u0627\u0646\u062A\u062E\u0627\u0628\u200C\u0634\u062F\u0647 \u06A9\u0645\u06A9 \u0628\u06AF\u06CC\u0631 (\u0645\u062B\u0644\u0627\u064B \u0628\u0631\u0627\u06CC \u067E\u0627\u0633\u062E \u0628\u0647 \u06CC\u06A9 \u067E\u06CC\u0627\u0645)", text: selection, on: !0 } : docText.trim() ? { label: "\u0627\u0632 \u0645\u062A\u0646 \u0647\u0645\u06CC\u0646 \u0646\u0648\u0634\u062A\u0647 \u06A9\u0645\u06A9 \u0628\u06AF\u06CC\u0631 (\u0645\u062B\u0644\u0627\u064B \u0628\u0631\u0627\u06CC \u0627\u062F\u0627\u0645\u0647 \u06CC\u0627 \u062C\u0645\u0639\u200C\u0628\u0646\u062F\u06CC \u0622\u0646)", text: docText, on: !1 } : null, useSource = el("input", { type: "checkbox", checked: source?.on ?? !1 }), result = el("div", {
+    className: "result compose-result",
+    dir: "auto",
+    hidden: !0,
+    role: "status",
+    "aria-live": "polite"
+  }), actions = el("div", { className: "result-actions", hidden: !0 }), left = el("p", { className: "muted small" }), write = el("button", { type: "button", className: "primary" }, "\u0628\u0646\u0648\u06CC\u0633"), controller, reply = "", run3 = async () => {
+    let ask3 = prompt.value.trim();
+    if (!ask3) {
+      prompt.focus();
+      return;
+    }
+    controller?.abort();
+    let current = controller = new AbortController();
+    actions.hidden = !0, result.hidden = !1, result.className = "result compose-result busy", result.setAttribute("aria-busy", "true"), result.replaceChildren(threeDots(), "\u062F\u0631 \u062D\u0627\u0644 \u0646\u0648\u0634\u062A\u0646\u2026"), write.disabled = !0;
+    try {
+      let context = source && useSource.checked ? (
+        // The end of a long text is what a continuation needs.
+        source.text.slice(-AI_CHECK_MAX)
+      ) : void 0, answer = await byok.compose(
+        settings,
+        { prompt: ask3, length, ...context ? { context } : {} },
+        current.signal
+      );
+      if (!answer || current !== controller) return;
+      reply = answer.text, result.className = "result compose-result";
+      let words = [], index = 0;
+      if (result.replaceChildren(
+        ...reply.split(/\n{2,}|\n(?=\s*(?:[-*+]|#{1,6}|\d+[.)])\s)/u).map(
+          (block) => el(
+            "p",
+            {},
+            ...(block.match(/\s+|\S+/gu) ?? []).map((word) => {
+              if (!word.trim()) return word;
+              let span = el("span", { className: "ai-word" }, word);
+              return span.style.setProperty("--h", String(hueOf(index++))), words.push(span), span;
+            })
+          )
+        )
+      ), !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let step = stepFor(words.length);
+        words.forEach((span, order) => {
+          span.classList.add("ai-arrive"), span.style.setProperty("--delay", `${Math.round(order * step)}ms`);
+        });
+      }
+      actions.hidden = !1, left.textContent = answer.note;
+    } catch (error) {
+      if (current !== controller) return;
+      result.className = "result compose-result error", result.textContent = error.message, left.textContent = "";
+    } finally {
+      current === controller && (write.disabled = !1, result.removeAttribute("aria-busy"));
+    }
+  };
+  write.onclick = () => void run3(), prompt.onkeydown = (event) => {
+    event.key === "Enter" && (event.metaKey || event.ctrlKey) && (event.preventDefault(), run3());
+  };
+  let insert = el("button", { type: "button", className: "primary" }, "\u06AF\u0630\u0627\u0634\u062A\u0646 \u062F\u0631 \u0645\u062A\u0646");
+  insert.onclick = () => {
+    if (!editor || !reply) return;
+    let content = parseMarkdown(reply).content ?? [], { state: state2 } = editor, $at = state2.selection.$to, empty2 = $at.depth > 0 && $at.parent.isTextblock && !$at.parent.textContent.trim(), top = Math.max(Math.min($at.depth, 1), 1), range = empty2 ? { from: $at.before($at.depth), to: $at.after($at.depth) } : $at.depth === 0 ? { from: $at.pos, to: $at.pos } : { from: $at.after(top), to: $at.after(top) };
+    insertAi(editor, range, content, aiBy(byok)), closeSheet();
+  };
+  let again = el("button", { type: "button" }, t("rewrite.anotherVersion"));
+  again.onclick = () => void run3();
+  let copy2 = el("button", { type: "button" }, "\u0631\u0648\u0646\u0648\u0634\u062A");
+  copy2.onclick = () => void navigator.clipboard?.writeText(reply), actions.append(insert, again, copy2), sheetClosed = () => controller?.abort(), openSheet(
+    "\u0646\u0648\u0634\u062A\u0646 \u0628\u0627 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC",
+    prompt,
+    examples,
+    el("h3", {}, "\u0627\u0646\u062F\u0627\u0632\u0647"),
+    lengths,
+    source ? el("label", { className: "checks" }, useSource, source.label) : null,
+    el(
+      "p",
+      { className: "muted small note" },
+      shared ? `\u062F\u0631\u062E\u0648\u0627\u0633\u062A${source ? " \u0648 \u0645\u062A\u0646\u06CC \u06A9\u0647 \u062A\u06CC\u06A9 \u0628\u0632\u0646\u06CC\u062F" : ""} \u0628\u0647 Claude \u0645\u0634\u062A\u0631\u06A9 \xAB\u0633\u0631\u0648\xBB \u0641\u0631\u0633\u062A\u0627\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631 \u0646\u0648\u0634\u062A\u0647 ${byok.COMPOSE_COST.toLocaleString("fa-IR")} \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0627\u0632 \u0633\u0647\u0645 \u0627\u0645\u0631\u0648\u0632 \u0634\u0645\u0627\u0633\u062A. \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A \u0627\u0634\u062A\u0628\u0627\u0647 \u06A9\u0646\u062F: \u067E\u06CC\u0634 \u0627\u0632 \u0641\u0631\u0633\u062A\u0627\u062F\u0646\u060C \u0646\u0648\u0634\u062A\u0647 \u0631\u0627 \u0628\u062E\u0648\u0627\u0646\u06CC\u062F \u0648 \u062C\u0627\u0647\u0627\u06CC [ ] \u0631\u0627 \u067E\u0631 \u06A9\u0646\u06CC\u062F.` : `\u062F\u0631\u062E\u0648\u0627\u0633\u062A${source ? " \u0648 \u0645\u062A\u0646\u06CC \u06A9\u0647 \u062A\u06CC\u06A9 \u0628\u0632\u0646\u06CC\u062F" : ""} \u0645\u0633\u062A\u0642\u06CC\u0645 \u0628\u0647 ${byok.providerLabel(settings)} \u0641\u0631\u0633\u062A\u0627\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A \u0627\u0634\u062A\u0628\u0627\u0647 \u06A9\u0646\u062F: \u067E\u06CC\u0634 \u0627\u0632 \u0641\u0631\u0633\u062A\u0627\u062F\u0646\u060C \u0646\u0648\u0634\u062A\u0647 \u0631\u0627 \u0628\u062E\u0648\u0627\u0646\u06CC\u062F \u0648 \u062C\u0627\u0647\u0627\u06CC [ ] \u0631\u0627 \u067E\u0631 \u06A9\u0646\u06CC\u062F.`
+    ),
+    el("div", { className: "row" }, write),
+    result,
+    actions,
+    left
+  ), prompt.focus();
+}
+var aiCheckController;
+function aiCheckSpan(state) {
+  let map2 = textMap(state.doc), full = map2.text, size = state.doc.content.size, { selection } = state;
+  if (!selection.empty) {
+    let start3 = map2.nearOffset(selection.from), whole = Math.max(map2.nearOffset(selection.to), start3), end2 = whole - start3 > AI_CHECK_MAX ? snapToWords(full, start3, start3 + AI_CHECK_MAX).end : whole;
+    if (full.slice(start3, end2).trim())
+      return {
+        map: map2,
+        start: start3,
+        end: end2,
+        from: selection.from,
+        to: end2 < whole ? map2.nearPos(end2, size) : selection.to,
+        cut: end2 < whole
+      };
+  }
+  if (full.length <= AI_CHECK_MAX)
+    return { map: map2, start: 0, end: full.length, from: 0, to: size, cut: !1 };
+  let caret = Math.min(map2.nearOffset(selection.from), full.length), start2 = full.lastIndexOf(`
+`, Math.max(caret - 1, 0)) + 1;
+  if (full.length - start2 < AI_CHECK_MAX / 2) {
+    let from2 = full.length - AI_CHECK_MAX, paragraph2 = full.indexOf(`
+`, from2);
+    start2 = paragraph2 >= 0 && paragraph2 < full.length - AI_CHECK_MAX / 2 ? paragraph2 + 1 : snapToWords(full, from2, full.length).start;
+  }
+  let end = Math.min(start2 + AI_CHECK_MAX, full.length), lastBreak = full.lastIndexOf(`
+`, end);
+  return end < full.length && lastBreak > start2 + AI_CHECK_MAX / 2 ? end = lastBreak : end < full.length && (end = snapToWords(full, start2, end).end), {
+    map: map2,
+    start: start2,
+    end,
+    from: map2.nearPos(start2, size),
+    to: map2.nearPos(end, size),
+    cut: !0
+  };
+}
+var aiCheckOpening = !1;
+function aiCheck() {
+  aiCheckController || aiCheckOpening || (aiCheckOpening = !0, withAi(
+    "\u0628\u0631\u0631\u0633\u06CC \u062F\u0642\u06CC\u0642 \u0628\u0627 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC",
+    (byok) => void runAiCheck(byok),
+    () => aiCheckOpening = !1
+  ));
+}
+var aiCardCount = 0;
+function snapToWords(text2, start2, end) {
+  let wordish = /[\p{L}\p{M}\p{N}\u200c\u200d]/u;
+  if (start2 > 0 && wordish.test(text2[start2 - 1]) && wordish.test(text2[start2] ?? "")) {
+    let next = text2.slice(start2).search(/\s/u);
+    start2 = next < 0 ? end : start2 + next + 1;
+  }
+  if (end < text2.length && /[\uD800-\uDBFF]/.test(text2[end - 1] ?? "") && end--, end < text2.length && wordish.test(text2[end - 1] ?? "") && wordish.test(text2[end])) {
+    let before = text2.slice(start2, end).search(/\s\S*$/u);
+    end = before < 0 ? start2 : start2 + before;
+  }
+  return { start: start2, end: Math.max(start2, end) };
+}
+async function runAiCheck(byok) {
+  if (!editor) return;
+  let doc3 = editor.state.doc, span = aiCheckSpan(editor.state), text2 = span.map.text.slice(span.start, span.end);
+  if (!text2.trim()) {
+    toast("\u0645\u062A\u0646\u06CC \u0628\u0631\u0627\u06CC \u0628\u0631\u0631\u0633\u06CC \u0646\u06CC\u0633\u062A.");
+    return;
+  }
+  aiCheckController?.abort();
+  let controller = aiCheckController = new AbortController(), mapping = new Mapping();
+  aiMappings.add(mapping);
+  let docId = currentId;
+  root.classList.add("ai-checking");
+  let busy = (on2) => {
+    for (let button of root.querySelectorAll(
+      '.ai-check-link, button[aria-label="\u0628\u0631\u0631\u0633\u06CC \u062F\u0642\u06CC\u0642 \u0628\u0627 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC"]'
+    ))
+      on2 ? button.setAttribute("aria-disabled", "true") : button.removeAttribute("aria-disabled");
+  };
+  busy(!0), status.textContent = "\u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC \u062F\u0631 \u062D\u0627\u0644 \u0628\u0631\u0631\u0633\u06CC\u2026";
+  try {
+    let answer = await byok.review(settings, text2, controller.signal);
+    if (!answer || controller !== aiCheckController || docId !== currentId || !editor)
+      return;
+    let found2 = answer.issues.map((issue, index) => ({
+      id: `${AI_RULE}-${index}`,
+      ruleId: AI_RULE,
+      offset: span.start + issue.offset,
+      length: issue.length,
+      original: issue.original,
+      replacements: [issue.replacement],
+      message: issue.reason || AI_KIND_TITLE[issue.kind],
+      shortMessage: AI_KIND_TITLE[issue.kind] ?? AI_KIND_TITLE.grammar,
+      category: issue.kind === "meaning" ? "clarity" : "correctness",
+      kind: "grammar"
+    })), located = locate(doc3, found2, mapping, editor.state.doc).filter((issue) => !ignored.has(ignoreKey(issue))).map((issue) => ({ ...issue, key: `${AI_RULE}:${++aiCardCount}` })), mappedFrom = mapping.map(span.from, -1), mappedTo = mapping.map(span.to, 1), kept = issueState(editor.state).issues.filter(
+      (issue) => issue.ruleId !== AI_RULE || issue.to <= mappedFrom || issue.from >= mappedTo
+    );
+    editor.view.dispatch(
+      editor.state.tr.setMeta(issuesKey, {
+        issues: [...kept, ...located].sort((a, b) => a.from - b.from)
+      })
+    );
+    let part = span.cut ? "\u060C \u062F\u0631 \u0628\u062E\u0634\u06CC \u0627\u0632 \u0645\u062A\u0646 (\u0628\u0631\u0627\u06CC \u0628\u062E\u0634\u200C\u0647\u0627\u06CC \u062F\u06CC\u06AF\u0631 \u0622\u0646\u200C\u0647\u0627 \u0631\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F)" : "";
+    toast(
+      `${located.length ? `\u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC ${located.length.toLocaleString("fa-IR")} \u0645\u0648\u0631\u062F \u067E\u06CC\u062F\u0627 \u06A9\u0631\u062F${part}.` : `\u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06CC \u062E\u0637\u0627\u06CC \u062F\u06CC\u06AF\u0631\u06CC \u067E\u06CC\u062F\u0627 \u0646\u06A9\u0631\u062F${part}.`}${byok.usesShared(settings) ? ` ${answer.note}.` : ""}`
+    ), located.length && root.classList.add("show-panel");
+  } catch (error) {
+    controller === aiCheckController && toast(error.message);
+  } finally {
+    aiMappings.delete(mapping), controller === aiCheckController && (root.classList.remove("ai-checking"), aiCheckController = void 0, renderPanel(), busy(!1));
+  }
 }
 var recording = null, starting = !1;
 async function dictate() {
@@ -23153,7 +23520,7 @@ async function openSettings(section) {
   {
     let byok;
     try {
-      byok = await import("./chunks/byok-UUZTJ2ON.js");
+      byok = await import("./chunks/byok-LHDKHGWU.js");
     } catch {
       toast(STALE);
       return;
