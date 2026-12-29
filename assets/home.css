@@ -478,6 +478,9 @@ h2 {
   gap: clamp(2rem, 5vw, 5rem);
   align-items: end;
 }
+.tree + .tree {
+  margin-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+}
 .tree-art {
   width: 100%;
   height: auto;

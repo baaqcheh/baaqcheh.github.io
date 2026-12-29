@@ -16,6 +16,9 @@ https://baaqcheh.github.io/.
 - `sarv/`: the built Sarv website. Don't edit it here: it is replaced on
   each deploy from https://github.com/baaqcheh/sarv
   (`npm run deploy:web -- baaqcheh/baaqcheh.github.io sarv`).
+- `kharchang/`, `en/kharchang.html`: Kharchang's page, in Persian and English.
+  `pen.js` and `kharchanggpt.npz` are copies from the KharchangGPT write-up's
+  demo; replace the two together, since the seeds in `pen.js` fit one model only.
 
 Keep this site free of third-party scripts: every page on baaqcheh.github.io
 shares browser storage with Sarv, which keeps writing and keys there.
