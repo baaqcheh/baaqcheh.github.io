@@ -1,4 +1,28 @@
 /* Kharchang's page: the site's type and ink (../assets/home.css), and the sheet it writes on. */
+
+/* The head: the name and its line, and Kharchang's mark, a خ whose bowl is an open claw. */
+.kg-head .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) auto;
+  justify-content: space-between;
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.kg-head__art {
+  width: clamp(7rem, 4rem + 8vw, 11rem);
+  height: auto;
+  overflow: visible;
+}
+@media (max-width: 680px) {
+  .kg-head .wrap {
+    grid-template-columns: 1fr;
+  }
+  .kg-head__art {
+    order: -1;
+    width: 7rem;
+  }
+}
+
 .kg-demo {
   position: relative;
   transition: opacity 0.3s;
